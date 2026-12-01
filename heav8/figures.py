@@ -92,6 +92,27 @@ def draw(out):
         output(fig,root/"residual_domain")
     from .report import table
     from .benchmark import load_dataset
+    from .features import transform
+    if not pred.empty:
+        frame,_=load_dataset("HEA25")
+        rows=pred.query("model=='M9'").copy()
+        coordinates=["log_line_energy","log_feeder_proxy","log_speed"]
+        rows[coordinates]=transform(frame.loc[rows.track_id],"F2")
+        rows.to_csv(root/"residual_coordinates_source.csv",index=False)
+        fig,axes=plt.subplots(4,3,figsize=(9.5,8),layout="constrained")
+        names=("Log line energy","Log feeder proxy / speed","Log travel speed")
+        targets=("W_mm","H_mm","dilution_fraction","HV")
+        for j,target in enumerate(targets):
+            g=rows.loc[rows.target==target]
+            for i,(variable,title) in enumerate(zip(coordinates,names,strict=True)):
+                ax=axes[j,i]
+                ax.scatter(g[variable],g.residual,edgecolors=COLORS[0],facecolors="none",s=24)
+                ax.axhline(0,color="#555555",ls="--",lw=.8)
+                if j==3:
+                    ax.set_xlabel(title)
+                if i==0:
+                    ax.set_ylabel(f"{target} residual ({UNITS[target]})")
+        output(fig,root/"residual_coordinates")
     profile=table("profile_predictions")
     if not profile.empty:
         source=profile.query("method=='separable'").copy()
@@ -178,4 +199,5 @@ def draw(out):
         if records:
             pd.concat(records).to_csv(root/"active_trajectory_source.csv",index=False)
         output(fig,root/"active_trajectory")
+
 

@@ -137,3 +137,29 @@ def test_residual_branch_requires_independently_sourced_density():
     from heav8.residual import eligibility
     frame,_=load_dataset("IN71820")
     assert "rho_g_mm3" in eligibility(frame)
+
+@pytest.mark.parametrize(("model","params"),[
+    ("M6",{"ard":False,"shape":"m32"}),("M9",{"interaction":False,"w":.5})])
+def test_active_unqueried_label_poison_does_not_change_acquisition(model,params):
+    from heav8.active import fit_revealed,probability
+    rng=np.random.default_rng(42)
+    x=rng.normal(size=(10,3))
+    y=rng.normal(size=(10,1))
+    observed=[0,1,3,5,6,7]
+    hidden=[2,4,8,9]
+    def policy(values):
+        gp,=fit_revealed(x,values,observed,model,params,100)
+        mean,sd=gp.predict(x[hidden])
+        probs=probability(mean,sd,-.5,.5)[:,None]
+        return acquisition(probs,sd[:,None],np.ones(4),"entropy_variance",rng)
+    scores=policy(y)
+    y[hidden]+=1_000_000
+    np.testing.assert_array_equal(policy(y),scores)
+
+def test_frozen_split_and_processed_manifests():
+    import json
+    from pathlib import Path
+    from heav8.data import digest
+    for filename in ("data/manifests/processed.json","configs/splits/manifest.json"):
+        for path,sha in json.loads(Path(filename).read_text()).items():
+            assert digest(Path(path))==sha

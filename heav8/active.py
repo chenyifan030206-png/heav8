@@ -43,6 +43,11 @@ def initial_groups(x,seed):
         start.append(remaining[np.argmax(maximin(dist,start,remaining))])
     return start,dist
 
+def fit_revealed(x,labels,revealed,model,params,seed):
+    selected = labels[revealed]
+    return [fit(x[revealed],selected[:,i],model,params,seed)
+            for i in range(selected.shape[1])]
+
 def replay(directory,datasets,folds=None):
     log = Log(Path(directory))
     (log.directory/"execution.json").write_text(json.dumps(metadata(),indent=2)+"\n")
@@ -88,8 +93,8 @@ def replay(directory,datasets,folds=None):
                                     # The ordered index key reproduces identical shared fit inputs.
                                     training_key = tuple(revealed)
                                     if training_key not in cache:
-                                        cache[training_key] = [fit(xp[revealed],selected[:,i],model,params,seed)
-                                                               for i in range(len(labels))]
+                                        cache[training_key] = fit_revealed(xp,train_values,revealed,
+                                                                          model,params,seed)
                                     fitted = cache[training_key]
                                     key = dict(dataset=dataset,fold=fold,seed=seed,model=model,
                                                feature=feature,policy=policy,budget=budget)
@@ -125,4 +130,5 @@ def replay(directory,datasets,folds=None):
                                     revealed.append(nxt)
     finally:
         log.close()
+
 

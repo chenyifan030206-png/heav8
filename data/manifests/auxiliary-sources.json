@@ -1,0 +1,17 @@
+{
+  "in718.pdf": {
+    "url": "https://link.springer.com/content/pdf/10.1007/s40194-026-02629-2.pdf",
+    "sha256": "2f61ee8a8f2ea049c0c419d366f1d767d6640660e3f86405670a14a4ca6b40c5",
+    "status": 200
+  },
+  "ss316-datacite.json": {
+    "url": "https://api.datacite.org/dois/10.1184/R1/26065804",
+    "sha256": "108b0dac89ae022e196c9fb40dc3071377c60acb66cd19edd45b986c5e2840f2",
+    "status": 200
+  },
+  "ti64-macrographs.zip": {
+    "url": "https://zenodo.org/records/19727700/files/Macrographs_DED_LB_Powder_Ti_alloy.zip?download=1",
+    "sha256": "bc5ba9c745323215832ece374cb57e73b6242496bca3756c6ca1edac1dd30814",
+    "status": 200
+  }
+}

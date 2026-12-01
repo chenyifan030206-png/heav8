@@ -1,0 +1,20 @@
+{
+  "HEA25": {
+    "outer_fits": 25,
+    "inner_fits": 75,
+    "learning_fits": 1050,
+    "constant_case_details": []
+  },
+  "HEA16": {
+    "outer_fits": 25,
+    "inner_fits": 75,
+    "learning_fits": 850,
+    "constant_case_details": []
+  },
+  "IN71820": {
+    "outer_fits": 25,
+    "inner_fits": 75,
+    "learning_fits": 0,
+    "constant_case_details": []
+  }
+}

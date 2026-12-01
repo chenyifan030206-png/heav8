@@ -1,0 +1,42 @@
+{
+  "status": "FAIL",
+  "seed": 42,
+  "models": [
+    "M6",
+    "M9"
+  ],
+  "groups": "HEA25 and HEA16",
+  "paired_predictions": 425,
+  "expected_predictions": 740,
+  "absolute_tolerance": 1e-06,
+  "maximum_absolute_deltas": {
+    "y": 0.0,
+    "yhat": 0.0,
+    "sd": 0.0
+  },
+  "reproduction_execution": {
+    "git": "cbeddee2bc37971471a63be3aa0e3e3cd0482eef",
+    "command": [
+      "C:\\Users\\user\\Desktop\\\u79d1\u7814\u5c0f\u8bba\u6587\\heav8-phase1-repro-cbeddee\\heav8\\__main__.py",
+      "benchmark",
+      "--out",
+      "reports/phase1/repro",
+      "--datasets",
+      "HEA25",
+      "HEA16",
+      "--seeds",
+      "42",
+      "--models",
+      "M6",
+      "M9"
+    ],
+    "python": "3.12.14 | packaged by conda-forge | (main, Aug 21 2026, 22:37:19) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "threads": 1,
+    "tabpfn_lock_sha256": "1747cc65e178701727440cdd7db887b8727f2156efaee36e852a4cc8fef86950",
+    "protocol_sha256": "1be501d65bce5ec445e1d2e8f481db4154cd1b54a9cff1a54807ab8a69f8d1c2",
+    "grid_sha256": "f66542d6e1c320150af7090ea042eb64e259c3eb8f032a677e905ecd7ccd9c3e",
+    "requirements_sha256": "37d2ee9b0338528f7d078e2962c66f4472c8e356e64356ee48f42d243a472fd1"
+  }
+}

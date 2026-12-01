@@ -93,6 +93,8 @@ def report(destination):
     selected=nested(tabular.dropna(subset=["repeat","fold"]),complete_oof)
     if len(selected):
         complete_oof=pd.concat([complete_oof,complete(selected)],ignore_index=True)
+    complete_oof["residual"]=complete_oof.yhat-complete_oof.y
+    complete_oof["absolute_error"]=complete_oof.residual.abs()
     complete_oof.to_csv(out/"oof_predictions.csv",index=False)
     stats,intervals,deltas,domains=[],[],[],[]
     for key,g in complete_oof.groupby(KEY,sort=True):
@@ -133,6 +135,12 @@ def report(destination):
     relatives["gain"] = 1-relatives.mae/relatives.baseline_mae
     relatives.groupby(["dataset","repeat","model","feature","baseline_feature"]).gain.agg(
         gain="mean",targets="size").to_csv(out/"relative_mean_mae.csv")
+    timing=fitted.groupby(["run","dataset","model"]).seconds.agg(fits="size",total_seconds="sum",
+        median_seconds="median").reset_index()
+    timing.to_csv(out/"outer_runtime.csv",index=False)
+    repeat=performance.groupby(["dataset","target","model","feature"])[["mae","rmse","r2"]].agg(
+        ["count","median","min","max"])
+    repeat.to_csv(out/"repeat_summary.csv")
     aggregate(out)
     from .figures import draw
     draw(out)
@@ -149,6 +157,12 @@ def aggregate(out):
             frame.groupby("method")[["mae","rmse","max_abs_error"]].mean().to_csv(out/"functional_summary.csv")
         if prefix=="active":
             frame=frame.drop_duplicates(["dataset","fold","seed","model","policy","budget","target"])
+            classifications=frame.drop_duplicates(["dataset","fold","seed","model","policy","budget"])
+            classifications.groupby(["dataset","model","policy","budget"]).agg(
+                contexts=("seed","size"),mean_brier=("brier","mean"),
+                mean_balanced_accuracy=("balanced_accuracy","mean"),
+                contexts_two_class=("balanced_accuracy","count"),false_feasible=("false_feasible","sum")
+            ).to_csv(out/"active_classification.csv")
             frame["normalized_mae"]=frame.mae/frame.reference_iqr.where(frame.reference_iqr>0)
             a=frame.groupby(["dataset","fold","seed","model","policy","budget"])["normalized_mae"].mean()
             result=[]
@@ -169,6 +183,7 @@ def aggregate(out):
                 if len(g)==expected and g.track_id.nunique()==expected:
                     result.append(dict(zip(KEY+["run"],key,strict=True)) | metrics(g.assign(iqr=np.nan)))
             pd.DataFrame(result).to_csv(out/"diagnostic_metrics.csv",index=False)
+
 
 
 

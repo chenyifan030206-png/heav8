@@ -10,6 +10,8 @@ from heav8.splits import TARGETS, partition
 
 def audit():
     frames={d:load_dataset(d) for d in [*TARGETS,"HEA25-calibrated"]}
+    group_maps={d:frame.split_group_id.to_dict() for d,(frame,_) in frames.items()}
+    learning_partitions={}
     failures=[]
     tally=Counter()
     for name in ("outer_fits","inner_trials"):
@@ -21,8 +23,9 @@ def audit():
             if train&valid:
                 failures.append((row.run,name,"ID overlap",sorted(train&valid)))
             data, spec=frames[row.dataset]
-            a=set(data.loc[list(train),"split_group_id"])
-            b=set(data.loc[list(valid),"split_group_id"])
+            mapping=group_maps[row.dataset]
+            a={mapping[track] for track in train}
+            b={mapping[track] for track in valid}
             if a&b:
                 failures.append((row.run,name,"Group overlap",sorted(a&b)))
             if row.repeat!="" and row.fold!="":
@@ -37,7 +40,10 @@ def audit():
                 if name=="inner_trials":
                     if (train|valid)&set(fold["test"]) or not (train|valid)<=set(fold["train"]):
                         failures.append((row.run,name,"Learning inner test leakage",row.outer_fold))
-                    p=partition(data.loc[sorted(train|valid)],3,fold["inner_seed"])[int(row.inner_fold)]
+                    key=(row.dataset,fold["inner_seed"],frozenset(train|valid))
+                    if key not in learning_partitions:
+                        learning_partitions[key]=partition(data.loc[sorted(train|valid)],3,fold["inner_seed"])
+                    p=learning_partitions[key][int(row.inner_fold)]
                     if train!=set(p["train"]) or valid!=set(p["test"]):
                         failures.append((row.run,name,"Learning frozen seed mismatch",row.outer_fold))
                 elif not train<=set(fold["train"]) or valid!=set(fold["test"]):
@@ -65,3 +71,4 @@ if __name__=="__main__":
         json.dump(out,fp,indent=2)
         fp.write("\n")
     print(out["status"],out["checks"],"failures",len(out["failures"]))
+

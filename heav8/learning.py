@@ -11,7 +11,7 @@ DEFAULTS = {"M1":{"alpha":1},"M6":{"ard":False,"shape":"m32"},
             "M9":{"interaction":False,"w":0.5},"M8-Fast":{}}
 FEATURES = {"M1":"F2","M9":"F2","M8-Fast":"F2"}
 
-def learning(directory,datasets,models,labels=None):
+def learning(directory,datasets,models,labels=None,folds=None):
     log = Log(Path(directory))
     (log.directory/"execution.json").write_text(json.dumps(metadata()|{"learning_inner_seed_policy":"outer_repeat_fold"},indent=2)+"\n")
     try:
@@ -22,6 +22,8 @@ def learning(directory,datasets,models,labels=None):
                     if labels is not None and label not in labels:
                         continue
                     for fold,split in enumerate(repeats["42"]):
+                        if folds is not None and fold not in folds:
+                            continue
                         pool = frame.loc[split["train"]]
                         test = frame.loc[split["test"]]
                         actual = test[label].to_numpy()*(100 if label=="dilution_fraction" else 1)
@@ -68,6 +70,7 @@ def learning(directory,datasets,models,labels=None):
                                             n_train=len(train),n_test=len(test),status=event["status"]))
     finally:
         log.close()
+
 
 
 

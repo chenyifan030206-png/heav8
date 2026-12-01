@@ -10,9 +10,11 @@ import sys
 
 CLEAN_ENV = os.environ | {"OPENBLAS_NUM_THREADS":"1","MKL_NUM_THREADS":"1","OMP_NUM_THREADS":"1"}
 def run(task):
-    python,cmd,out,dataset,target,seeds,models = task
+    python,cmd,out,dataset,target,seeds,models,fold = task
     args = [python,"-m","heav8",cmd,"--out",str(out),"--datasets",dataset,
             "--targets",target,"--models",*models]
+    if fold is not None:
+        args.extend(["--folds",str(fold)])
     if seeds:
         args.extend(["--seeds",*map(str,seeds)])
     proc = subprocess.run(args,env=CLEAN_ENV,capture_output=True,text=True)
@@ -28,6 +30,7 @@ def main():
     p.add_argument("--python",default=sys.executable)
     p.add_argument("--jobs",type=int,default=4)
     p.add_argument("--seeds",type=int,nargs="+")
+    p.add_argument("--folds",type=int,nargs="+")
     p.add_argument("--datasets",nargs="+",required=True)
     p.add_argument("--models",nargs="+",required=True)
     a=p.parse_args()
@@ -35,10 +38,13 @@ def main():
     for dataset in a.datasets:
         catalog=json.loads(Path(f"configs/splits/{dataset}.json").read_text())
         for target in catalog["targets"]:
-            out = Path("reports/phase1")/f"run-{a.output}-{dataset}-{target}"
-            tasks.append((a.python,a.command,out,dataset,target,a.seeds,a.models))
+            for fold in a.folds or [None]:
+                suffix = "" if fold is None else f"-fold{fold}"
+                out = Path("reports/phase1")/f"run-{a.output}-{dataset}-{target}{suffix}"
+                tasks.append((a.python,a.command,out,dataset,target,a.seeds,a.models,fold))
     with ThreadPoolExecutor(max_workers=a.jobs) as workers:
         list(workers.map(run,tasks))
 
 if __name__=="__main__":
     main()
+

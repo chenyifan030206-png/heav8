@@ -26,7 +26,7 @@ def main():
         benchmark(args.out,args.datasets or TARGETS,args.seeds or SEEDS,args.models or MAIN+ABLATIONS,args.targets,args.folds)
     if args.command == "learning-curves":
         from .learning import learning, DEFAULTS
-        learning(args.out,args.datasets or ["HEA25","HEA16"],args.models or DEFAULTS,args.targets)
+        learning(args.out,args.datasets or ["HEA25","HEA16"],args.models or DEFAULTS,args.targets,args.folds)
     if args.command == "active-replay":
         from .active import replay
         replay(args.out,args.datasets or ["HEA25","HEA16","IN71820"],args.folds)
@@ -42,6 +42,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
 
 

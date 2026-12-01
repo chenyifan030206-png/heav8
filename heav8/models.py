@@ -103,6 +103,7 @@ class Fitted:
     gaussian: bool
     warnings: list
     jitter: float | None
+    quantiles: np.ndarray | None = None
 
     def predict(self,x):
         xt = self.x_scaler.transform(x)[:,self.keep]
@@ -110,7 +111,13 @@ class Fitted:
             mean,sd = self.model.predict(xt,return_std=True)
             sd *= self.y_scaler.scale_[0]
         else:
-            mean = self.model.predict(xt)
+            if type(self.model).__module__.startswith("tabpfn"):
+                levels = [.05,.10,.25,.75,.90,.95]
+                output = self.model.predict(xt,output_type="main",quantiles=levels)
+                mean = output["mean"]
+                self.quantiles = np.column_stack(output["quantiles"])*self.y_scaler.scale_[0]+self.y_scaler.mean_[0]
+            else:
+                mean = self.model.predict(xt)
             sd = np.full(len(xt),np.nan)
         return self.y_scaler.inverse_transform(mean.reshape(-1,1)).ravel(), sd
 
@@ -154,3 +161,4 @@ def checkpoint_audit():
                 checkpoint = Path("data/raw/weights") / item["name"]
                 if checkpoint.exists() and digest(checkpoint) != item["sha256"]:
                     raise ValueError(f"Checkpoint hash mismatch: {checkpoint.name}")
+

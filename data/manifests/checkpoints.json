@@ -1,0 +1,32 @@
+[
+  {
+    "license_sha256": "08b1851b4b6136b5fb0cb124d3258e0d91e3e1623f1be5904b77e4d270d112d8",
+    "rev": "02a44705ff7790b50cded404bc59adb94da456a1",
+    "sha256": "2ab5a07d5c41dfe6db9aa7ae106fc6de898326c2765be66505a07e2868c10736",
+    "name": "tabpfn-v2-regressor-v2_default.ckpt",
+    "repo": "TabPFN-v2-reg",
+    "status": "DOWNLOADED",
+    "tag": "v2",
+    "license": "LICENSE.txt"
+  },
+  {
+    "license_sha256": "9570fdd687bb76ed45499412ad57d6ba949848e6d731f1242572bb57f2f73ae1",
+    "rev": "06bf2ba35c80a92a3b9abb436b99cf49e7a0365e",
+    "sha256": "14e0b81285bca7a6d1ef121169f27f651f76dff49cad6c0b8779d5c836018550",
+    "name": "tabpfn-v3.5-fast-20260909.safetensors",
+    "repo": "tabpfn_3_5",
+    "status": "DOWNLOADED",
+    "tag": "fast",
+    "license": "LICENSE"
+  },
+  {
+    "license_sha256": "9570fdd687bb76ed45499412ad57d6ba949848e6d731f1242572bb57f2f73ae1",
+    "rev": "06bf2ba35c80a92a3b9abb436b99cf49e7a0365e",
+    "sha256": "ece4d67eadfea42eb0e610df5189bea60cb7f31073d81e9c7a019b76eacf0be3",
+    "name": "tabpfn-v3.5-20260909.safetensors",
+    "repo": "tabpfn_3_5",
+    "status": "DOWNLOADED",
+    "tag": "full",
+    "license": "LICENSE"
+  }
+]

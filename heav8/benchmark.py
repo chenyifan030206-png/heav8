@@ -64,6 +64,7 @@ def fit_event(train, query, label, model, feature, params, seed):
     else:
         event.update(status="OK",details=json.dumps(fitted.warnings),
                      jitter=fitted.jitter,fitted_kernel=str(getattr(fitted.model,"kernel_","")))
+        event["quantiles"] = fitted.quantiles
     event["seconds"] = time.perf_counter() - start
     return mean,sd,event
 
@@ -80,6 +81,7 @@ def select(train,label,model,feature,inner,seed,log):
             actual = v[label].to_numpy()*(100 if label=="dilution_fraction" else 1)
             mean,_,event = fit_event(train.loc[split["train"]],v.drop(columns=label),label,
                                      model,feature,params,(seed+k)%(2**32))
+            event.pop("quantiles",None)
             log(dict(event,config_id=index,inner_fold=k,
                      mae=None if mean is None else float(np.abs(mean-actual).mean())))
             if mean is None:
@@ -121,6 +123,7 @@ def metadata():
     return {"git":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
             "command":sys.argv, "python":sys.version, "platform":platform.platform(),
             "processor":platform.processor(),"threads":1,
+            "tabpfn_lock_sha256":digest(Path("requirements-tabpfn.lock")) if Path("requirements-tabpfn.lock").is_file() else None,
             "protocol_sha256":digest(Path("configs/protocol.yaml")),
             "grid_sha256":digest(Path("configs/models.yaml")),
             "requirements_sha256":digest(Path("requirements.lock"))}
@@ -156,18 +159,22 @@ def benchmark(directory,datasets,seeds,models):
                                 else:
                                     mean,sd,event = fit_event(train,test,label,model,feature,params,
                                                             split["inner_seed"])
+                                bounds = event.pop("quantiles",None)
                                 log.write("outer_fits",group|event|{"config_id":idx,"inner_mae":score})
-                                fitted.append((model,feature,score,mean,sd,event))
+                                fitted.append((model,feature,score,mean,sd,event,bounds))
                             eligible = [r for r in fitted if r[2] is not None and r[0] not in ABLATIONS]
                             if eligible and all(m in models for m in MAIN):
                                 selection = min(eligible,key=lambda r:r[2])
                                 fitted.append(("nested",selection[0]+"/"+selection[1],*selection[2:]))
-                            for model,feature,_,mean,sd,event in fitted:
+                            for model,feature,_,mean,sd,event,bounds in fitted:
                                 for i,(track,y) in enumerate(actual.items()):
                                     log.write("oof_predictions",dict(dataset=dataset,target=label,repeat=seed,fold=k,
                                         model=model,feature=feature,track_id=track,y=float(y),
                                         yhat=None if mean is None else float(mean[i]),
                                         sd=None if sd is None else float(sd[i]),iqr=iqr,
-                                        n_train=len(train),n_test=len(test),status=event["status"]))
+                                        n_train=len(train),n_test=len(test),status=event["status"]) |
+                                        {f"q{q:02}": None if bounds is None else bounds[i,j]
+                                         for j,q in enumerate((5,10,25,75,90,95))})
     finally:
         log.close()
+

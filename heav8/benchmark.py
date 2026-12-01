@@ -126,11 +126,17 @@ class Log:
 
 def metadata():
     import sys
+    device = os.environ.get("HEAV8_TABPFN_DEVICE","cpu")
+    lock = Path("requirements-tabpfn-gpu.lock" if device.startswith("cuda") else "requirements-tabpfn.lock")
+    accelerator = None
+    if device.startswith("cuda"):
+        import torch
+        accelerator = {"name":torch.cuda.get_device_name(0),"torch":torch.__version__,"cuda":torch.version.cuda}
     return {"git":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
             "command":sys.argv, "python":sys.version, "platform":platform.platform(),
             "processor":platform.processor(),"threads":1,
-            "tabpfn_device":os.environ.get("HEAV8_TABPFN_DEVICE","cpu"),
-            "tabpfn_lock_sha256":digest(Path("requirements-tabpfn.lock")) if Path("requirements-tabpfn.lock").is_file() else None,
+            "tabpfn_device":device,"accelerator":accelerator,
+            "tabpfn_lock_sha256":digest(lock) if lock.is_file() else None,
             "protocol_sha256":digest(Path("configs/protocol.yaml")),
             "grid_sha256":digest(Path("configs/models.yaml")),
             "requirements_sha256":digest(Path("requirements.lock"))}
@@ -188,6 +194,7 @@ def benchmark(directory,datasets,seeds,models,labels=None,folds=None):
                                          for j,q in enumerate((5,10,25,75,90,95))})
     finally:
         log.close()
+
 
 
 

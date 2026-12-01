@@ -42,7 +42,8 @@ def complete(all_predictions):
         frame,repeats=load_dataset(dataset)
         split=repeats[target][str(repeat)]
         counts={i:set(f["test"]) for i,f in enumerate(split)}
-        for run,rows in g.groupby("run"):
+        by_run = list(g.groupby("run"))
+        for run,rows in sorted(by_run,key=lambda item:("-gpu-" in item[0],item[0])):
             if rows.groupby("fold")["track_id"].agg(set).to_dict()==counts and len(rows)==sum(map(len,counts.values())):
                 output.append(rows)
                 break
@@ -168,6 +169,7 @@ def aggregate(out):
                 if len(g)==expected and g.track_id.nunique()==expected:
                     result.append(dict(zip(KEY+["run"],key,strict=True)) | metrics(g.assign(iqr=np.nan)))
             pd.DataFrame(result).to_csv(out/"diagnostic_metrics.csv",index=False)
+
 
 
 

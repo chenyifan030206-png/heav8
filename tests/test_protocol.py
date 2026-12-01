@@ -68,9 +68,21 @@ def test_fold_local_scaling():
     fitted.predict(np.array([[900.,800]]))
     assert fitted.x_scaler.mean_.tolist()==[2,2]
 
+def software_only_records():
+    """Deterministic records for CI only."""
+    track_ids=[f"SOFTWARE_ONLY_{i:02}" for i in range(20)]
+    i=np.arange(len(track_ids))
+    frame=pd.DataFrame({"track_id":track_ids,"split_group_id":track_ids,
+                        "P_W":800+20*i,"v_mm_s":7+i%4,"feeder_rpm":3+i%3,
+                        "HV":300+3*i+i%5},index=track_ids)
+    outer=partition(frame,5,42)[0]
+    from heav8.splits import inner_seed
+    outer["inner_seed"]=inner_seed(42,0)
+    outer["inner"]=partition(frame.loc[outer["train"]],3,outer["inner_seed"])
+    return frame,outer
+
 def test_outer_label_poison_invariant():
-    frame,targets=load_dataset("HEA25")
-    split=targets["HV"]["42"][0]
+    frame,split=software_only_records()
     def run(data):
         train=data.loc[split["train"]]
         query=data.loc[split["test"]]
@@ -167,11 +179,12 @@ def test_frozen_split_and_processed_manifests():
 def test_learning_inner_seed_is_frozen_outer_fold_seed(monkeypatch,tmp_path):
     import pandas as pd
     from heav8 import learning
-    frame, targets = load_dataset("HEA25")
-    spec = {"HV":{"42":targets["HV"]["42"][:1]}}
+    frame,split=software_only_records()
+    spec = {"HV":{"42":[split]}}
     monkeypatch.setattr(learning,"load_dataset",lambda dataset:(frame,spec))
     learning.learning(tmp_path/"curve",["HEA25"],["M1"])
     log=pd.read_csv(tmp_path/"curve"/"outer_fits.csv")
     assert set(log.seed)=={spec["HV"]["42"][0]["inner_seed"]}
     assert set(log.subset_seed)==set(range(100,110))
     assert log.reused_identical_fit.any()
+

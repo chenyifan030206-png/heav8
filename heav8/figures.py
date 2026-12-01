@@ -19,7 +19,7 @@ def output(fig,path):
 def read(out,name):
     path=out/f"{name}.csv"
     if path.is_file() and path.stat().st_size>2:
-        return pd.read_csv(path)
+        return pd.read_csv(path,low_memory=False)
     return pd.DataFrame()
 
 def draw(out):
@@ -178,3 +178,4 @@ def draw(out):
         if records:
             pd.concat(records).to_csv(root/"active_trajectory_source.csv",index=False)
         output(fig,root/"active_trajectory")
+

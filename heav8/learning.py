@@ -47,7 +47,17 @@ def learning(directory,datasets,models,labels=None,folds=None):
                                         cached_key=(model,feature,tuple(train.index))
                                         if cached_key not in cache:
                                             trials=[]
-                                            if n==4:
+                                            if model=="M8-Fast":
+                                                params = {}
+                                                if inner:
+                                                    for k,s in enumerate(inner):
+                                                        trials.append(dict(train_ids=";".join(s["train"]),
+                                                            eval_ids=";".join(s["test"]),n_train=len(s["train"]),
+                                                            n_test=len(s["test"]),seed=state,params="{}",
+                                                            status="FIXED_NO_HPO",details="Audited membership only",
+                                                            jitter=None,fitted_kernel="",seconds=0,
+                                                            config_id=None,inner_fold=k,mae=None))
+                                            elif n==4:
                                                 params = DEFAULTS[model]
                                             else:
                                                 params,_,_ = select(train,label,model,feature,inner,state,trials.append)
@@ -71,6 +81,7 @@ def learning(directory,datasets,models,labels=None,folds=None):
                                             n_train=len(train),n_test=len(test),status=event["status"]))
     finally:
         log.close()
+
 
 
 

@@ -164,8 +164,11 @@ def benchmark(directory,datasets,seeds,models,labels=None,folds=None):
                             for model,feature in pairs(dataset,models):
                                 group = dict(dataset=dataset,target=label,repeat=seed,fold=k,
                                              model=model,feature=feature)
-                                params,idx,score = select(train,label,model,feature,split["inner"],
-                                    split["inner_seed"],lambda record: log.write("inner_trials",group|record))
+                                if model in {"M7","M8","M8-Fast"} and seed != 42:
+                                    params,idx,score = {},None,None
+                                else:
+                                    params,idx,score = select(train,label,model,feature,split["inner"],
+                                        split["inner_seed"],lambda record: log.write("inner_trials",group|record))
                                 if params is None:
                                     mean,sd,event = None,None,{"status":"NO_VALID_INNER_CONFIG",
                                         "details":"See inner_trials","jitter":None,"fitted_kernel":"",
@@ -194,6 +197,7 @@ def benchmark(directory,datasets,seeds,models,labels=None,folds=None):
                                          for j,q in enumerate((5,10,25,75,90,95))})
     finally:
         log.close()
+
 
 
 

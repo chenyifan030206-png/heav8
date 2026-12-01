@@ -28,7 +28,7 @@
 - D10 机器学习驱动激光熔覆Stellite-6熔覆层工艺参数设计：显微硬度与耐腐蚀性能协同提升 · `ACQUIRED_VERIFIED`. [DOI](https://www.surface-techj.com/CN/10.16490/j.cnki.issn.1001-3660.2026.20.011)
 - M01 Experimentally validated predictions of thermal history and microhardness in laser-deposited Inconel 718 on carbon steel · `MISSING`. [DOI](https://doi.org/10.1016/j.addma.2019.03.019)
 - M02 Influence of cooling rate on microstructure, dislocation density, and associated hardness of laser direct energy deposited Inconel 718 · `MISSING`. [DOI](https://doi.org/10.1016/j.surfcoat.2024.131575)
-- M03 Hardness variation in inconel 718 produced by laser directed energy deposition · `MISSING`. [DOI](https://doi.org/10.1016/j.mtla.2022.101643)
+- M03 Hardness variation in inconel 718 produced by laser directed energy deposition · `ACQUIRED_VERIFIED`. [DOI](https://doi.org/10.1016/j.mtla.2022.101643) [M03 空间硬度审计](m03_dataset_audit.md)
 - M04 Synthesis, microstructure and phase analysis of laser cladded N i C r M o F e A l S i high entropy alloy · `MISSING`. [DOI](https://doi.org/10.1016/j.jmrt.2025.12.092)
 - M05 Design of process parameters for laser cladded high entropy alloy coatings on deep ground component surface based on machine learning collaborative performance improvement · `MISSING`. [DOI](https://doi.org/10.1016/j.matchar.2026.116265)
 - M06 Applying multi-sensor fusion strategy for enhanced predictions of clad hardness and dilution in laser hot-wire cladding process by an ensemble machine learning model · `MISSING`. [DOI](https://doi.org/10.1016/j.jmapro.2024.11.052)

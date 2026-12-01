@@ -1,5 +1,16 @@
 # HEA_v8 Phase I-B 获取报告
 
+<!-- v2-summary-start -->
+## V2 当前结果
+
+清单共 37 篇，已核验 PDF 11 篇，其中接受稿 0 篇。仅有投稿稿 3 篇，未获取 PDF 23 篇，已核验全文 XML 0 篇。
+本轮自动新增已核验 PDF 1 篇（M03）。普通 Edge 授权落盘累计 1 篇。机构访问待核 16 篇。
+
+[逐篇来源尝试](../manifests/source_attempts.csv) · [缓存可用性](../manifests/openalex_content_availability.csv) · [API 与浏览器能力实测](api_capability_report.md) · [验收](automation_validation.md) · [M03 数据审计](m03_dataset_audit.md)
+<!-- v2-summary-end -->
+
+## V1 历史记录（审核基准）
+
 本轮对 37 个不重复 DOI 建立核验清单。10 篇新获取且通过全文核验，0 篇有已验证的旧藏副本，3 篇有候选 PDF 待正式版核验，24 篇未获取。缺失 DOI 文件只含未获取行。16 篇列入机构访问待核队列，与未验证或未获取状态重叠。机构访问标志由公开版本线索及当前文件状态生成，实际订购范围以出版社页面为准。
 
 | 编号 | 结果 | 核验线索 |

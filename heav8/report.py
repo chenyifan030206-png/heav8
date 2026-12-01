@@ -1,6 +1,7 @@
 """Report only complete matched OOF cases. Preserve partial runs separately."""
 from pathlib import Path
 import io
+import json
 import zipfile
 
 import numpy as np
@@ -14,12 +15,18 @@ ROOT=Path("reports/phase1")
 
 def table(name):
     files=[p for p in sorted(ROOT.glob(f"run-*/{name}.csv")) if p.stat().st_size]
+    if name=="learning_curves":
+        files=[p for p in files if json.loads((p.parent/"execution.json").read_text()).get(
+            "learning_inner_seed_policy")=="outer_repeat_fold"]
     output=[pd.read_csv(p).assign(run=p.parent.name) for p in files]
     live={p.parent.name for p in files}
     for archive in sorted((ROOT/"artifacts").glob("run-*.zip")):
         if archive.stem in live:
             continue
         with zipfile.ZipFile(archive) as z:
+            if name=="learning_curves" and ("execution.json" not in z.namelist() or
+                json.loads(z.read("execution.json")).get("learning_inner_seed_policy")!="outer_repeat_fold"):
+                continue
             if name+".csv" in z.namelist():
                 output.append(pd.read_csv(io.BytesIO(z.read(name+".csv"))).assign(run=archive.stem))
     return pd.concat(output,ignore_index=True) if output else pd.DataFrame()
@@ -161,6 +168,7 @@ def aggregate(out):
                 if len(g)==expected and g.track_id.nunique()==expected:
                     result.append(dict(zip(KEY+["run"],key,strict=True)) | metrics(g.assign(iqr=np.nan)))
             pd.DataFrame(result).to_csv(out/"diagnostic_metrics.csv",index=False)
+
 
 
 

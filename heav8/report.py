@@ -70,7 +70,12 @@ def nested(outer,oof):
             estimate=frame.loc[inner["train"],target].mean()*multiplier
             mean_errors.extend((y-estimate).abs())
         core.loc[core.model=="M0","inner_mae"]=np.mean(mean_errors)
-        ranked=core.sort_values(["inner_mae","model","feature"]).dropna(subset=["inner_mae"])
+        ranked=core.dropna(subset=["inner_mae"]).copy()
+        ranked=ranked.loc[ranked.inner_mae<=1.01*ranked.inner_mae.min()]
+        ranked["family_order"]=ranked.model.map({m:i for i,m in enumerate(MAIN)})
+        ranked["feature_order"]=ranked.feature.map(
+            {"F0":0,"F3":1,"F1":2,"F2":3,"SS-raw":0,"SS-physics":1})
+        ranked=ranked.sort_values(["family_order","feature_order","inner_mae"])
         if len(ranked)==0:
             continue
         picked=ranked.iloc[0]
@@ -78,7 +83,7 @@ def nested(outer,oof):
         sel=sel.loc[(sel.model==picked.model)&(sel.feature==picked.feature)].drop_duplicates("track_id")
         if len(sel)==len(s["test"]):
             output.append(sel.assign(model="nested",feature="selected",
-                selected_model=picked.model,selected_feature=picked.feature,source_run=sel.run,run="nested"))
+                selected_model=picked.model,selected_feature=picked.feature,selection_inner_mae=picked.inner_mae,source_run=sel.run,run="nested"))
     if output:
         return pd.concat(output,ignore_index=True)
     return pd.DataFrame()
@@ -92,7 +97,10 @@ def report(destination):
     tabular=fitted.loc[:,fitted.columns.intersection(["dataset","target","repeat","fold","model","feature","status","inner_mae","run"])]
     selected=nested(tabular.dropna(subset=["repeat","fold"]),complete_oof)
     if len(selected):
-        complete_oof=pd.concat([complete_oof,complete(selected)],ignore_index=True)
+        done=complete(selected)
+        complete_oof=pd.concat([complete_oof,done],ignore_index=True)
+        done[["dataset","target","repeat","fold","selected_model","selected_feature",
+              "selection_inner_mae","source_run"]].drop_duplicates().to_csv(out/"nested_choices.csv",index=False)
     complete_oof["residual"]=complete_oof.yhat-complete_oof.y
     complete_oof["absolute_error"]=complete_oof.residual.abs()
     complete_oof.to_csv(out/"oof_predictions.csv",index=False)
@@ -183,6 +191,7 @@ def aggregate(out):
                 if len(g)==expected and g.track_id.nunique()==expected:
                     result.append(dict(zip(KEY+["run"],key,strict=True)) | metrics(g.assign(iqr=np.nan)))
             pd.DataFrame(result).to_csv(out/"diagnostic_metrics.csv",index=False)
+
 
 
 

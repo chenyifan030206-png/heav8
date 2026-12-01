@@ -34,12 +34,17 @@ def pairs(dataset,models):
                 yield model,feature
 
 def load_dataset(dataset):
-    data = Path(f"data/processed/{dataset}.csv")
-    path = Path(f"configs/splits/{dataset}.json")
+    base = "HEA25" if dataset=="HEA25-calibrated" else dataset
+    data = Path(f"data/processed/{base}.csv")
+    path = Path(f"configs/splits/{base}.json")
     split = json.loads(path.read_text())
     if digest(data) != split["source_sha256"]:
         raise ValueError(f"Frozen dataset hash mismatch: {dataset}")
-    return pd.read_csv(data).set_index("track_id",drop=False), split["targets"]
+    frame = pd.read_csv(data).set_index("track_id",drop=False)
+    if dataset=="HEA25-calibrated":
+        lookup = pd.read_csv("data/manifests/HEA25-figure4-calibration.csv").set_index("rpm").pixel_g_s
+        frame["feed_g_s"] = frame.pop("feeder_rpm").map(lookup)
+    return frame, split["targets"]
 
 def round_fit(train, query, label, model, feature, params, seed):
     x = transform(train,feature)
@@ -181,5 +186,6 @@ def benchmark(directory,datasets,seeds,models,labels=None,folds=None):
                                          for j,q in enumerate((5,10,25,75,90,95))})
     finally:
         log.close()
+
 
 

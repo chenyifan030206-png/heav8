@@ -43,7 +43,7 @@ def initial_groups(x,seed):
         start.append(remaining[np.argmax(maximin(dist,start,remaining))])
     return start,dist
 
-def replay(directory,datasets):
+def replay(directory,datasets,folds=None):
     log = Log(Path(directory))
     (log.directory/"execution.json").write_text(json.dumps(metadata(),indent=2)+"\n")
     try:
@@ -55,6 +55,8 @@ def replay(directory,datasets):
                 if "dilution_fraction" in labels:
                     y[:,labels.index("dilution_fraction")] *= 100
                 for fold,split in enumerate(targets[labels[0]]["42"]):
+                    if folds is not None and fold not in folds:
+                        continue
                     pool = frame.loc[split["train"]]
                     test = frame.loc[split["test"]]
                     if pool.split_group_id.duplicated().any():
@@ -76,14 +78,19 @@ def replay(directory,datasets):
                             ("M6","F1",{"ard":False,"shape":"m32"}),
                             ("M9","F2",{"interaction":False,"w":.5})]:
                             xp,xt = transform(pool,feature),transform(test,feature)
+                            cache = {}
                             for policy in POLICIES:
                                 rng = np.random.default_rng(seed)
                                 revealed = initial.copy()
                                 while True:
                                     budget = len(revealed)
                                     selected = train_values[revealed]
-                                    fitted = [fit(xp[revealed],selected[:,i],model,params,seed)
-                                              for i in range(len(labels))]
+                                    # The ordered index key reproduces identical shared fit inputs.
+                                    training_key = tuple(revealed)
+                                    if training_key not in cache:
+                                        cache[training_key] = [fit(xp[revealed],selected[:,i],model,params,seed)
+                                                               for i in range(len(labels))]
+                                    fitted = cache[training_key]
                                     key = dict(dataset=dataset,fold=fold,seed=seed,model=model,
                                                feature=feature,policy=policy,budget=budget)
                                     if budget in {6,8,10,12,14}:
@@ -118,3 +125,4 @@ def replay(directory,datasets):
                                     revealed.append(nxt)
     finally:
         log.close()
+

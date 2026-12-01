@@ -29,7 +29,7 @@ def main():
         learning(args.out,args.datasets or ["HEA25","HEA16"],args.models or DEFAULTS,args.targets)
     if args.command == "active-replay":
         from .active import replay
-        replay(args.out,args.datasets or ["HEA25","HEA16","IN71820"])
+        replay(args.out,args.datasets or ["HEA25","HEA16","IN71820"],args.folds)
     if args.command == "functional":
         from .functional import run
         run(args.out)
@@ -42,5 +42,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
 

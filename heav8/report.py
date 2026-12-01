@@ -130,6 +130,7 @@ def aggregate(out):
         if prefix=="functional":
             frame.groupby("method")[["mae","rmse","max_abs_error"]].mean().to_csv(out/"functional_summary.csv")
         if prefix=="active":
+            frame=frame.drop_duplicates(["dataset","fold","seed","model","policy","budget","target"])
             frame["normalized_mae"]=frame.mae/frame.reference_iqr.where(frame.reference_iqr>0)
             a=frame.groupby(["dataset","fold","seed","model","policy","budget"])["normalized_mae"].mean()
             result=[]
@@ -150,6 +151,7 @@ def aggregate(out):
                 if len(g)==expected and g.track_id.nunique()==expected:
                     result.append(dict(zip(KEY+["run"],key,strict=True)) | metrics(g.assign(iqr=np.nan)))
             pd.DataFrame(result).to_csv(out/"diagnostic_metrics.csv",index=False)
+
 
 
 

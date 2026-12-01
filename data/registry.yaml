@@ -1,0 +1,6 @@
+HEA25: {doi: 10.3390/ma18194463, tables: [4, 5], license: CC-BY-4.0, role: primary}
+HEA16: {doi: 10.3390/ma17174243, tables: [4], license: CC-BY-4.0, role: independent replication}
+IN71820: {doi: 10.1007/s40194-026-02629-2, tables: [4, 5], license: CC-BY-4.0, role: geometry replication}
+SS316L45: {doi: 10.1184/R1/26065804, tables: [2, 3], article: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12351335/", license: CC-BY-4.0, role: auxiliary}
+Ti64: {doi: 10.5281/zenodo.19727700, license: CC-BY-4.0, role: optional, version: v1}
+HEA8_LOCAL: {role: future, status: EMPTY}

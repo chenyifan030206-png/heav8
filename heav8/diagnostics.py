@@ -47,8 +47,9 @@ def run(directory,datasets,kind):
                         models=([("M6","SS-raw"),("M6","SS-physics")] if dataset=="SS316L45"
                                 else [("M6","F1"),("M6","F2"),("M9","F2")])
                         tasks=((field,level,tr,te,partition(tr,3,inner_seed(42,k)),inner_seed(42,k),
-                                [("M6","F1"),("M6","F2"),("M9","F2")])
-                               for field in fields for k,(level,tr,te) in enumerate(stress_splits(frame,field)))
+                                models)
+                               for field,minimum in fields
+                               for k,(level,tr,te) in enumerate(stress_splits(frame,field,minimum)))
                     for repeat,fold,tr,te,inner,seed,models in tasks:
                         for model,feature in models:
                             key=dict(dataset=dataset,target=target,repeat=repeat,fold=fold,
@@ -67,4 +68,5 @@ def run(directory,datasets,kind):
                                     n_train=len(tr),n_test=len(te),status=event["status"]))
     finally:
         log.close()
+
 

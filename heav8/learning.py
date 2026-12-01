@@ -4,6 +4,7 @@ from threadpoolctl import threadpool_limits
 
 from .benchmark import Log, load_dataset, select, fit_event, metadata
 from .splits import partition
+from .protocol import PROTOCOL
 import json
 from pathlib import Path
 
@@ -30,14 +31,14 @@ def learning(directory,datasets,models,labels=None,folds=None):
                         names = sorted(pool.split_group_id.unique())
                         state = split["inner_seed"]
                         cache = {}
-                        for seed in range(100,110):
+                        for seed in PROTOCOL["learning_seeds"]:
                             order = np.random.default_rng(seed).permutation(names)
-                            for size in (4,6,8,10,14,"full"):
+                            for size in PROTOCOL["learning_sizes"]:
                                 n = len(names) if size=="full" else size
                                 if n > len(names):
                                     continue
                                 train = pool.loc[pool.split_group_id.isin(order[:n])]
-                                inner = partition(train,3,state) if n>=6 else None
+                                inner = partition(train,PROTOCOL["inner_folds"],state) if n>=6 else None
                                 for model in models:
                                     for feature in (("F1","F2") if model=="M6" else (FEATURES[model],)):
                                         key = dict(dataset=dataset,target=label,outer_fold=fold,
@@ -70,6 +71,7 @@ def learning(directory,datasets,models,labels=None,folds=None):
                                             n_train=len(train),n_test=len(test),status=event["status"]))
     finally:
         log.close()
+
 
 
 

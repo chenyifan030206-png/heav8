@@ -12,6 +12,7 @@ from threadpoolctl import threadpool_limits
 from .benchmark import Log,load_dataset,metadata
 from .features import transform
 from .models import fit
+from .protocol import PROTOCOL
 
 POLICIES = ("random","maximin","variance","entropy_variance")
 
@@ -68,7 +69,7 @@ def replay(directory,datasets,folds=None):
                         raise ValueError("Replay currently requires one recipe per split group")
                     train_values = y[frame.index.get_indexer(pool.index)]
                     test_values = y[frame.index.get_indexer(test.index)]
-                    for seed in range(300,320):
+                    for seed in range(PROTOCOL["active_seed_start"],PROTOCOL["active_seed_stop_exclusive"]):
                         initial,distance = initial_groups(normalize(transform(pool,"F1")),seed)
                         first_y = train_values[initial]
                         low, high = np.quantile(first_y,[.25,.75],axis=0)
@@ -130,5 +131,6 @@ def replay(directory,datasets,folds=None):
                                     revealed.append(nxt)
     finally:
         log.close()
+
 
 

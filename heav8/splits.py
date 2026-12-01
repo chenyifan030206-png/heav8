@@ -6,6 +6,7 @@ import numpy as np
 import pandas as pd
 
 from .data import digest, PROCESSED
+from .protocol import PROTOCOL
 
 TARGETS = {
     "HEA25": ["W_mm","H_mm","dilution_fraction","HV"],
@@ -13,7 +14,7 @@ TARGETS = {
     "IN71820": ["W_mm","H_mm","A_add_mm2"],
     "SS316L45": ["W_mm","H_mm","A_add_mm2","catchment_percent"],
 }
-SEEDS = (42,17,73,101,2026)
+SEEDS = tuple(PROTOCOL["outer_seeds"])
 
 def partition(frame, folds, seed):
     sizes = frame.groupby("split_group_id",sort=True).size()
@@ -46,10 +47,10 @@ def freeze():
             valid = frame.dropna(subset=[target])
             result = {}
             for seed in SEEDS:
-                outer = partition(valid,5,seed)
+                outer = partition(valid,PROTOCOL["outer_folds"],seed)
                 for fold, split in enumerate(outer):
                     split["inner_seed"] = inner_seed(seed,fold)
-                    split["inner"] = partition(index.loc[split["train"]],3,split["inner_seed"])
+                    split["inner"] = partition(index.loc[split["train"]],PROTOCOL["inner_folds"],split["inner_seed"])
                 result[seed] = outer
             record["targets"][target] = result
         path = output / f"{dataset}.json"
@@ -58,3 +59,4 @@ def freeze():
             file.write("\n")
         manifest[path.as_posix()] = digest(path)
     (output/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n",encoding="utf-8")
+

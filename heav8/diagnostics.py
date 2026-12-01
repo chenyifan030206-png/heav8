@@ -7,6 +7,7 @@ from threadpoolctl import threadpool_limits
 
 from .benchmark import Log,fit_event,load_dataset,metadata,select
 from .splits import inner_seed,partition
+from .protocol import PROTOCOL
 
 def stress_splits(frame, column, min_levels=3):
     levels = sorted(frame[column].unique())
@@ -38,16 +39,16 @@ def run(directory,datasets,kind):
                 for target,repeats in targets.items():
                     if kind=="null":
                         cases=((seed,k,permute_group(frame,target,seed),s)
-                               for seed in range(1000,1020) for k,s in enumerate(repeats["42"]))
+                               for seed in PROTOCOL["null_seeds"] for k,s in enumerate(repeats["42"]))
                         tasks=((seed,k,data.loc[s["train"]],data.loc[s["test"]],s["inner"],s["inner_seed"],
                                 [("M6","F2")]) for seed,k,data,s in cases)
                     else:
                         feed="feeder_rpm" if "feeder_rpm" in frame else "feed_g_s"
                         fields=[(key,minimum) for key,minimum in (("P_W",2),(feed,3)) if key in frame]
-                        models=([("M6","SS-raw"),("M6","SS-physics")] if dataset=="SS316L45"
+                        fixed_models=([("M6","SS-raw"),("M6","SS-physics")] if dataset=="SS316L45"
                                 else [("M6","F1"),("M6","F2"),("M9","F2")])
                         tasks=((field,level,tr,te,partition(tr,3,inner_seed(42,k)),inner_seed(42,k),
-                                models)
+                                fixed_models)
                                for field,minimum in fields
                                for k,(level,tr,te) in enumerate(stress_splits(frame,field,minimum)))
                     for repeat,fold,tr,te,inner,seed,models in tasks:
@@ -68,5 +69,6 @@ def run(directory,datasets,kind):
                                     n_train=len(tr),n_test=len(te),status=event["status"]))
     finally:
         log.close()
+
 
 

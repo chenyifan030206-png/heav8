@@ -10,6 +10,7 @@ from sklearn.preprocessing import StandardScaler
 
 from .benchmark import load_dataset
 from .features import transform
+from .protocol import PROTOCOL
 
 KEY = ["dataset","target","repeat","model","feature"]
 UNITS = {"W_mm":"mm","H_mm":"mm","dilution_fraction":"pp","HV":"reported HV",
@@ -68,8 +69,8 @@ def paired(group,baseline,groups):
         return None
     values=pd.DataFrame({"candidate":a,"baseline":b,"n":1,
                          "group":pair.track_id.map(groups)}).groupby("group").sum().to_numpy()
-    rng=np.random.default_rng(2026)
-    sampled=values[rng.integers(len(values),size=(2000,len(values)))].sum(axis=1)
+    rng=np.random.default_rng(PROTOCOL["bootstrap_seed"])
+    sampled=values[rng.integers(len(values),size=(PROTOCOL["bootstrap_draws"],len(values)))].sum(axis=1)
     d=(sampled[:,1]-sampled[:,0])/sampled[:,2]
     lo,hi=np.quantile(d,[.025,.975])
     return {"improvement":1-a.mean()/b.mean(),"mae_delta":b.mean()-a.mean(),
@@ -90,3 +91,4 @@ def domain(frame,split,feature):
     except (QhullError,ValueError):
         inside=[None]*len(z)
     return zip(nearest,inside,[threshold]*len(nearest),strict=True)
+

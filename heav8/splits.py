@@ -54,9 +54,10 @@ def freeze():
                 result[seed] = outer
             record["targets"][target] = result
         path = output / f"{dataset}.json"
-        with path.open("x",encoding="utf-8") as file:
+        with path.open("x",encoding="utf-8",newline="\n") as file:
             json.dump(record,file,separators=(",",":"))
             file.write("\n")
         manifest[path.as_posix()] = digest(path)
-    (output/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n",encoding="utf-8")
+    (output/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n",encoding="utf-8",newline="\n")
+
 

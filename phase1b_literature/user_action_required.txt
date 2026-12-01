@@ -1,0 +1,7 @@
+只在本机设置这些值。使用机构通道前确认本人拥有相应访问权。
+
+1. OpenAlex 全文缓存：在 https://openalex.org/ 创建或使用免费账户。把本人的 API Key 在本机进程环境配置为 OPENALEX_API_KEY。可优先试有缓存标志且仍待获取的 DOI，见 oa_eligible_dois.txt。
+2. Unpaywall：若要启用该路线，用本人有效邮箱设置 UNPAYWALL_EMAIL。注册邮箱会由 Unpaywall API 接收。该值可留空。
+3. Elsevier API：在 https://dev.elsevier.com/ 按官方流程申请并设置 ELSEVIER_API_KEY。若学校管理员正式提供 X-ELS-Insttoken，再设置 ELSEVIER_INST_TOKEN。D01 为阳性对照，D03 为第二个实测对象。大学浏览器访问权限与 API 权限分别核验。
+4. ScienceDirect：沿用已授权普通 Edge，打开本地 browser-download-queue.html。在仅含目标 DOI 的官方结果中确认下载可用文献。下载放到原有 references 目录，保持 VPN、FlClash 和系统代理当前配置。遇到登录、验证码或双因素确认时手动完成。
+5. Zotero 路线可选。若安装桌面端，导入 v2_initial_pending.ris（审核基准 27 项）或 pending_fulltext.ris（当前仍待复核项），建立 HEA_v8_Phase1B 集合后使用 Find Available PDF。下载件走相同入库入口。

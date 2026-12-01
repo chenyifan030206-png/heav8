@@ -1,0 +1,558 @@
+﻿time_utc,doi,channel,operation,status,http_status,source_host,file_type,version,license,sha256,detail
+,10.1016/j.mtcomm.2024.108615,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,200,https://doi.org,,,,,
+,10.1016/j.mtcomm.2024.108615,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,403,https://doi.org,,,,,
+,10.1016/j.optlastec.2026.115680,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,200,https://doi.org,,,,,
+,10.1016/j.matlet.2026.140165,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,200,https://doi.org,,,,,
+,10.1016/j.surfcoat.2024.131536,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,,https://doi.org,,,,,SSLError
+,10.1016/j.surfcoat.2024.131536,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,403,https://dx.doi.org,,,,,
+,10.1016/j.mtcomm.2024.109643,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,,https://doi.org,,,,,SSLError
+,10.1016/j.optlastec.2023.110302,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,,https://doi.org,,,,,SSLError
+,10.1016/j.jmrt.2025.02.239,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,200,https://doi.org,,,,,
+,10.1016/j.optlastec.2024.112086,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,,https://doi.org,,,,,ReadTimeout
+,10.3390/coatings14091103,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,200,https://www.mdpi.com,,,,,
+,10.3390/coatings14091103,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,200,https://doi.org,,,,,
+,10.3390/coatings14091103,PHASE1B_V1_PUBLIC_HTTP,pdf,STAGED_HISTORICAL,200,https://mdpi-res.com,pdf,publishedVersion,,,
+,10.16490/j.cnki.issn.1001-3660.2026.20.011,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,,https://doi.org,,,,,SSLError
+,10.1016/j.addma.2019.03.019,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,200,https://doi.org,,,,,
+,10.1016/j.addma.2019.03.019,PHASE1B_V1_PUBLIC_HTTP,pdf,HISTORICAL_ATTEMPT,403,https://www.sciencedirect.com,pdf,acceptedVersion,,,
+,10.1016/j.surfcoat.2024.131575,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,200,https://doi.org,,,,,
+,10.1016/j.mtla.2022.101643,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,200,https://doi.org,,,,,
+,10.1016/j.mtla.2022.101643,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,403,https://doi.org,,,,,
+,10.1016/j.jmrt.2025.12.092,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,200,https://doi.org,,,,,
+,10.1016/j.matchar.2026.116265,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,200,https://doi.org,,,,,
+,10.1016/j.matchar.2026.116265,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,403,https://doi.org,,,,,
+,10.1016/j.jmapro.2024.11.052,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,200,https://doi.org,,,,,
+,10.1016/j.jmrt.2026.06.241,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,200,https://doi.org,,,,,
+,10.1016/j.ijmecsci.2025.110861,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,200,https://doi.org,,,,,
+,10.1088/2632-2153/adae53,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,200,https://doi.org,,,,,
+,10.1088/2632-2153/adae53,PHASE1B_V1_PUBLIC_HTTP,pdf,STAGED_HISTORICAL,200,https://iopscience.iop.org,pdf,publishedVersion,,,
+,10.1038/s41524-025-01811-2,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,,https://www.nature.com,,,,,SSLError
+,10.1038/s41524-025-01811-2,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,,https://doi.org,,,,,SSLError
+,10.1038/s41524-025-01811-2,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,200,https://arxiv.org,,,,,
+,10.1038/s41524-025-01811-2,PHASE1B_V1_PUBLIC_HTTP,pdf,STAGED_HISTORICAL,200,https://www.nature.com,pdf,publishedVersion,,,
+,10.3390/ma19173793,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,200,https://www.mdpi.com,,,,,
+,10.3390/ma19173793,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,200,https://doi.org,,,,,
+,10.3390/ma19173793,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,200,https://pmc.ncbi.nlm.nih.gov,,,,,
+,10.3390/ma19173793,PHASE1B_V1_PUBLIC_HTTP,pdf,STAGED_HISTORICAL,200,https://mdpi-res.com,pdf,publishedVersion,,,
+,10.1007/s10994-016-5546-z,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,200,https://link.springer.com,,,,,
+,10.1007/s10994-016-5546-z,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,,https://doi.org,,,,,SSLError
+,10.1007/s10994-016-5546-z,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,200,https://arxiv.org,,,,,
+,10.1007/s10994-016-5546-z,PHASE1B_V1_PUBLIC_HTTP,pdf,STAGED_HISTORICAL,200,https://link.springer.com,pdf,publishedVersion,,,
+,10.1016/j.commatsci.2025.114407,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,200,https://doi.org,,,,,
+,10.1016/j.commatsci.2025.114407,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,403,https://doi.org,,,,,
+,10.1016/j.commatsci.2025.114407,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,,https://publica.fraunhofer.de,,,,,ReadTimeout
+,10.1016/j.commatsci.2025.114407,PHASE1B_V1_PUBLIC_HTTP,pdf,HISTORICAL_ATTEMPT,,https://publica.fraunhofer.de,pdf,submittedVersion,,,ReadTimeout
+,10.1016/j.matdes.2024.113115,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,,https://doi.org,,,,,SSLError
+,10.1016/j.jallcom.2026.187906,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,200,https://doi.org,,,,,
+,10.1016/j.jallcom.2026.187906,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,403,https://doi.org,,,,,
+,10.1016/j.jmapro.2026.01.004,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,200,https://doi.org,,,,,
+,10.1287/ijds.2023.0022,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,403,https://doi.org,,,,,
+,10.1287/ijds.2023.0022,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,200,https://arxiv.org,,,,,
+,10.1287/ijds.2023.0022,PHASE1B_V1_PUBLIC_HTTP,pdf,STAGED_HISTORICAL,200,https://arxiv.org,pdf,submittedVersion,,,
+,10.1137/21M1436816,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,403,https://doi.org,,,,,
+,10.1137/21M1436816,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,200,https://arxiv.org,,,,,
+,10.1137/21M1436816,PHASE1B_V1_PUBLIC_HTTP,pdf,STAGED_HISTORICAL,200,https://arxiv.org,pdf,submittedVersion,,,
+,10.1016/j.rineng.2025.107366,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,200,https://doi.org,,,,,
+,10.1016/j.patcog.2025.112410,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,200,https://doi.org,,,,,
+,10.1016/j.patcog.2025.112410,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,403,https://dx.doi.org,,,,,
+,10.1016/j.patcog.2025.112410,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,200,https://arxiv.org,,,,,
+,10.1016/j.patcog.2025.112410,PHASE1B_V1_PUBLIC_HTTP,pdf,STAGED_HISTORICAL,200,https://arxiv.org,pdf,submittedVersion,,,
+,10.1038/s41524-026-02248-x,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,200,https://www.nature.com,,,,,
+,10.1038/s41524-026-02248-x,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,200,https://doi.org,,,,,
+,10.1038/s41524-026-02248-x,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,200,https://arxiv.org,,,,,
+,10.1038/s41524-026-02248-x,PHASE1B_V1_PUBLIC_HTTP,pdf,HISTORICAL_ATTEMPT,200,https://www.nature.com,pdf,publishedVersion,,,
+,10.1038/s41524-026-02248-x,PHASE1B_V1_PUBLIC_HTTP,pdf,STAGED_HISTORICAL,200,https://www.nature.com,pdf,publishedVersion,,,
+,10.1038/s41524-026-02248-x,PHASE1B_V1_PUBLIC_HTTP,pdf,STAGED_HISTORICAL,200,https://arxiv.org,pdf,submittedVersion,,,
+,10.1016/j.jmapro.2026.07.081,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,,https://doi.org,,,,,ReadTimeout
+,10.1016/j.jmapro.2026.07.081,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,403,https://doi.org,,,,,
+,10.1016/j.jmapro.2026.07.081,PHASE1B_V1_PUBLIC_HTTP,pdf,HISTORICAL_ATTEMPT,403,https://www.sciencedirect.com,pdf,publishedVersion,,,
+,10.1016/j.sciaf.2025.e03169,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,200,https://doi.org,,,,,
+,10.1016/j.mtcomm.2025.112551,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,,https://doi.org,,,,,SSLError
+,10.1038/s41524-026-02089-8,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,200,https://www.nature.com,,,,,
+,10.1038/s41524-026-02089-8,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,200,https://doi.org,,,,,
+,10.1038/s41524-026-02089-8,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,200,https://arxiv.org,,,,,
+,10.1038/s41524-026-02089-8,PHASE1B_V1_PUBLIC_HTTP,pdf,STAGED_HISTORICAL,200,https://www.nature.com,pdf,publishedVersion,,,
+,10.1007/s00339-026-09601-3,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,,https://link.springer.com,,,,,SSLError
+,10.1007/s00339-026-09601-3,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,200,https://doi.org,,,,,
+,10.1007/s00339-026-09601-3,PHASE1B_V1_PUBLIC_HTTP,pdf,HISTORICAL_ATTEMPT,,https://link.springer.com,pdf,publishedVersion,,,SSLError
+,10.1080/17452759.2026.2737563,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,403,https://doi.org,,,,,
+,10.1080/17452759.2026.2737563,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,403,https://doi.org,,,,,
+,10.1080/17452759.2026.2737563,PHASE1B_V1_PUBLIC_HTTP,landing,HISTORICAL_ATTEMPT,403,https://doi.org,,,,,
+,10.1080/17452759.2026.2737563,PHASE1B_V1_PUBLIC_HTTP,pdf,HISTORICAL_ATTEMPT,403,https://www.tandfonline.com,pdf,publishedVersion,,,
+,10.1080/17452759.2026.2737563,PHASE1B_V1_PUBLIC_HTTP,pdf,HISTORICAL_ATTEMPT,403,https://www.tandfonline.com,pdf,publishedVersion,,,
+2026-12-01T14:24:40+00:00,10.1016/j.optlastec.2026.115680,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:24:40+00:00,10.1016/j.mtcomm.2024.108615,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:24:40+00:00,10.1016/j.surfcoat.2024.131536,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:24:40+00:00,10.1016/j.matlet.2026.140165,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:24:41+00:00,10.1016/j.optlastec.2023.110302,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:24:41+00:00,10.1016/j.mtcomm.2024.109643,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:24:41+00:00,10.1016/j.optlastec.2024.112086,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:24:41+00:00,10.1016/j.jmrt.2025.02.239,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:24:42+00:00,10.3390/coatings14091103,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:24:42+00:00,10.16490/j.cnki.issn.1001-3660.2026.20.011,OPENALEX_METADATA,work,NOT_AVAILABLE,404,https://api.openalex.org,,,,,HTTP_404
+2026-12-01T14:24:42+00:00,10.1016/j.surfcoat.2024.131575,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:24:42+00:00,10.1016/j.mtla.2022.101643,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:24:43+00:00,10.1016/j.jmrt.2025.12.092,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:24:44+00:00,10.1016/j.addma.2019.03.019,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:24:44+00:00,10.1016/j.matchar.2026.116265,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:24:45+00:00,10.1016/j.jmrt.2026.06.241,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:24:45+00:00,10.1016/j.jmapro.2024.11.052,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:24:46+00:00,10.3390/ma19173793,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:24:46+00:00,10.1016/j.ijmecsci.2025.110861,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:24:46+00:00,10.1038/s41524-025-01811-2,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:24:46+00:00,10.1007/s10994-016-5546-z,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:24:47+00:00,10.1088/2632-2153/adae53,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:24:47+00:00,10.1016/j.matdes.2024.113115,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:24:47+00:00,10.1016/j.jallcom.2026.187906,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:24:48+00:00,10.1016/j.jmapro.2026.01.004,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:24:48+00:00,10.1287/ijds.2023.0022,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:24:48+00:00,10.1137/21M1436816,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:24:48+00:00,10.1016/j.commatsci.2025.114407,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:24:49+00:00,10.1016/j.patcog.2025.112410,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:24:49+00:00,10.1038/s41524-026-02248-x,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:24:49+00:00,10.1016/j.mtcomm.2025.112551,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:24:50+00:00,10.1016/j.rineng.2025.107366,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:24:50+00:00,10.1016/j.jmapro.2026.07.081,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:24:50+00:00,10.1038/s41524-026-02089-8,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:24:50+00:00,10.1007/s00339-026-09601-3,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:24:51+00:00,10.1080/17452759.2026.2737563,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:24:51+00:00,10.1016/j.sciaf.2025.e03169,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:24:54+00:00,10.1016/j.mtla.2022.101643,OPENALEX_CONTENT_API,pdf_head,API_AUTH_REQUIRED,401,https://content.openalex.org,pdf,,,,HTTP_401
+2026-12-01T14:24:54+00:00,10.1016/j.mtla.2022.101643,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:24:54+00:00,10.1016/j.jmrt.2025.02.239,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:24:54+00:00,10.1016/j.jmrt.2025.12.092,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:24:54+00:00,10.1016/j.jmrt.2026.06.241,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:24:54+00:00,10.1016/j.commatsci.2025.114407,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:24:54+00:00,10.1016/j.rineng.2025.107366,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:24:54+00:00,10.1016/j.jmapro.2026.07.081,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:24:54+00:00,10.1016/j.sciaf.2025.e03169,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:24:54+00:00,10.1007/s00339-026-09601-3,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:24:54+00:00,10.1080/17452759.2026.2737563,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:24:54+00:00,10.1016/j.jmapro.2026.07.081,OPENALEX_OA_LOCATION,pdf,USER_ACTION_REQUIRED,403,https://www.sciencedirect.com,pdf,,,,HTTP_403
+2026-12-01T14:24:55+00:00,10.1080/17452759.2026.2737563,OPENALEX_OA_LOCATION,pdf,USER_ACTION_REQUIRED,403,https://www.tandfonline.com,pdf,,,,HTTP_403
+2026-12-01T14:24:55+00:00,10.1016/j.jallcom.2026.187906,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:24:55+00:00,10.1016/j.jmapro.2026.01.004,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:24:55+00:00,10.1016/j.mtcomm.2025.112551,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:24:55+00:00,10.1016/j.optlastec.2026.115680,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:24:55+00:00,10.1016/j.matlet.2026.140165,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:24:55+00:00,10.1016/j.surfcoat.2024.131536,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:24:55+00:00,10.1016/j.mtcomm.2024.109643,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:24:55+00:00,10.1016/j.optlastec.2023.110302,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:24:55+00:00,10.1016/j.optlastec.2024.112086,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:24:55+00:00,10.1016/j.surfcoat.2024.131575,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:24:55+00:00,10.1016/j.matchar.2026.116265,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:24:55+00:00,10.1016/j.jmapro.2024.11.052,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:24:55+00:00,10.1016/j.ijmecsci.2025.110861,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:24:55+00:00,10.1016/j.addma.2019.03.019,ELSEVIER_OPEN_MANUSCRIPT,public_landing,USER_ACTION_REQUIRED,403,https://www.sciencedirect.com,,,,,HTTP_403
+2026-12-01T14:24:55+00:00,10.1016/j.addma.2019.03.019,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:24:56+00:00,10.1016/j.addma.2019.03.019,OPENALEX_OA_LOCATION,pdf,USER_ACTION_REQUIRED,403,https://www.sciencedirect.com,pdf,,,,HTTP_403
+2026-12-01T14:25:01+00:00,10.1016/j.mtla.2022.101643,OPEN_REPOSITORY_WHITE_ROSE,pdf,RETRY,,https://eprints.whiterose.ac.uk,,,,,ReadTimeout
+2026-12-01T14:25:01+00:00,10.1016/j.commatsci.2025.114407,OPEN_REPOSITORY_FRAUNHOFER,pdf,RETRY,,https://publica-rest.fraunhofer.de,,,,,ReadTimeout
+2026-12-01T14:25:09+00:00,10.1016/j.commatsci.2025.114407,OPEN_REPOSITORY_FRAUNHOFER,pdf,RETRY,,https://publica-rest.fraunhofer.de,,,,,ReadTimeout
+2026-12-01T14:25:09+00:00,10.1016/j.mtla.2022.101643,OPEN_REPOSITORY_WHITE_ROSE,pdf,RETRY,,https://eprints.whiterose.ac.uk,,,,,ReadTimeout
+2026-12-01T14:25:18+00:00,10.1016/j.commatsci.2025.114407,OPEN_REPOSITORY_FRAUNHOFER,pdf,RETRY,,https://publica-rest.fraunhofer.de,,,,,ReadTimeout
+2026-12-01T14:25:18+00:00,10.1016/j.mtla.2022.101643,OPEN_REPOSITORY_WHITE_ROSE,pdf,RETRY,,https://eprints.whiterose.ac.uk,,,,,ReadTimeout
+2026-12-01T14:25:29+00:00,10.1016/j.commatsci.2025.114407,OPEN_REPOSITORY_FRAUNHOFER,pdf,TEMPORARY_FAILURE,,https://publica-rest.fraunhofer.de,pdf,,,,ReadTimeout
+2026-12-01T14:25:29+00:00,10.1016/j.mtla.2022.101643,OPEN_REPOSITORY_WHITE_ROSE,pdf,TEMPORARY_FAILURE,,https://eprints.whiterose.ac.uk,pdf,,,,ReadTimeout
+2026-12-01T14:25:35+00:00,10.1016/j.mtla.2022.101643,OPEN_REPOSITORY_WARWICK,pdf,DOWNLOADED,200,https://wrap.warwick.ac.uk,pdf,,,,
+2026-12-01T14:25:35+00:00,10.1016/j.mtla.2022.101643,OPEN_REPOSITORY_WARWICK,pdf,PDF_VERIFIED,,https://wrap.warwick.ac.uk,pdf,publishedVersion,CC BY-NC-ND 4.0,d270b7e96be1aedf76ffb9ebd317d84bfa0d7acd978bdb1aa0a05339a3196644,12 pages
+2026-12-01T14:25:36+00:00,10.1016/j.commatsci.2025.114407,OPENALEX_OA_LOCATION,pdf,RETRY,,https://publica.fraunhofer.de,,,,,ReadTimeout
+2026-12-01T14:25:44+00:00,10.1016/j.commatsci.2025.114407,OPENALEX_OA_LOCATION,pdf,RETRY,,https://publica.fraunhofer.de,,,,,ReadTimeout
+2026-12-01T14:25:53+00:00,10.1016/j.commatsci.2025.114407,OPENALEX_OA_LOCATION,pdf,RETRY,,https://publica.fraunhofer.de,,,,,ReadTimeout
+2026-12-01T14:26:04+00:00,10.1016/j.commatsci.2025.114407,OPENALEX_OA_LOCATION,pdf,TEMPORARY_FAILURE,,https://publica.fraunhofer.de,pdf,,,,ReadTimeout
+2026-12-01T14:26:04+00:00,10.1016/j.commatsci.2025.114407,OPENALEX_CONTENT_API,pdf,API_AUTH_REQUIRED,,https://content.openalex.org,,,,,OPENALEX_API_KEY not configured
+2026-12-01T14:26:04+00:00,10.1016/j.commatsci.2025.114407,OPENALEX_CONTENT_API,grobid-xml,API_AUTH_REQUIRED,,https://content.openalex.org,,,,,OPENALEX_API_KEY not configured
+2026-12-01T14:26:04+00:00,10.1016/j.jmapro.2026.07.081,OPENALEX_CONTENT_API,pdf,API_AUTH_REQUIRED,,https://content.openalex.org,,,,,OPENALEX_API_KEY not configured
+2026-12-01T14:26:04+00:00,10.1016/j.jmapro.2026.07.081,OPENALEX_CONTENT_API,grobid-xml,API_AUTH_REQUIRED,,https://content.openalex.org,,,,,OPENALEX_API_KEY not configured
+2026-12-01T14:26:04+00:00,10.1080/17452759.2026.2737563,OPENALEX_CONTENT_API,pdf,API_AUTH_REQUIRED,,https://content.openalex.org,,,,,OPENALEX_API_KEY not configured
+2026-12-01T14:26:04+00:00,10.1080/17452759.2026.2737563,OPENALEX_CONTENT_API,grobid-xml,API_AUTH_REQUIRED,,https://content.openalex.org,,,,,OPENALEX_API_KEY not configured
+2026-12-01T14:26:04+00:00,10.1016/j.mtcomm.2024.108615,ELSEVIER_API,permission,API_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T14:26:04+00:00,10.1016/j.matlet.2026.140165,ELSEVIER_API,permission,API_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T14:26:04+00:00,10.1016/j.jmrt.2025.02.239,ELSEVIER_API,permission,API_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T14:26:04+00:00,10.1016/j.jmrt.2025.12.092,ELSEVIER_API,permission,API_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T14:26:04+00:00,10.1016/j.jmrt.2026.06.241,ELSEVIER_API,permission,API_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T14:26:04+00:00,10.1016/j.commatsci.2025.114407,ELSEVIER_API,permission,API_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T14:26:04+00:00,10.1016/j.rineng.2025.107366,ELSEVIER_API,permission,API_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T14:26:04+00:00,10.1016/j.jmapro.2026.07.081,ELSEVIER_API,permission,API_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T14:26:04+00:00,10.1016/j.sciaf.2025.e03169,ELSEVIER_API,permission,API_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T14:26:04+00:00,10.1016/j.addma.2019.03.019,ELSEVIER_API,permission,API_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T14:26:04+00:00,10.1016/j.jallcom.2026.187906,ELSEVIER_API,permission,API_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T14:26:04+00:00,10.1016/j.jmapro.2026.01.004,ELSEVIER_API,permission,API_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T14:26:04+00:00,10.1016/j.mtcomm.2025.112551,ELSEVIER_API,permission,API_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T14:26:04+00:00,10.1016/j.optlastec.2026.115680,ELSEVIER_API,permission,API_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T14:26:04+00:00,10.1016/j.surfcoat.2024.131536,ELSEVIER_API,permission,API_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T14:26:04+00:00,10.1016/j.mtcomm.2024.109643,ELSEVIER_API,permission,API_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T14:26:04+00:00,10.1016/j.optlastec.2023.110302,ELSEVIER_API,permission,API_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T14:26:04+00:00,10.1016/j.optlastec.2024.112086,ELSEVIER_API,permission,API_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T14:26:04+00:00,10.1016/j.surfcoat.2024.131575,ELSEVIER_API,permission,API_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T14:26:04+00:00,10.1016/j.matchar.2026.116265,ELSEVIER_API,permission,API_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T14:26:04+00:00,10.1016/j.jmapro.2024.11.052,ELSEVIER_API,permission,API_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T14:26:04+00:00,10.1016/j.ijmecsci.2025.110861,ELSEVIER_API,permission,API_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T14:26:11+00:00,10.1016/j.mtla.2022.101643,ZENODO_PUBLIC_DATA,DSC.zip,DOWNLOADED,200,https://zenodo.org,,,,,
+2026-12-01T14:26:11+00:00,10.1016/j.mtla.2022.101643,ZENODO_PUBLIC_DATA,DSC.zip,SUPPLEMENT_VERIFIED,,https://zenodo.org,,,cc-by-4.0,1384f29159460289c98a88088baa68713596cbd32f6b17eb018a609905eaa604,2191277 bytes; upstream MD5 matched
+2026-12-01T14:26:11+00:00,10.1016/j.mtla.2022.101643,ZENODO_PUBLIC_DATA,Thermal_Field_Calculation.zip,DOWNLOADED,200,https://zenodo.org,,,,,
+2026-12-01T14:26:11+00:00,10.1016/j.mtla.2022.101643,ZENODO_PUBLIC_DATA,Thermal_Field_Calculation.zip,SUPPLEMENT_VERIFIED,,https://zenodo.org,,,cc-by-4.0,0a5e8c78b1a98072d09508915e435d2c2475204fc2daf19208722512bf43f0e0,21898 bytes; upstream MD5 matched
+2026-12-01T14:26:12+00:00,10.1016/j.mtla.2022.101643,ZENODO_PUBLIC_DATA,README.txt,DOWNLOADED,200,https://zenodo.org,,,,,
+2026-12-01T14:26:12+00:00,10.1016/j.mtla.2022.101643,ZENODO_PUBLIC_DATA,README.txt,SUPPLEMENT_VERIFIED,,https://zenodo.org,,,cc-by-4.0,1ff824d657aff026f1a2df99e3508636ada991e4af5314855294c13bb4743b41,474 bytes; upstream MD5 matched
+2026-12-01T14:26:12+00:00,10.1016/j.mtla.2022.101643,ZENODO_PUBLIC_DATA,Hardness.zip,DOWNLOADED,200,https://zenodo.org,,,,,
+2026-12-01T14:26:12+00:00,10.1016/j.mtla.2022.101643,ZENODO_PUBLIC_DATA,Hardness.zip,SUPPLEMENT_VERIFIED,,https://zenodo.org,,,cc-by-4.0,5f4e91c641bc01d8853819e437ab68827b383c129d0f75001c9d2e6130fb2065,110862 bytes; upstream MD5 matched
+2026-12-01T14:27:13+00:00,10.1016/j.mtla.2022.101643,ZENODO_PUBLIC_DATA,Figures.zip,DOWNLOADED,200,https://zenodo.org,,,,,
+2026-12-01T14:27:13+00:00,10.1016/j.mtla.2022.101643,ZENODO_PUBLIC_DATA,Figures.zip,SUPPLEMENT_VERIFIED,,https://zenodo.org,,,cc-by-4.0,d354895b9747ab375c3e703a29c2f6bd7a7978643f9b86eb0976467134aaa7df,17288177 bytes; upstream MD5 matched
+2026-12-01T14:27:13+00:00,10.1016/j.mtla.2022.101643,ZENODO_PUBLIC_DATA,EBSD.zip,DEFERRED_OUTSIDE_HARDNESS_AUDIT,,https://zenodo.org,,,cc-by-4.0,,420348184 bytes
+2026-12-01T14:27:13+00:00,10.1016/j.mtla.2022.101643,ZENODO_PUBLIC_DATA,Coaxial_Monitoring.zip,DEFERRED_OUTSIDE_HARDNESS_AUDIT,,https://zenodo.org,,,cc-by-4.0,,17030834721 bytes
+2026-12-01T14:40:02+00:00,10.1016/j.mtla.2022.101643,OPEN_REPOSITORY_WARWICK,license_review,PDF_VERIFIED,,https://wrap.warwick.ac.uk,pdf,publishedVersion,CC BY 4.0,d270b7e96be1aedf76ffb9ebd317d84bfa0d7acd978bdb1aa0a05339a3196644,Publisher imprint inside PDF confirms CC BY 4.0; supersedes tentative license in first attempt
+2026-12-01T14:40:02+00:00,10.1016/j.addma.2019.03.019,EDGE_BROWSER,doi_redirect,INSTITUTIONAL_ACCESS_VISIBLE,,https://www.sciencedirect.com,,,,,"Publisher article landing, Full text access and View PDF observed"
+2026-12-01T14:40:02+00:00,10.1016/j.addma.2019.03.019,EDGE_BROWSER,open_manuscript_view,MANUSCRIPT_VIEWED,,https://www.sciencedirect.com,pdf,acceptedVersion,,,25-page viewer; separate link to VoR
+2026-12-01T14:40:02+00:00,10.1016/j.addma.2019.03.019,EDGE_BROWSER,open_manuscript_save,USER_ACTION_REQUIRED,,https://www.sciencedirect.com,,,,,Browser Save dialog offered init.htm HTML rather than PDF; not captured
+2026-12-01T14:40:02+00:00,10.1016/j.mtcomm.2024.108615,EDGE_BROWSER,historical_browser_pdf,PDF_VERIFIED,,https://www.sciencedirect.com,pdf,publishedVersion,,94267429bff8726dd87e9d68d36421f9a9835e3d21ed4ccbf101434d2b9c259f,User-authorized V1 local PDF; V2 Edge viewer observed; no duplicate download
+2026-12-01T14:40:02+00:00,,EDGE_BROWSER,target_search,SEARCH_LOADED_BUTTON_UNVERIFIED,,https://www.sciencedirect.com,,,,,Edge title showed exact D02/D03 DOI search; download control and transfer not confirmed through V2 observations
+2026-12-01T14:40:02+00:00,,INSTSCI_BROWSER,historical_activation,USER_ACTION_REQUIRED,,,,,,,V1 broker stopped before login with CloakBrowser activation required; no V2 browser success claimed
+2026-12-01T14:40:02+00:00,,ZOTERO,desktop_detection,USER_ACTION_REQUIRED,,,,,,,Edge Connector 5.0.218 present; no Zotero desktop installation found
+2026-12-01T14:40:55+00:00,10.1016/j.mtcomm.2024.108615,EDGE_BROWSER,inbox,ALREADY_IMPORTED,,,pdf,,,94267429bff8726dd87e9d68d36421f9a9835e3d21ed4ccbf101434d2b9c259f,
+2026-12-01T14:40:56+00:00,10.1016/j.matlet.2026.140165,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:40:56+00:00,10.1016/j.optlastec.2026.115680,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:40:56+00:00,10.1016/j.mtcomm.2024.108615,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:40:56+00:00,10.1016/j.surfcoat.2024.131536,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:40:56+00:00,10.1016/j.mtcomm.2024.109643,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:40:56+00:00,10.1016/j.optlastec.2023.110302,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:40:56+00:00,10.1016/j.jmrt.2025.02.239,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:40:56+00:00,10.1016/j.optlastec.2024.112086,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:40:56+00:00,10.3390/coatings14091103,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:40:56+00:00,10.1016/j.addma.2019.03.019,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:40:56+00:00,10.1016/j.surfcoat.2024.131575,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:40:56+00:00,10.1016/j.mtla.2022.101643,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:40:56+00:00,10.1016/j.jmrt.2025.12.092,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:40:56+00:00,10.1016/j.matchar.2026.116265,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:40:56+00:00,10.1016/j.jmapro.2024.11.052,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:40:56+00:00,10.1016/j.jmrt.2026.06.241,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:40:56+00:00,10.1016/j.ijmecsci.2025.110861,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:40:56+00:00,10.1088/2632-2153/adae53,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:40:56+00:00,10.1038/s41524-025-01811-2,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:40:56+00:00,10.3390/ma19173793,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:40:56+00:00,10.1007/s10994-016-5546-z,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:40:56+00:00,10.1016/j.commatsci.2025.114407,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:40:56+00:00,10.1016/j.matdes.2024.113115,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:40:56+00:00,10.1016/j.jallcom.2026.187906,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:40:56+00:00,10.1016/j.jmapro.2026.01.004,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:40:56+00:00,10.1287/ijds.2023.0022,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:40:56+00:00,10.1137/21M1436816,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:40:56+00:00,10.1016/j.rineng.2025.107366,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:40:56+00:00,10.1016/j.patcog.2025.112410,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:40:56+00:00,10.1038/s41524-026-02248-x,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:40:56+00:00,10.1016/j.jmapro.2026.07.081,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:40:56+00:00,10.1016/j.sciaf.2025.e03169,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:40:56+00:00,10.1016/j.mtcomm.2025.112551,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:40:56+00:00,10.1038/s41524-026-02089-8,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:40:56+00:00,10.1007/s00339-026-09601-3,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:40:56+00:00,10.1080/17452759.2026.2737563,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:40:58+00:00,10.16490/j.cnki.issn.1001-3660.2026.20.011,OPENALEX_METADATA,work,NOT_AVAILABLE,404,https://api.openalex.org,,,,,HTTP_404
+2026-12-01T14:40:58+00:00,10.1016/j.jmrt.2025.02.239,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:40:58+00:00,10.1016/j.jmrt.2025.12.092,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:40:58+00:00,10.1016/j.jmrt.2026.06.241,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:40:58+00:00,10.1016/j.commatsci.2025.114407,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:40:58+00:00,10.1016/j.rineng.2025.107366,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:40:58+00:00,10.1016/j.jmapro.2026.07.081,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:40:58+00:00,10.1016/j.sciaf.2025.e03169,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:40:58+00:00,10.1007/s00339-026-09601-3,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:40:58+00:00,10.1080/17452759.2026.2737563,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:40:59+00:00,10.1016/j.jmapro.2026.07.081,OPENALEX_OA_LOCATION,pdf,USER_ACTION_REQUIRED,403,https://www.sciencedirect.com,pdf,,,,HTTP_403
+2026-12-01T14:41:00+00:00,10.1016/j.addma.2019.03.019,ELSEVIER_OPEN_MANUSCRIPT,public_landing,USER_ACTION_REQUIRED,403,https://www.sciencedirect.com,,,,,HTTP_403
+2026-12-01T14:41:00+00:00,10.1016/j.addma.2019.03.019,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:41:00+00:00,10.1016/j.addma.2019.03.019,ELSEVIER_OPEN_MANUSCRIPT,pdf,USER_ACTION_REQUIRED,403,https://www.sciencedirect.com,pdf,,,,HTTP_403
+2026-12-01T14:41:00+00:00,10.1016/j.jallcom.2026.187906,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:41:00+00:00,10.1016/j.jmapro.2026.01.004,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:41:00+00:00,10.1287/ijds.2023.0022,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:41:01+00:00,10.1080/17452759.2026.2737563,OPENALEX_OA_LOCATION,pdf,USER_ACTION_REQUIRED,403,https://www.tandfonline.com,pdf,,,,HTTP_403
+2026-12-01T14:41:02+00:00,10.1287/ijds.2023.0022,OPENALEX_OA_LOCATION,pdf,DOWNLOADED,200,https://arxiv.org,pdf,,,,
+2026-12-01T14:41:02+00:00,10.1287/ijds.2023.0022,OPENALEX_OA_LOCATION,pdf,REJECTED,,https://arxiv.org,pdf,,,,PDF_DOI_OR_TITLE_MISMATCH
+2026-12-01T14:41:02+00:00,10.1137/21M1436816,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:41:02+00:00,10.1007/s00339-026-09601-3,CROSSREF_PUBLISHER_OA_LINK,pdf,DOWNLOADED,200,https://link.springer.com,pdf,,,,
+2026-12-01T14:41:02+00:00,10.1080/17452759.2026.2737563,CROSSREF_PUBLISHER_OA_LINK,pdf,USER_ACTION_REQUIRED,403,https://www.tandfonline.com,pdf,,,,HTTP_403
+2026-12-01T14:41:02+00:00,10.1016/j.patcog.2025.112410,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:41:03+00:00,10.1007/s00339-026-09601-3,CROSSREF_PUBLISHER_OA_LINK,pdf,REJECTED,,https://link.springer.com,pdf,,,,PDF_MAGIC_MISMATCH
+2026-12-01T14:41:03+00:00,10.1016/j.mtcomm.2025.112551,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:41:03+00:00,10.1016/j.optlastec.2026.115680,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:41:03+00:00,10.1016/j.matlet.2026.140165,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:41:03+00:00,10.1016/j.surfcoat.2024.131536,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:41:03+00:00,10.1016/j.mtcomm.2024.109643,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:41:03+00:00,10.1016/j.optlastec.2023.110302,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:41:03+00:00,10.1016/j.optlastec.2024.112086,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:41:03+00:00,10.1016/j.surfcoat.2024.131575,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:41:03+00:00,10.1016/j.matchar.2026.116265,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:41:03+00:00,10.1016/j.jmapro.2024.11.052,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:41:03+00:00,10.1016/j.ijmecsci.2025.110861,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T14:41:03+00:00,10.1137/21M1436816,OPENALEX_OA_LOCATION,pdf,DOWNLOADED,200,https://arxiv.org,pdf,,,,
+2026-12-01T14:41:03+00:00,10.1137/21M1436816,OPENALEX_OA_LOCATION,pdf,REJECTED,,https://arxiv.org,pdf,,,,PDF_DOI_OR_TITLE_MISMATCH
+2026-12-01T14:41:04+00:00,10.1016/j.patcog.2025.112410,OPENALEX_OA_LOCATION,pdf,DOWNLOADED,200,https://arxiv.org,pdf,,,,
+2026-12-01T14:41:04+00:00,10.1016/j.patcog.2025.112410,OPENALEX_OA_LOCATION,pdf,REJECTED,,https://arxiv.org,pdf,,,,PDF_DOI_OR_TITLE_MISMATCH
+2026-12-01T14:41:05+00:00,10.1016/j.commatsci.2025.114407,OPEN_REPOSITORY_FRAUNHOFER,pdf,RETRY,,https://publica-rest.fraunhofer.de,,,,,ReadTimeout
+2026-12-01T14:41:13+00:00,10.1016/j.commatsci.2025.114407,OPEN_REPOSITORY_FRAUNHOFER,pdf,RETRY,,https://publica-rest.fraunhofer.de,,,,,ReadTimeout
+2026-12-01T14:41:22+00:00,10.1016/j.commatsci.2025.114407,OPEN_REPOSITORY_FRAUNHOFER,pdf,RETRY,,https://publica-rest.fraunhofer.de,,,,,ReadTimeout
+2026-12-01T14:41:33+00:00,10.1016/j.commatsci.2025.114407,OPEN_REPOSITORY_FRAUNHOFER,pdf,TEMPORARY_FAILURE,,https://publica-rest.fraunhofer.de,pdf,,,,ReadTimeout
+2026-12-01T14:41:40+00:00,10.1016/j.commatsci.2025.114407,OPENALEX_OA_LOCATION,pdf,RETRY,,https://publica.fraunhofer.de,,,,,ReadTimeout
+2026-12-01T14:41:49+00:00,10.1016/j.commatsci.2025.114407,OPENALEX_OA_LOCATION,pdf,RETRY,,https://publica.fraunhofer.de,,,,,ReadTimeout
+2026-12-01T14:41:58+00:00,10.1016/j.commatsci.2025.114407,OPENALEX_OA_LOCATION,pdf,RETRY,,https://publica.fraunhofer.de,,,,,ReadTimeout
+2026-12-01T14:42:09+00:00,10.1016/j.commatsci.2025.114407,OPENALEX_OA_LOCATION,pdf,TEMPORARY_FAILURE,,https://publica.fraunhofer.de,pdf,,,,ReadTimeout
+2026-12-01T14:42:09+00:00,10.1016/j.commatsci.2025.114407,OPENALEX_CONTENT_API,pdf,API_AUTH_REQUIRED,,https://content.openalex.org,,,,,OPENALEX_API_KEY not configured
+2026-12-01T14:42:09+00:00,10.1016/j.commatsci.2025.114407,OPENALEX_CONTENT_API,grobid-xml,API_AUTH_REQUIRED,,https://content.openalex.org,,,,,OPENALEX_API_KEY not configured
+2026-12-01T14:42:09+00:00,10.1016/j.jmapro.2026.07.081,OPENALEX_CONTENT_API,pdf,API_AUTH_REQUIRED,,https://content.openalex.org,,,,,OPENALEX_API_KEY not configured
+2026-12-01T14:42:09+00:00,10.1016/j.jmapro.2026.07.081,OPENALEX_CONTENT_API,grobid-xml,API_AUTH_REQUIRED,,https://content.openalex.org,,,,,OPENALEX_API_KEY not configured
+2026-12-01T14:42:09+00:00,10.1080/17452759.2026.2737563,OPENALEX_CONTENT_API,pdf,API_AUTH_REQUIRED,,https://content.openalex.org,,,,,OPENALEX_API_KEY not configured
+2026-12-01T14:42:09+00:00,10.1080/17452759.2026.2737563,OPENALEX_CONTENT_API,grobid-xml,API_AUTH_REQUIRED,,https://content.openalex.org,,,,,OPENALEX_API_KEY not configured
+2026-12-01T14:42:09+00:00,10.1287/ijds.2023.0022,OPENALEX_CONTENT_API,pdf,API_AUTH_REQUIRED,,https://content.openalex.org,,,,,OPENALEX_API_KEY not configured
+2026-12-01T14:42:09+00:00,10.1287/ijds.2023.0022,OPENALEX_CONTENT_API,grobid-xml,API_AUTH_REQUIRED,,https://content.openalex.org,,,,,OPENALEX_API_KEY not configured
+2026-12-01T14:42:09+00:00,10.1137/21M1436816,OPENALEX_CONTENT_API,pdf,API_AUTH_REQUIRED,,https://content.openalex.org,,,,,OPENALEX_API_KEY not configured
+2026-12-01T14:42:09+00:00,10.1137/21M1436816,OPENALEX_CONTENT_API,grobid-xml,API_AUTH_REQUIRED,,https://content.openalex.org,,,,,OPENALEX_API_KEY not configured
+2026-12-01T14:42:09+00:00,10.1016/j.patcog.2025.112410,OPENALEX_CONTENT_API,pdf,API_AUTH_REQUIRED,,https://content.openalex.org,,,,,OPENALEX_API_KEY not configured
+2026-12-01T14:42:09+00:00,10.1016/j.patcog.2025.112410,OPENALEX_CONTENT_API,grobid-xml,API_AUTH_REQUIRED,,https://content.openalex.org,,,,,OPENALEX_API_KEY not configured
+2026-12-01T14:42:09+00:00,10.1016/j.mtcomm.2024.108615,ELSEVIER_API,permission,API_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T14:42:09+00:00,10.1016/j.matlet.2026.140165,ELSEVIER_API,permission,API_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T14:42:09+00:00,10.1016/j.jmrt.2025.02.239,ELSEVIER_API,permission,API_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T14:42:09+00:00,10.1016/j.jmrt.2025.12.092,ELSEVIER_API,permission,API_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T14:42:09+00:00,10.1016/j.jmrt.2026.06.241,ELSEVIER_API,permission,API_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T14:42:09+00:00,10.1016/j.commatsci.2025.114407,ELSEVIER_API,permission,API_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T14:42:09+00:00,10.1016/j.rineng.2025.107366,ELSEVIER_API,permission,API_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T14:42:09+00:00,10.1016/j.jmapro.2026.07.081,ELSEVIER_API,permission,API_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T14:42:09+00:00,10.1016/j.sciaf.2025.e03169,ELSEVIER_API,permission,API_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T14:42:09+00:00,10.1016/j.addma.2019.03.019,ELSEVIER_API,permission,API_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T14:42:09+00:00,10.1016/j.jallcom.2026.187906,ELSEVIER_API,permission,API_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T14:42:09+00:00,10.1016/j.jmapro.2026.01.004,ELSEVIER_API,permission,API_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T14:42:09+00:00,10.1016/j.patcog.2025.112410,ELSEVIER_API,permission,API_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T14:42:09+00:00,10.1016/j.mtcomm.2025.112551,ELSEVIER_API,permission,API_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T14:42:09+00:00,10.1016/j.optlastec.2026.115680,ELSEVIER_API,permission,API_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T14:42:09+00:00,10.1016/j.surfcoat.2024.131536,ELSEVIER_API,permission,API_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T14:42:09+00:00,10.1016/j.mtcomm.2024.109643,ELSEVIER_API,permission,API_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T14:42:09+00:00,10.1016/j.optlastec.2023.110302,ELSEVIER_API,permission,API_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T14:42:09+00:00,10.1016/j.optlastec.2024.112086,ELSEVIER_API,permission,API_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T14:42:09+00:00,10.1016/j.surfcoat.2024.131575,ELSEVIER_API,permission,API_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T14:42:09+00:00,10.1016/j.matchar.2026.116265,ELSEVIER_API,permission,API_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T14:42:09+00:00,10.1016/j.jmapro.2024.11.052,ELSEVIER_API,permission,API_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T14:42:09+00:00,10.1016/j.ijmecsci.2025.110861,ELSEVIER_API,permission,API_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T14:42:11+00:00,10.1016/j.mtla.2022.101643,ZENODO_PUBLIC_DATA,DSC.zip,SUPPLEMENT_VERIFIED,,https://zenodo.org,,,cc-by-4.0,1384f29159460289c98a88088baa68713596cbd32f6b17eb018a609905eaa604,2191277 bytes; upstream MD5 matched
+2026-12-01T14:42:11+00:00,10.1016/j.mtla.2022.101643,ZENODO_PUBLIC_DATA,Thermal_Field_Calculation.zip,SUPPLEMENT_VERIFIED,,https://zenodo.org,,,cc-by-4.0,0a5e8c78b1a98072d09508915e435d2c2475204fc2daf19208722512bf43f0e0,21898 bytes; upstream MD5 matched
+2026-12-01T14:42:11+00:00,10.1016/j.mtla.2022.101643,ZENODO_PUBLIC_DATA,README.txt,SUPPLEMENT_VERIFIED,,https://zenodo.org,,,cc-by-4.0,1ff824d657aff026f1a2df99e3508636ada991e4af5314855294c13bb4743b41,474 bytes; upstream MD5 matched
+2026-12-01T14:42:11+00:00,10.1016/j.mtla.2022.101643,ZENODO_PUBLIC_DATA,Hardness.zip,SUPPLEMENT_VERIFIED,,https://zenodo.org,,,cc-by-4.0,5f4e91c641bc01d8853819e437ab68827b383c129d0f75001c9d2e6130fb2065,110862 bytes; upstream MD5 matched
+2026-12-01T14:42:11+00:00,10.1016/j.mtla.2022.101643,ZENODO_PUBLIC_DATA,Figures.zip,SUPPLEMENT_VERIFIED,,https://zenodo.org,,,cc-by-4.0,d354895b9747ab375c3e703a29c2f6bd7a7978643f9b86eb0976467134aaa7df,17288177 bytes; upstream MD5 matched
+2026-12-01T14:42:11+00:00,10.1016/j.mtla.2022.101643,ZENODO_PUBLIC_DATA,EBSD.zip,DEFERRED_OUTSIDE_HARDNESS_AUDIT,,https://zenodo.org,,,cc-by-4.0,,420348184 bytes
+2026-12-01T14:42:11+00:00,10.1016/j.mtla.2022.101643,ZENODO_PUBLIC_DATA,Coaxial_Monitoring.zip,DEFERRED_OUTSIDE_HARDNESS_AUDIT,,https://zenodo.org,,,cc-by-4.0,,17030834721 bytes
+2026-12-01T14:44:58+00:00,10.1016/j.mtcomm.2024.108615,ELSEVIER_API,unauthenticated_control,TEMPORARY_FAILURE,429,https://api.elsevier.com,,,,,Keyless META_ABS diagnostic; no retry and no entitlement inference
+2026-12-01T14:45:00+00:00,10.1016/j.mtcomm.2024.108615,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:45:00+00:00,10.1016/j.optlastec.2026.115680,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:45:00+00:00,10.1016/j.matlet.2026.140165,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:45:00+00:00,10.1016/j.surfcoat.2024.131536,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:45:00+00:00,10.1016/j.mtcomm.2024.109643,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:45:00+00:00,10.1016/j.optlastec.2023.110302,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:45:00+00:00,10.1016/j.jmrt.2025.02.239,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:45:00+00:00,10.1016/j.optlastec.2024.112086,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:45:00+00:00,10.3390/coatings14091103,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:45:00+00:00,10.1016/j.addma.2019.03.019,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:45:00+00:00,10.1016/j.surfcoat.2024.131575,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:45:00+00:00,10.1016/j.mtla.2022.101643,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:45:00+00:00,10.1016/j.jmrt.2025.12.092,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:45:00+00:00,10.1016/j.matchar.2026.116265,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:45:00+00:00,10.1016/j.jmapro.2024.11.052,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:45:00+00:00,10.1016/j.jmrt.2026.06.241,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:45:00+00:00,10.1016/j.ijmecsci.2025.110861,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:45:00+00:00,10.1088/2632-2153/adae53,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:45:00+00:00,10.1038/s41524-025-01811-2,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:45:00+00:00,10.3390/ma19173793,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:45:00+00:00,10.1007/s10994-016-5546-z,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:45:00+00:00,10.1016/j.commatsci.2025.114407,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:45:00+00:00,10.1016/j.matdes.2024.113115,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:45:00+00:00,10.1016/j.jallcom.2026.187906,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:45:00+00:00,10.1016/j.jmapro.2026.01.004,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:45:00+00:00,10.1287/ijds.2023.0022,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:45:00+00:00,10.1137/21M1436816,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:45:00+00:00,10.1016/j.rineng.2025.107366,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:45:00+00:00,10.1016/j.patcog.2025.112410,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:45:00+00:00,10.1038/s41524-026-02248-x,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:45:00+00:00,10.1016/j.jmapro.2026.07.081,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:45:00+00:00,10.1016/j.sciaf.2025.e03169,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:45:00+00:00,10.1016/j.mtcomm.2025.112551,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:45:00+00:00,10.1038/s41524-026-02089-8,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:45:00+00:00,10.1007/s00339-026-09601-3,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:45:00+00:00,10.1080/17452759.2026.2737563,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:45:01+00:00,10.16490/j.cnki.issn.1001-3660.2026.20.011,OPENALEX_METADATA,work,NOT_AVAILABLE,404,https://api.openalex.org,,,,,HTTP_404
+2026-12-01T14:45:03+00:00,10.1016/j.mtcomm.2024.108615,EDGE_BROWSER,inbox,ALREADY_IMPORTED,,,pdf,,,94267429bff8726dd87e9d68d36421f9a9835e3d21ed4ccbf101434d2b9c259f,
+2026-12-01T14:47:33+00:00,10.1016/j.mtcomm.2024.108615,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:47:33+00:00,10.1016/j.matlet.2026.140165,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:47:33+00:00,10.1016/j.optlastec.2026.115680,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:47:33+00:00,10.1016/j.surfcoat.2024.131536,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:47:33+00:00,10.1016/j.mtcomm.2024.109643,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:47:33+00:00,10.1016/j.optlastec.2023.110302,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:47:33+00:00,10.1016/j.jmrt.2025.02.239,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:47:33+00:00,10.1016/j.optlastec.2024.112086,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:47:33+00:00,10.3390/coatings14091103,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:47:33+00:00,10.1016/j.addma.2019.03.019,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:47:33+00:00,10.1016/j.surfcoat.2024.131575,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:47:33+00:00,10.1016/j.mtla.2022.101643,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:47:33+00:00,10.1016/j.jmrt.2025.12.092,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:47:33+00:00,10.1016/j.matchar.2026.116265,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:47:33+00:00,10.1016/j.jmapro.2024.11.052,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:47:33+00:00,10.1016/j.jmrt.2026.06.241,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:47:33+00:00,10.1016/j.ijmecsci.2025.110861,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:47:33+00:00,10.1088/2632-2153/adae53,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:47:33+00:00,10.1038/s41524-025-01811-2,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:47:33+00:00,10.3390/ma19173793,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:47:33+00:00,10.1007/s10994-016-5546-z,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:47:33+00:00,10.1016/j.commatsci.2025.114407,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:47:33+00:00,10.1016/j.matdes.2024.113115,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:47:33+00:00,10.1016/j.jallcom.2026.187906,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:47:33+00:00,10.1016/j.jmapro.2026.01.004,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:47:33+00:00,10.1287/ijds.2023.0022,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:47:33+00:00,10.1137/21M1436816,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:47:33+00:00,10.1016/j.rineng.2025.107366,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:47:33+00:00,10.1016/j.patcog.2025.112410,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:47:33+00:00,10.1038/s41524-026-02248-x,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:47:33+00:00,10.1016/j.jmapro.2026.07.081,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:47:33+00:00,10.1016/j.sciaf.2025.e03169,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:47:33+00:00,10.1016/j.mtcomm.2025.112551,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:47:33+00:00,10.1038/s41524-026-02089-8,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:47:33+00:00,10.1007/s00339-026-09601-3,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:47:33+00:00,10.1080/17452759.2026.2737563,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T14:47:33+00:00,10.16490/j.cnki.issn.1001-3660.2026.20.011,OPENALEX_METADATA,work,NOT_AVAILABLE,404,https://api.openalex.org,,,,,HTTP_404
+2026-12-01T16:15:37+00:00,10.1016/j.matlet.2026.140165,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:15:37+00:00,10.1016/j.optlastec.2026.115680,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:15:37+00:00,10.1016/j.surfcoat.2024.131536,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:15:37+00:00,10.1016/j.mtcomm.2024.108615,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:15:37+00:00,10.1016/j.mtcomm.2024.109643,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:15:37+00:00,10.1016/j.optlastec.2023.110302,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:15:37+00:00,10.1016/j.jmrt.2025.02.239,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:15:37+00:00,10.1016/j.optlastec.2024.112086,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:15:37+00:00,10.3390/coatings14091103,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:15:37+00:00,10.1016/j.addma.2019.03.019,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:15:37+00:00,10.1016/j.surfcoat.2024.131575,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:15:37+00:00,10.1016/j.mtla.2022.101643,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:15:37+00:00,10.1016/j.jmrt.2025.12.092,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:15:37+00:00,10.1016/j.matchar.2026.116265,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:15:37+00:00,10.1016/j.jmapro.2024.11.052,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:15:37+00:00,10.1016/j.jmrt.2026.06.241,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:15:37+00:00,10.1016/j.ijmecsci.2025.110861,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:15:37+00:00,10.1088/2632-2153/adae53,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:15:37+00:00,10.1038/s41524-025-01811-2,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:15:37+00:00,10.3390/ma19173793,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:15:37+00:00,10.1007/s10994-016-5546-z,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:15:37+00:00,10.1016/j.commatsci.2025.114407,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:15:37+00:00,10.1016/j.matdes.2024.113115,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:15:37+00:00,10.1016/j.jallcom.2026.187906,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:15:37+00:00,10.1016/j.jmapro.2026.01.004,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:15:37+00:00,10.1287/ijds.2023.0022,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:15:37+00:00,10.1137/21M1436816,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:15:37+00:00,10.1016/j.rineng.2025.107366,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:15:37+00:00,10.1016/j.patcog.2025.112410,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:15:37+00:00,10.1038/s41524-026-02248-x,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:15:37+00:00,10.1016/j.jmapro.2026.07.081,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:15:37+00:00,10.1016/j.sciaf.2025.e03169,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:15:38+00:00,10.1016/j.mtcomm.2025.112551,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:15:38+00:00,10.1038/s41524-026-02089-8,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:15:38+00:00,10.1007/s00339-026-09601-3,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:15:38+00:00,10.1080/17452759.2026.2737563,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:15:42+00:00,10.16490/j.cnki.issn.1001-3660.2026.20.011,OPENALEX_METADATA,work,NOT_AVAILABLE,404,https://api.openalex.org,,,,,HTTP_404
+2026-12-01T16:15:42+00:00,10.1016/j.jmrt.2025.02.239,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T16:15:42+00:00,10.1016/j.jmrt.2025.12.092,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T16:15:42+00:00,10.1016/j.jmrt.2026.06.241,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T16:15:42+00:00,10.1016/j.commatsci.2025.114407,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T16:15:42+00:00,10.1016/j.jmrt.2025.02.239,PUBLIC_OA_DISCOVERY,pdf_locations,NOT_AVAILABLE,,,,,,,No direct PDF candidate from configured public sources
+2026-12-01T16:15:42+00:00,10.1016/j.jmrt.2025.12.092,PUBLIC_OA_DISCOVERY,pdf_locations,NOT_AVAILABLE,,,,,,,No direct PDF candidate from configured public sources
+2026-12-01T16:15:42+00:00,10.1016/j.jmrt.2026.06.241,PUBLIC_OA_DISCOVERY,pdf_locations,NOT_AVAILABLE,,,,,,,No direct PDF candidate from configured public sources
+2026-12-01T16:15:42+00:00,10.1016/j.rineng.2025.107366,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T16:15:42+00:00,10.1016/j.sciaf.2025.e03169,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T16:15:42+00:00,10.1007/s00339-026-09601-3,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T16:15:42+00:00,10.1016/j.rineng.2025.107366,PUBLIC_OA_DISCOVERY,pdf_locations,NOT_AVAILABLE,,,,,,,No direct PDF candidate from configured public sources
+2026-12-01T16:15:42+00:00,10.1016/j.sciaf.2025.e03169,PUBLIC_OA_DISCOVERY,pdf_locations,NOT_AVAILABLE,,,,,,,No direct PDF candidate from configured public sources
+2026-12-01T16:15:42+00:00,10.1016/j.jallcom.2026.187906,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T16:15:42+00:00,10.1016/j.jallcom.2026.187906,PUBLIC_OA_DISCOVERY,pdf_locations,NOT_AVAILABLE,,,,,,,No direct PDF candidate from configured public sources
+2026-12-01T16:15:42+00:00,10.1016/j.surfcoat.2024.131536,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T16:15:42+00:00,10.1016/j.surfcoat.2024.131536,PUBLIC_OA_DISCOVERY,pdf_locations,NOT_AVAILABLE,,,,,,,No direct PDF candidate from configured public sources
+2026-12-01T16:15:42+00:00,10.1016/j.matchar.2026.116265,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T16:15:42+00:00,10.1016/j.matchar.2026.116265,PUBLIC_OA_DISCOVERY,pdf_locations,NOT_AVAILABLE,,,,,,,No direct PDF candidate from configured public sources
+2026-12-01T16:15:42+00:00,10.1016/j.addma.2019.03.019,ELSEVIER_OPEN_MANUSCRIPT,public_landing,USER_ACTION_REQUIRED,403,https://www.sciencedirect.com,,,,,HTTP_403
+2026-12-01T16:15:42+00:00,10.1016/j.addma.2019.03.019,UNPAYWALL,lookup,USER_ACTION_REQUIRED,,,,,,,UNPAYWALL_EMAIL not configured; no request sent
+2026-12-01T16:15:43+00:00,10.1016/j.addma.2019.03.019,ELSEVIER_OPEN_MANUSCRIPT,pdf,USER_ACTION_REQUIRED,403,https://www.sciencedirect.com,pdf,,,,HTTP_403
+2026-12-01T16:15:46+00:00,10.1007/s00339-026-09601-3,CROSSREF_PUBLISHER_OA_LINK,pdf,DOWNLOADED,200,https://link.springer.com,pdf,,,,
+2026-12-01T16:15:47+00:00,10.1007/s00339-026-09601-3,CROSSREF_PUBLISHER_OA_LINK,pdf,REJECTED,,https://link.springer.com,pdf,,,,PDF_MAGIC_MISMATCH
+2026-12-01T16:15:49+00:00,10.1016/j.commatsci.2025.114407,OPEN_REPOSITORY_FRAUNHOFER,pdf,RETRY,,https://publica-rest.fraunhofer.de,,,,,ReadTimeout
+2026-12-01T16:15:57+00:00,10.1016/j.commatsci.2025.114407,OPEN_REPOSITORY_FRAUNHOFER,pdf,RETRY,,https://publica-rest.fraunhofer.de,,,,,ReadTimeout
+2026-12-01T16:16:06+00:00,10.1016/j.commatsci.2025.114407,OPEN_REPOSITORY_FRAUNHOFER,pdf,RETRY,,https://publica-rest.fraunhofer.de,,,,,ReadTimeout
+2026-12-01T16:16:17+00:00,10.1016/j.commatsci.2025.114407,OPEN_REPOSITORY_FRAUNHOFER,pdf,TEMPORARY_FAILURE,,https://publica-rest.fraunhofer.de,pdf,,,,ReadTimeout
+2026-12-01T16:16:24+00:00,10.1016/j.commatsci.2025.114407,OPENALEX_OA_LOCATION,pdf,RETRY,,https://publica.fraunhofer.de,,,,,ReadTimeout
+2026-12-01T16:16:32+00:00,10.1016/j.commatsci.2025.114407,OPENALEX_OA_LOCATION,pdf,RETRY,,https://publica.fraunhofer.de,,,,,ReadTimeout
+2026-12-01T16:16:41+00:00,10.1016/j.commatsci.2025.114407,OPENALEX_OA_LOCATION,pdf,RETRY,,https://publica.fraunhofer.de,,,,,ReadTimeout
+2026-12-01T16:16:52+00:00,10.1016/j.commatsci.2025.114407,OPENALEX_OA_LOCATION,pdf,TEMPORARY_FAILURE,,https://publica.fraunhofer.de,pdf,,,,ReadTimeout
+2026-12-01T16:16:52+00:00,10.1016/j.commatsci.2025.114407,OPENALEX_CONTENT_API,pdf,API_AUTH_REQUIRED,,https://content.openalex.org,,,,,OPENALEX_API_KEY not configured
+2026-12-01T16:16:52+00:00,10.1016/j.commatsci.2025.114407,OPENALEX_CONTENT_API,grobid-xml,API_AUTH_REQUIRED,,https://content.openalex.org,,,,,OPENALEX_API_KEY not configured
+2026-12-01T16:16:52+00:00,10.1016/j.mtcomm.2024.108615,ELSEVIER_API,permission,ACCOUNT_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T16:16:52+00:00,10.1016/j.jmrt.2025.02.239,ELSEVIER_API,permission,ACCOUNT_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T16:16:52+00:00,10.1016/j.matlet.2026.140165,ELSEVIER_API,permission,ACCOUNT_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T16:16:52+00:00,10.1016/j.jmrt.2025.12.092,ELSEVIER_API,permission,ACCOUNT_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T16:16:52+00:00,10.1016/j.jmrt.2026.06.241,ELSEVIER_API,permission,ACCOUNT_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T16:16:52+00:00,10.1016/j.commatsci.2025.114407,ELSEVIER_API,permission,ACCOUNT_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T16:16:52+00:00,10.1016/j.rineng.2025.107366,ELSEVIER_API,permission,ACCOUNT_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T16:16:52+00:00,10.1016/j.sciaf.2025.e03169,ELSEVIER_API,permission,ACCOUNT_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T16:16:52+00:00,10.1016/j.addma.2019.03.019,ELSEVIER_API,permission,ACCOUNT_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T16:16:52+00:00,10.1016/j.jallcom.2026.187906,ELSEVIER_API,permission,ACCOUNT_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T16:16:52+00:00,10.1016/j.surfcoat.2024.131536,ELSEVIER_API,permission,ACCOUNT_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T16:16:52+00:00,10.1016/j.matchar.2026.116265,ELSEVIER_API,permission,ACCOUNT_AUTH_REQUIRED,,,,,,,ELSEVIER_API_KEY not configured; authenticated request not sent
+2026-12-01T16:27:40+00:00,10.1016/j.mtcomm.2024.108615,EDGE_BROWSER,inbox,IMPORTED,,,pdf,,,f1d5efd3292071792b4d547b8846538ba0a90eed9823c53596ed166451a23c98,
+2026-12-01T16:27:40+00:00,10.1016/j.addma.2019.03.019,EDGE_BROWSER,inbox,IMPORTED,,,pdf,,,c3dc80f901e5a8f904e08ac5960b0f2cd1a17dfe7662b6f7db0e8f3e9c43cb13,
+2026-12-01T16:36:23+00:00,10.1016/j.commatsci.2025.114407,EDGE_BROWSER,inbox,IMPORTED,,,pdf,,,b25c29a6633623278bf1fab19837cc5a6ee81aad08aee2f46b2f0f51d190ce49,
+2026-12-01T16:36:23+00:00,10.1016/j.matlet.2026.140165,EDGE_BROWSER,inbox,IMPORTED,,,pdf,,,61282279be94e97c63cee4678286837f56d6fa12e0410c8ab8e52afbb7a8d33e,
+2026-12-01T16:36:23+00:00,10.1016/j.jallcom.2026.187906,EDGE_BROWSER,inbox,IMPORTED,,,pdf,,,7a74b3dbd1a9e5330f1152935cdf3c854aaa2e2279023ac823627c933eebb9cb,
+2026-12-01T16:36:23+00:00,10.1016/j.jmrt.2025.02.239,EDGE_BROWSER,inbox,IMPORTED,,,pdf,,,83fa942169a419cd04a18650cc7556bca5e4a06b09378366fa12ac7cc7a8b78d,
+2026-12-01T16:36:23+00:00,10.1016/j.jmrt.2026.06.241,EDGE_BROWSER,inbox,IMPORTED,,,pdf,,,61c87cabd883348c9de0e3e49d036e54831fffdfae415eac113b9704f34498be,
+2026-12-01T16:36:23+00:00,10.1016/j.jmrt.2025.12.092,EDGE_BROWSER,inbox,IMPORTED,,,pdf,,,f5ce5d355ec86dc41a454bfc2d5eaa6b34e2e5942c630873dd81b3782ecb0ed6,
+2026-12-01T16:36:23+00:00,10.1016/j.surfcoat.2024.131536,EDGE_BROWSER,inbox,IMPORTED,,,pdf,,,f50c7a351f5e9a95787d2a79f13dbce4719c5eee560307b5c91942420e817d45,
+2026-12-01T16:36:24+00:00,10.1016/j.rineng.2025.107366,EDGE_BROWSER,inbox,IMPORTED,,,pdf,,,44a81358b13ec7639a73d36893180507f64aadc8c5d331daa74f2c47417e3bdc,
+2026-12-01T16:36:24+00:00,10.1016/j.matchar.2026.116265,EDGE_BROWSER,inbox,IMPORTED,,,pdf,,,99b228ca12376d458ac004282db78fb395fe317d1d306c5ee9cfc40a0cd981bd,
+2026-12-01T16:36:24+00:00,10.1016/j.optlastec.2026.115680,EDGE_BROWSER,inbox,IMPORTED,,,pdf,,,79d1761a1efd41930e0b6500b9df31f0289da0f8e95aabe2d31650e372bd83aa,
+2026-12-01T16:36:24+00:00,10.1016/j.sciaf.2025.e03169,EDGE_BROWSER,inbox,IMPORTED,,,pdf,,,8ea7d74b86109f0c08d05ffcbe6c466ed82ea62cf10279e8a09b902e7e42f76f,
+2026-12-01T16:36:24+00:00,10.1016/j.mtcomm.2024.109643,EDGE_BROWSER,inbox,IMPORTED,,,pdf,,,11d9a1421cd960fcca8b2d6caf89e7fe039b60224a8b5c66cfbc658ec19b82d2,
+2026-12-01T16:45:11+00:00,10.1016/j.mtcomm.2024.108615,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:45:11+00:00,10.1016/j.matlet.2026.140165,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:45:11+00:00,10.1016/j.optlastec.2026.115680,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:45:11+00:00,10.1016/j.surfcoat.2024.131536,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:45:11+00:00,10.1016/j.mtcomm.2024.109643,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:45:11+00:00,10.1016/j.optlastec.2023.110302,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:45:11+00:00,10.1016/j.jmrt.2025.02.239,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:45:11+00:00,10.1016/j.optlastec.2024.112086,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:45:11+00:00,10.3390/coatings14091103,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:45:11+00:00,10.1016/j.addma.2019.03.019,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:45:11+00:00,10.1016/j.surfcoat.2024.131575,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:45:11+00:00,10.1016/j.mtla.2022.101643,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:45:11+00:00,10.1016/j.jmrt.2025.12.092,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:45:11+00:00,10.1016/j.matchar.2026.116265,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:45:11+00:00,10.1016/j.jmapro.2024.11.052,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:45:11+00:00,10.1016/j.jmrt.2026.06.241,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:45:11+00:00,10.1016/j.ijmecsci.2025.110861,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:45:11+00:00,10.1088/2632-2153/adae53,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:45:11+00:00,10.1038/s41524-025-01811-2,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:45:11+00:00,10.3390/ma19173793,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:45:11+00:00,10.1007/s10994-016-5546-z,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:45:11+00:00,10.1016/j.commatsci.2025.114407,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:45:11+00:00,10.1016/j.matdes.2024.113115,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:45:11+00:00,10.1016/j.jallcom.2026.187906,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:45:11+00:00,10.1016/j.jmapro.2026.01.004,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:45:11+00:00,10.1287/ijds.2023.0022,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:45:11+00:00,10.1137/21M1436816,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:45:11+00:00,10.1016/j.rineng.2025.107366,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:45:11+00:00,10.1016/j.patcog.2025.112410,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:45:11+00:00,10.1038/s41524-026-02248-x,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:45:11+00:00,10.1016/j.jmapro.2026.07.081,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:45:11+00:00,10.1016/j.sciaf.2025.e03169,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:45:11+00:00,10.1016/j.mtcomm.2025.112551,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:45:11+00:00,10.1038/s41524-026-02089-8,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:45:11+00:00,10.1007/s00339-026-09601-3,OPENALEX_METADATA,work,AVAILABLE_METADATA,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:45:11+00:00,10.1080/17452759.2026.2737563,OPENALEX_METADATA,work,OA_AVAILABLE,,https://api.openalex.org,,,,,Work identity and cache fields
+2026-12-01T16:45:12+00:00,10.16490/j.cnki.issn.1001-3660.2026.20.011,OPENALEX_METADATA,work,NOT_AVAILABLE,404,https://api.openalex.org,,,,,HTTP_404
+2026-12-01T16:45:12+00:00,10.1016/j.commatsci.2025.114407,OPENALEX_CONTENT_API,pdf,API_AUTH_REQUIRED,,https://content.openalex.org,,,,,OPENALEX_API_KEY not configured
+2026-12-01T16:45:12+00:00,10.1016/j.commatsci.2025.114407,OPENALEX_CONTENT_API,grobid-xml,API_AUTH_REQUIRED,,https://content.openalex.org,,,,,OPENALEX_API_KEY not configured
+2026-12-01T16:45:12+00:00,10.1016/j.jmapro.2026.07.081,OPENALEX_CONTENT_API,pdf,API_AUTH_REQUIRED,,https://content.openalex.org,,,,,OPENALEX_API_KEY not configured
+2026-12-01T16:45:12+00:00,10.1016/j.jmapro.2026.07.081,OPENALEX_CONTENT_API,grobid-xml,API_AUTH_REQUIRED,,https://content.openalex.org,,,,,OPENALEX_API_KEY not configured
+2026-12-01T16:45:12+00:00,10.1080/17452759.2026.2737563,OPENALEX_CONTENT_API,pdf,API_AUTH_REQUIRED,,https://content.openalex.org,,,,,OPENALEX_API_KEY not configured
+2026-12-01T16:45:12+00:00,10.1080/17452759.2026.2737563,OPENALEX_CONTENT_API,grobid-xml,API_AUTH_REQUIRED,,https://content.openalex.org,,,,,OPENALEX_API_KEY not configured
+2026-12-01T16:45:12+00:00,10.1287/ijds.2023.0022,OPENALEX_CONTENT_API,pdf,API_AUTH_REQUIRED,,https://content.openalex.org,,,,,OPENALEX_API_KEY not configured
+2026-12-01T16:45:12+00:00,10.1287/ijds.2023.0022,OPENALEX_CONTENT_API,grobid-xml,API_AUTH_REQUIRED,,https://content.openalex.org,,,,,OPENALEX_API_KEY not configured
+2026-12-01T16:45:12+00:00,10.1137/21M1436816,OPENALEX_CONTENT_API,pdf,API_AUTH_REQUIRED,,https://content.openalex.org,,,,,OPENALEX_API_KEY not configured
+2026-12-01T16:45:12+00:00,10.1137/21M1436816,OPENALEX_CONTENT_API,grobid-xml,API_AUTH_REQUIRED,,https://content.openalex.org,,,,,OPENALEX_API_KEY not configured
+2026-12-01T16:45:12+00:00,10.1016/j.patcog.2025.112410,OPENALEX_CONTENT_API,pdf,API_AUTH_REQUIRED,,https://content.openalex.org,,,,,OPENALEX_API_KEY not configured
+2026-12-01T16:45:12+00:00,10.1016/j.patcog.2025.112410,OPENALEX_CONTENT_API,grobid-xml,API_AUTH_REQUIRED,,https://content.openalex.org,,,,,OPENALEX_API_KEY not configured

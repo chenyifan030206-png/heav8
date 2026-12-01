@@ -1,0 +1,68 @@
+[
+  {
+    "file": "hea16.html",
+    "url": "https://www.mdpi.com/1996-1944/17/17/4243",
+    "status": 200,
+    "sha256": "15140eb58177aa60a6303142a9c77c838fc503e4462a23e5c5db4f4008c96fd6"
+  },
+  {
+    "file": "hea16.pdf",
+    "url": "https://mdpi-res.com/d_attachment/materials/materials-17-04243/article_deploy/materials-17-04243.pdf",
+    "status": 200,
+    "sha256": "c5c3ea76fac8e14241aeb505b90f740d1d2a6106b48055c5107f4e5f1839f9c8"
+  },
+  {
+    "file": "hea25.html",
+    "url": "https://www.mdpi.com/1996-1944/18/19/4463",
+    "status": 200,
+    "sha256": "59bf6e3b60623289c3119dff1972c90c957a3dcc997c2a0a2e6eb975e7c5bd1b"
+  },
+  {
+    "file": "hea25.pdf",
+    "url": "https://mdpi-res.com/d_attachment/materials/materials-18-04463/article_deploy/materials-18-04463.pdf",
+    "status": 200,
+    "sha256": "9329b18573592cfc7f8aa210312a80a33f8c01bffff910a9cda8cf994210bd9a"
+  },
+  {
+    "file": "in718-table4.html",
+    "url": "https://link.springer.com/article/10.1007/s40194-026-02629-2/tables/4",
+    "status": 200,
+    "sha256": "6e1adac98b35dcf3e76d48a8a7ea0cfed5d8fc29683ea77f21fd0a2b8bd96de7"
+  },
+  {
+    "file": "in718-table5.html",
+    "url": "https://link.springer.com/article/10.1007/s40194-026-02629-2/tables/5",
+    "status": 200,
+    "sha256": "1a5ff6e27e442688c7b77b23eb71bccf915e5e22c3691f49c0fb44c3a2615b7d"
+  },
+  {
+    "file": "in718.html",
+    "url": "https://link.springer.com/article/10.1007/s40194-026-02629-2",
+    "status": 200,
+    "sha256": "1f9ef5db266924516cc42074f5d1a1fedd293ffe5c3939144a74096bbe34f62d"
+  },
+  {
+    "file": "ss316-repo.html",
+    "url": "https://doi.org/10.1184/R1/26065804",
+    "status": "Response status code does not indicate success: 403 (Forbidden).",
+    "sha256": null
+  },
+  {
+    "file": "ss316.html",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12351335/",
+    "status": 200,
+    "sha256": "6802c719c146b2866c6ad71e1a246381327adccbbbcce23084b6a195ca998b68"
+  },
+  {
+    "file": "ti64-parameters.zip",
+    "url": "https://zenodo.org/records/19727700/files/DED_LB_Powder_Ti_alloy_parameters.zip?download=1",
+    "status": 200,
+    "sha256": "b7cc8b416e1325130bc6b600aca3274185cbc7a45b43413618e7e01f9b75f18d"
+  },
+  {
+    "file": "ti64.json",
+    "url": "https://zenodo.org/api/records/19727700",
+    "status": 200,
+    "sha256": "b37fde907cc3fe706a21b50e84a663572be643122bcaf5a8efb6d724055c0907"
+  }
+]

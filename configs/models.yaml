@@ -1,0 +1,13 @@
+M0: {}
+M1: {alpha: [100, 10, 1, 0.1, 0.01]}
+M2: {alpha: [100, 10, 1, 0.1, 0.01]}
+M3: {C: [0.3, 1, 3, 10], epsilon: [0.15, 0.05], gamma: [scale, 0.3, 1]}
+M4: {max_depth: [2, 4, null], min_samples_leaf: [3, 2, 1], max_features: [sqrt, 1.0]}
+M5: {max_depth: [1, 2, 3], reg_lambda: [10, 1], n_estimators: [50, 150], learning_rate: [0.03, 0.1]}
+M6: {ard: [false, true], shape: [m32, m52, rbf]}
+M7: {}
+M8-Fast: {}
+M8: {}
+M9: {interaction: [false, true], w: [0.25, 0.5, 0.75]}
+M9-additive: {interaction: [false], w: [0.25, 0.5, 0.75]}
+M9-interaction: {interaction: [true], w: [0.25, 0.5, 0.75]}

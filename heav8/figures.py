@@ -91,6 +91,7 @@ def draw(out):
                      xlabel="Nearest distance / training cutoff")
         output(fig,root/"residual_domain")
     from .report import table
+    from .benchmark import load_dataset
     profile=table("profile_predictions")
     if not profile.empty:
         source=profile.query("method=='separable'").copy()
@@ -103,6 +104,12 @@ def draw(out):
             axis.plot(d.u,d.yhat,ls="--",color=COLORS[0],lw=1.2)
             axis.plot(d.u,d.y,color="#222222",lw=1.1)
             axis.set(title=track)
+        handles=[
+            plt.Line2D([],[],color="#222222",label="Published coefficient profile"),
+            plt.Line2D([],[],color=COLORS[0],ls="--",label="OOF prediction"),
+            plt.Line2D([],[],color=COLORS[0],alpha=.25,lw=7,label="90% observation interval"),
+        ]
+        fig.legend(handles=handles,loc="outside upper center",ncols=3,frameon=False,fontsize=8)
         fig.supxlabel("Normalized lateral coordinate")
         fig.supylabel("Bead height (mm)")
         output(fig,root/"functional")
@@ -115,7 +122,9 @@ def draw(out):
         a.to_csv(root/"learning_source.csv",index=False)
         fig,axes=plt.subplots(2,2,figsize=(7.1,5.7),layout="constrained")
         for axis,(target,g) in zip(axes.flat,a.groupby("target"),strict=False):
-            for i,(name,h) in enumerate(g.groupby("series")):
+            ordering=("M1/F2","M6/F1","M6/F2","M8-Fast/F2","M9/F2")
+            for name,h in g.groupby("series"):
+                i=ordering.index(name)
                 axis.plot(h.n_groups,h["median"],marker=MARKERS[i%4],color=COLORS[i%4],
                           ls=("-","--",":","-.")[i//4],label=name)
             axis.set(title=target,xlabel="Training groups",ylabel=f"Median fold MAE ({UNITS[target]})")
@@ -125,7 +134,10 @@ def draw(out):
     if not active.empty:
         d=active.query("dataset=='HEA25' and model=='M9'").copy()
         d["scaled_mae"]=d.mae/d.reference_iqr.where(d.reference_iqr>0)
+        d=d.drop_duplicates(["fold","seed","policy","budget","target"])
         by_run=d.groupby(["fold","seed","policy","budget"]).scaled_mae.mean().reset_index()
+        matched=by_run.groupby(["fold","seed"]).size().loc[lambda lengths:lengths==20].index
+        by_run=by_run.set_index(["fold","seed"]).loc[matched].reset_index()
         total=by_run.groupby(["policy","budget"]).scaled_mae.agg(["median","size"]).reset_index()
         total.to_csv(root/"active_source.csv",index=False)
         fig,axis=plt.subplots(figsize=(5.1,3.25),layout="constrained")
@@ -134,3 +146,35 @@ def draw(out):
         axis.set(xlabel="Revealed groups",ylabel="Median IQR-normalized MAE",xticks=[6,8,10,12,14])
         axis.legend(frameon=False,fontsize=8)
         output(fig,root/"active")
+
+    trace=table("active_trace")
+    if not trace.empty:
+        trace=trace.query("dataset=='HEA25' and model=='M9' and fold==0 and seed==300")
+        trace=trace.drop_duplicates(["policy","budget"]).sort_values("budget")
+        frame,targets=load_dataset("HEA25")
+        frozen=targets["HV"]["42"][0]
+        fig,axes=plt.subplots(2,2,figsize=(7.15,5),layout="constrained")
+        records=[]
+        for ax,(policy,grp) in zip(axes.flat,trace.groupby("policy"),strict=False):
+            first=grp.revealed.iloc[0].split(";")
+            tracks=first+grp.queried.tolist()
+            track_data=frame.loc[frozen["train"],["P_W","v_mm_s","feeder_rpm"]].copy()
+            track_data["energy_J_mm"]=track_data.P_W/track_data.v_mm_s
+            track_data["feed_proxy_rpm_s_mm"]=track_data.feeder_rpm/track_data.v_mm_s
+            track_data["step"]=track_data.index.map({track:i+1 for i,track in enumerate(tracks)})
+            track_data["policy"]=policy
+            records.append(track_data.reset_index())
+            ax.scatter(track_data.energy_J_mm,track_data.feed_proxy_rpm_s_mm,
+                       s=17,facecolors="none",edgecolors="#6f6f6f")
+            a=track_data.loc[first]
+            ax.scatter(a.energy_J_mm,a.feed_proxy_rpm_s_mm,s=25,marker="s",color=COLORS[0])
+            a=track_data.loc[grp.queried]
+            ax.scatter(a.energy_J_mm,a.feed_proxy_rpm_s_mm,s=25,marker="^",color=COLORS[1])
+            for j,row in enumerate(a.itertuples(),start=7):
+                ax.annotate(j,(row.energy_J_mm,row.feed_proxy_rpm_s_mm),
+                            xytext=(3,3),textcoords="offset points",fontsize=7)
+            ax.set(title=policy.replace("_"," "),xlabel="Line energy (J/mm)",
+                   ylabel="Feeder proxy (rpm s/mm)")
+        if records:
+            pd.concat(records).to_csv(root/"active_trajectory_source.csv",index=False)
+        output(fig,root/"active_trajectory")

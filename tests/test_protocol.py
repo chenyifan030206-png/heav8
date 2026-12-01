@@ -163,3 +163,15 @@ def test_frozen_split_and_processed_manifests():
     for filename in ("data/manifests/processed.json","configs/splits/manifest.json"):
         for path,sha in json.loads(Path(filename).read_text()).items():
             assert digest(Path(path))==sha
+
+def test_learning_inner_seed_is_frozen_outer_fold_seed(monkeypatch,tmp_path):
+    import pandas as pd
+    from heav8 import learning
+    frame, targets = load_dataset("HEA25")
+    spec = {"HV":{"42":targets["HV"]["42"][:1]}}
+    monkeypatch.setattr(learning,"load_dataset",lambda dataset:(frame,spec))
+    learning.learning(tmp_path/"curve",["HEA25"],["M1"])
+    log=pd.read_csv(tmp_path/"curve"/"outer_fits.csv")
+    assert set(log.seed)=={spec["HV"]["42"][0]["inner_seed"]}
+    assert set(log.subset_seed)==set(range(100,110))
+    assert log.reused_identical_fit.any()

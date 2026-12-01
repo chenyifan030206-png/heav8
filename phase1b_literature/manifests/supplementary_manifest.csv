@@ -1,8 +1,5 @@
-﻿id,doi,kind,source,evidence,status,local_filename,sha256,bytes
+id,doi,kind,source,evidence,status,local_filename,sha256,bytes
 D01,10.1016/j.mtcomm.2024.108615,availability_note,https://doi.org/10.1016/j.mtcomm.2024.108615,PDF p.14 Data availability: on request,ARTICLE_STATEMENT,,,
-D02,10.1016/j.optlastec.2026.115680,availability_note,https://doi.org/10.1016/j.optlastec.2026.115680,No externally retrievable supplement or repository confirmed during this pass,UNCONFIRMED,,,
-D03,10.1016/j.matlet.2026.140165,availability_note,https://doi.org/10.1016/j.matlet.2026.140165,No externally retrievable supplement or repository confirmed during this pass,UNCONFIRMED,,,
-D04,10.1016/j.surfcoat.2024.131536,availability_note,https://doi.org/10.1016/j.surfcoat.2024.131536,No externally retrievable supplement or repository confirmed during this pass,UNCONFIRMED,,,
 D05,10.1016/j.mtcomm.2024.109643,availability_note,https://doi.org/10.1016/j.mtcomm.2024.109643,No externally retrievable supplement or repository confirmed during this pass,UNCONFIRMED,,,
 D06,10.1016/j.optlastec.2023.110302,availability_note,https://doi.org/10.1016/j.optlastec.2023.110302,No externally retrievable supplement or repository confirmed during this pass,UNCONFIRMED,,,
 D07,10.1016/j.jmrt.2025.02.239,availability_note,https://doi.org/10.1016/j.jmrt.2025.02.239,No externally retrievable supplement or repository confirmed during this pass,UNCONFIRMED,,,
@@ -12,7 +9,6 @@ D10,10.16490/j.cnki.issn.1001-3660.2026.20.011,availability_note,https://doi.org
 M01,10.1016/j.addma.2019.03.019,availability_note,https://doi.org/10.1016/j.addma.2019.03.019,No externally retrievable supplement or repository confirmed during this pass,UNCONFIRMED,,,
 M02,10.1016/j.surfcoat.2024.131575,availability_note,https://doi.org/10.1016/j.surfcoat.2024.131575,No externally retrievable supplement or repository confirmed during this pass,UNCONFIRMED,,,
 M04,10.1016/j.jmrt.2025.12.092,availability_note,https://doi.org/10.1016/j.jmrt.2025.12.092,No externally retrievable supplement or repository confirmed during this pass,UNCONFIRMED,,,
-M05,10.1016/j.matchar.2026.116265,availability_note,https://doi.org/10.1016/j.matchar.2026.116265,No externally retrievable supplement or repository confirmed during this pass,UNCONFIRMED,,,
 M06,10.1016/j.jmapro.2024.11.052,availability_note,https://doi.org/10.1016/j.jmapro.2024.11.052,No externally retrievable supplement or repository confirmed during this pass,UNCONFIRMED,,,
 M07,10.1016/j.jmrt.2026.06.241,availability_note,https://doi.org/10.1016/j.jmrt.2026.06.241,No externally retrievable supplement or repository confirmed during this pass,UNCONFIRMED,,,
 M08,10.1016/j.ijmecsci.2025.110861,availability_note,https://doi.org/10.1016/j.ijmecsci.2025.110861,No externally retrievable supplement or repository confirmed during this pass,UNCONFIRMED,,,
@@ -28,7 +24,6 @@ A07,10.1016/j.jallcom.2026.187906,availability_note,https://doi.org/10.1016/j.ja
 A08,10.1016/j.jmapro.2026.01.004,availability_note,https://doi.org/10.1016/j.jmapro.2026.01.004,No externally retrievable supplement or repository confirmed during this pass,UNCONFIRMED,,,
 A09,10.1287/ijds.2023.0022,availability_note,https://doi.org/10.1287/ijds.2023.0022,No externally retrievable supplement or repository confirmed during this pass,UNCONFIRMED,,,
 A10,10.1137/21M1436816,availability_note,https://doi.org/10.1137/21M1436816,No externally retrievable supplement or repository confirmed during this pass,UNCONFIRMED,,,
-A11,10.1016/j.rineng.2025.107366,availability_note,https://doi.org/10.1016/j.rineng.2025.107366,No externally retrievable supplement or repository confirmed during this pass,UNCONFIRMED,,,
 A12,10.1016/j.patcog.2025.112410,availability_note,https://doi.org/10.1016/j.patcog.2025.112410,No externally retrievable supplement or repository confirmed during this pass,UNCONFIRMED,,,
 A13,10.1038/s41524-026-02248-x,attachment,https://static-content.springer.com/esm/art%3A10.1038%2Fs41524-026-02248-x/MediaObjects/41524_2026_2248_MOESM1_ESM.pdf,"publisher link, Supplementary Information (download PDF )",ProxyError,,,
 C01,10.1016/j.jmapro.2026.07.081,availability_note,https://doi.org/10.1016/j.jmapro.2026.07.081,No externally retrievable supplement or repository confirmed during this pass,UNCONFIRMED,,,
@@ -44,3 +39,12 @@ M03,10.1016/j.mtla.2022.101643,data_attachment,https://zenodo.org/api/records/64
 M03,10.1016/j.mtla.2022.101643,data_attachment,https://zenodo.org/api/records/6451775/files/README.txt/content,Zenodo 6451775; source MD5 matched; cc-by-4.0,LOCAL_ASSET_RETRIEVED,supplementary/M03_zenodo6451775/README.txt,1ff824d657aff026f1a2df99e3508636ada991e4af5314855294c13bb4743b41,474
 M03,10.1016/j.mtla.2022.101643,data_attachment,https://zenodo.org/api/records/6451775/files/Hardness.zip/content,Zenodo 6451775; source MD5 matched; cc-by-4.0,LOCAL_ASSET_RETRIEVED,supplementary/M03_zenodo6451775/Hardness.zip,5f4e91c641bc01d8853819e437ab68827b383c129d0f75001c9d2e6130fb2065,110862
 M03,10.1016/j.mtla.2022.101643,data_attachment,https://zenodo.org/api/records/6451775/files/Figures.zip/content,Zenodo 6451775; source MD5 matched; cc-by-4.0,LOCAL_ASSET_RETRIEVED,supplementary/M03_zenodo6451775/Figures.zip,d354895b9747ab375c3e703a29c2f6bd7a7978643f9b86eb0976467134aaa7df,17288177
+D03,10.1016/j.matlet.2026.140165,publisher_supplement,https://ars.els-cdn.com/content/image/1-s2.0-S0167577X26001242-mmc1.docx,ScienceDirect Appendix A DOCX; ZIP CRC verified; Supplementary Table 3 has paired measured responses for 29 runs and 25 unique recipes; local reading only; redistribution unconfirmed,LOCAL_ASSET_RETRIEVED,supplementary/D03_S01.docx,a5c860b3e14f63f7947b59092419c67590c1615e6b86c1555f5fe668b4cb5ff5,94524539
+M05,10.1016/j.matchar.2026.116265,publisher_supplement,https://www.sciencedirect.com/science/article/pii/S1044580326003025#s0095,ScienceDirect Appendix A bulk ZIP; three nested ZIPs and their Origin project members verified by CRC; project contents have not been interpreted; redistribution unconfirmed,LOCAL_ASSET_RETRIEVED,supplementary/M05_Appendix_A.zip,b55d9895a56b66fc15daa1cf3c6029c6c3e5f90fc496801487fa51fe8c624a3d,77456
+D02,10.1016/j.optlastec.2026.115680,availability_note,https://doi.org/10.1016/j.optlastec.2026.115680,Publisher PDF p.16 Data availability; data on request,ARTICLE_STATEMENT,,,
+D04,10.1016/j.surfcoat.2024.131536,availability_note,https://doi.org/10.1016/j.surfcoat.2024.131536,Publisher PDF p.17 states data on request; Table 5 contains paired design data,ARTICLE_STATEMENT,,,
+A05,10.1016/j.commatsci.2025.114407,author_code_and_data,https://github.com/Fraunhofer-SCAI/glassmtl,Publisher PDF p.14 explicitly identifies this repository for all study data and code,AUTHOR_LINK_VERIFIED,,,
+A01,10.1088/2632-2153/adae53,author_code_and_data,https://github.com/fc-tud/multi-task-learning-materials,Code link included in full-text method note,AUTHOR_LINK_VERIFIED,,,
+A02,10.1038/s41524-025-01811-2,author_code,https://github.com/sheikhahnaf/DGP_with_EncoderDecoderPrior,Full-text method note gives DGP code and data provenance,AUTHOR_LINK_VERIFIED,,,
+A02,10.1038/s41524-025-01811-2,publisher_supplement,https://doi.org/10.1038/s41524-025-01811-2,PDF p.15 notes supplemental information; attachment not validated in this iteration,LISTED_FULLTEXT_NOT_RETRIEVED,,,
+A11,10.1016/j.rineng.2025.107366,availability_note,https://doi.org/10.1016/j.rineng.2025.107366,Publisher PDF p.19 data on request; another project's robotic simulation code cited on p.16,ARTICLE_STATEMENT,,,

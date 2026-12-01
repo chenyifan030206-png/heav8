@@ -3,8 +3,8 @@
 <!-- v2-summary-start -->
 ## V2 当前结果
 
-清单共 37 篇，已核验 PDF 11 篇，其中接受稿 0 篇。仅有投稿稿 3 篇，未获取 PDF 23 篇，已核验全文 XML 0 篇。
-本轮自动新增已核验 PDF 1 篇（M03）。普通 Edge 授权落盘累计 1 篇。机构访问待核 16 篇。
+清单共 37 篇，已核验 PDF 24 篇，其中接受稿 0 篇。仅有投稿稿 3 篇，未获取 PDF 10 篇，已核验全文 XML 0 篇。
+本轮自动新增已核验 PDF 1 篇（M03）。普通 Edge 授权落盘累计 14 篇。机构访问待核 10 篇。
 
 [逐篇来源尝试](../manifests/source_attempts.csv) · [缓存可用性](../manifests/openalex_content_availability.csv) · [API 与浏览器能力实测](api_capability_report.md) · [验收](automation_validation.md) · [M03 数据审计](m03_dataset_audit.md)
 <!-- v2-summary-end -->

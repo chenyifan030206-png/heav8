@@ -11,9 +11,9 @@ import time
 
 from bs4 import BeautifulSoup
 
-from .intake import archive_pdf, import_zip, read_csv, xml_evidence
+from .intake import archive_pdf, import_zip, manuscript_relation, read_csv, xml_evidence
 from .sources import (
-    CURATED, D01, D03, ELSEVIER, M01, M01_MANUSCRIPT_LINK, M03, M03_FILES,
+    CURATED, D01, D03, D07, ELSEVIER, M01, M01_MANUSCRIPT_LINK, M03, M03_FILES,
     OPEN_MANUSCRIPT, ZENODO, Candidate, Elsevier, candidates,
     openalex_metadata, openalex_url, unpaywall,
 )
@@ -21,6 +21,8 @@ from .transport import RetrievalError, Transport, atomic_json, digest, public_ur
 
 
 VALID_PDF = {"PDF_VERIFIED", "ACCEPTED_MANUSCRIPT_VERIFIED"}
+ELSEVIER_STOP = {"ACCOUNT_AUTH_REQUIRED", "ACCOUNT_API_ENTITLEMENT_DENIED"}
+ELSEVIER_ARTICLE_STATES = {"ARTICLE_ENTITLEMENT_DENIED", "ARTICLE_FORMAT_UNAVAILABLE"}
 ARTIFACT_LIMIT = {"xml": 24_000_000, "metadata": 2_000_000}
 ATTEMPT_FIELDS = (
     "time_utc", "doi", "channel", "operation", "status", "http_status",
@@ -31,6 +33,11 @@ OA_FIELDS = (
     "best_oa_location", "locations", "has_content_pdf", "has_content_grobid_xml",
     "content_urls", "versions", "licenses", "pdf_head_http", "content_api_status",
 )
+
+
+def has_pdf_header(path):
+    with path.open("rb") as stream:
+        return stream.read(5) == b"%PDF-"
 
 
 class Workflow:
@@ -75,7 +82,11 @@ class Workflow:
         return Transport(on_event)
 
     def fail(self, doi, route, operation, url, error, kind=""):
-        if error.status == 401:
+        if route == "ELSEVIER_API" and error.status == 429:
+            self.elsevier_rate_limited = True
+        if route == "ELSEVIER_API" and error.reason in ELSEVIER_STOP | ELSEVIER_ARTICLE_STATES:
+            state = error.reason
+        elif error.status == 401:
             state = "API_AUTH_REQUIRED" if route.endswith("API") else "USER_ACTION_REQUIRED"
         elif error.status == 403:
             state = "API_ENTITLEMENT_DENIED" if route.endswith("API") else "USER_ACTION_REQUIRED"
@@ -169,10 +180,22 @@ class Workflow:
             else:
                 self.record(doi, channel, kind, "RESUME_CACHED_FILE", url=url, file_type=kind)
             if kind == "pdf":
+                relation = ""
+                reference_name = paper.get("pdf_local_filename", "")
+                if (channel == "OPENALEX_CONTENT_API" and paper["id"] in {"A09", "A10", "A12"}
+                        and paper.get("pdf_version") == "submittedVersion" and reference_name):
+                    reference = self.root / reference_name
+                    if reference.is_file() and has_pdf_header(target):
+                        try:
+                            relation = manuscript_relation(target, reference)
+                        except (RuntimeError, ValueError):
+                            relation = "UNREADABLE_TEXT"
+                        self.record(doi, channel, "cached_vs_prior_preprint", relation,
+                                    url=url, file_type=kind)
                 # Catalog PDF source is deliberately a host-only stable link for dynamic/authenticated URLs.
                 state, version, page_count, sha = archive_pdf(
                     self.catalog, target, paper, candidate.version, public_url(url),
-                    candidate.license, channel, archive=archive,
+                    candidate.license, channel, archive=archive, relation=relation,
                 )
                 detail = str(page_count) + " pages"
             else:
@@ -312,48 +335,34 @@ class Workflow:
 
     def elsevier(self, pending):
         pending = [paper for paper in pending if paper["doi"].startswith("10.1016/")]
-        if not pending:
-            return
         papers = {paper["doi"]: paper for paper in self.rows}
+        controls = [papers[doi] for doi in (D01, D07, D03)]
+        queue = {paper["doi"]: paper for paper in [*controls, *pending]}
         if not self.elsevier_key:
-            for paper in {p["doi"]: p for p in [papers[D01], papers[D03], *pending]}.values():
-                self.record(paper["doi"], "ELSEVIER_API", "permission", "API_AUTH_REQUIRED",
+            for paper in queue.values():
+                self.record(paper["doi"], "ELSEVIER_API", "permission", "ACCOUNT_AUTH_REQUIRED",
                             detail="ELSEVIER_API_KEY not configured; authenticated request not sent")
             return
         source = Elsevier(self.elsevier_key, self.elsevier_token)
+        self.elsevier_rate_limited = False
         candidate = Candidate(ELSEVIER, "publishedVersion", "Official API institutional reading copy", "ELSEVIER_API")
-        disabled = set()
-        for paper in [papers[D01], papers[D03]]:
-            results = []
-            for kind in ("metadata", "pdf", "xml"):
-                if kind in disabled:
-                    continue
-                state, _ = self.fetch(paper, candidate, kind, api=source, archive=paper["doi"] != D01)
-                results.append(state)
-                if state in {"API_AUTH_REQUIRED", "TEMPORARY_FAILURE"}:
+        for paper in queue.values():
+            control = paper["doi"] in (D01, D07, D03)
+            kinds = ("metadata", "pdf", "xml") if control else ("pdf", "xml")
+            for kind in kinds:
+                archive = paper.get("status") not in {"ACQUIRED_VERIFIED", "EXISTING_VERIFIED"}
+                state, _ = self.fetch(paper, candidate, kind, api=source, archive=archive and paper["doi"] != D01)
+                if state in ELSEVIER_STOP or self.elsevier_rate_limited:
                     return
-                if state == "API_ENTITLEMENT_DENIED":
-                    if kind == "metadata":
-                        return
-                    disabled.add(kind)
-            if "ARTICLE_METADATA_VERIFIED" not in results or not (
-                    {"PDF_VERIFIED", "FULLTEXT_XML_VERIFIED"}.intersection(results)):
-                return
-        for paper in pending:
-            if paper["doi"] == D03:
-                continue
-            for kind in ("pdf", "xml"):
-                if kind in disabled:
-                    continue
-                state, _ = self.fetch(paper, candidate, kind, api=source)
-                if state in {"API_AUTH_REQUIRED", "TEMPORARY_FAILURE"}:
-                    return
-                if state == "API_ENTITLEMENT_DENIED":
-                    disabled.add(kind)
-                if state in VALID_PDF:
+                # A DOI-specific denial, representation failure or transient failure only
+                # affects that request. A verified PDF suffices for other pending DOI rows.
+                if not control and state in VALID_PDF:
                     break
 
-    def cache_content(self, pending, metadata, max_calls):
+    def cache_content(self, pending, metadata, max_calls, *, require_pilot=False):
+        if not max_calls:
+            return
+        pending = sorted(pending, key=lambda item: item["id"] != "A05")
         eligible = [(paper, extension, openalex_url(metadata[paper["doi"]], extension))
                     for paper in pending for extension in ("pdf", "grobid-xml")]
         eligible = [(paper, extension, url) for paper, extension, url in eligible if url]
@@ -371,8 +380,13 @@ class Workflow:
         spent = stored.get("requests", 0) if stored.get("day") == day else 0
         cooldown = stored.get("retry_after_epoch", 0)
         resolved = set()
+        pilot = next((paper["doi"] for paper in pending if paper["id"] == "A05"), "")
         for paper, extension, url in eligible:
             doi = paper["doi"]
+            if require_pilot and pilot and doi != pilot and pilot not in resolved:
+                self.record(doi, route, "pilot", "USER_ACTION_REQUIRED",
+                            detail="A05 cache pilot did not produce an independently verified PDF")
+                return
             if doi in resolved:
                 continue
             if spent >= max_calls or time.time() < cooldown:
@@ -385,8 +399,9 @@ class Workflow:
                     rate_url, {"api_key": self.openalex_key}, attempts=1
                 )["rate_limit"]
                 # Use the first free USD only, even if the account also has prepaid credit.
-                if (float(rate["daily_remaining_usd"]) < 0.01
-                        or float(rate["daily_used_usd"]) > 0.98):
+                remaining = float(rate["daily_remaining_usd"])
+                used = float(rate["daily_used_usd"])
+                if not (0 <= used <= 0.98 and remaining >= 0.01):
                     self.record(doi, route, "free_budget", "USER_ACTION_REQUIRED", url=rate_url,
                                 detail="Free daily budget exhausted or insufficient")
                     return
@@ -397,11 +412,14 @@ class Workflow:
                 self.record(doi, route, "free_budget", "NOT_AVAILABLE", url=rate_url,
                             detail="Could not determine free budget; no content call sent")
                 return
+            self.record(doi, route, "free_budget", "FREE_BUDGET_CONFIRMED",
+                        url=rate_url, detail="Documented rate-limit fields parsed; paid balance excluded")
             spent += 1
             atomic_json(budget_file, {"day": day, "requests": spent})
             state, _ = self.fetch(
                 paper, Candidate(url, "unknownVersion", "OA cache; exact copy license unconfirmed", route),
                 "pdf" if extension == "pdf" else "xml", params={"api_key": self.openalex_key}, attempts=1,
+                archive=paper.get("status") not in {"ACQUIRED_VERIFIED", "EXISTING_VERIFIED"},
             )
             if state in VALID_PDF:
                 resolved.add(doi)

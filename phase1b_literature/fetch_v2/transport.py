@@ -134,7 +134,7 @@ class Transport:
         return self.retry(attempt, attempts=attempts)
 
     def download(self, url, target, *, headers=None, params=None, redirects=True, max_bytes=100_000_000,
-                 attempts=4):
+                 attempts=4, check_response=None):
         """Resume only a known-length identity-encoded response with a strong ETag."""
         part = target.with_suffix(target.suffix + ".part")
         state_path = part.with_suffix(part.suffix + ".json")
@@ -151,7 +151,7 @@ class Transport:
                     part.unlink(missing_ok=True)
                     state_path.unlink(missing_ok=True)
                     raise RetrievalError("RANGE_RESTART", 503)
-                self.check(response)
+                (check_response or self.check)(response)
                 etag = response.headers.get("ETag", "")
                 compressed = response.headers.get("Content-Encoding", "identity") != "identity"
                 size = response.headers.get("Content-Length")

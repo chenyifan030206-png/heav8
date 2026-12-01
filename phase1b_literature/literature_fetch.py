@@ -9,7 +9,7 @@ from fetch_v2 import local_workflow
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, help="UTF-8 DOI list; defaults to all still unresolved")
-    parser.add_argument("--mode", choices=("auto", "metadata", "intake"), default="auto")
+    parser.add_argument("--mode", choices=("auto", "openalex", "metadata", "intake"), default="auto")
     parser.add_argument("--inbox", nargs="*", type=Path, default=[])
     parser.add_argument("--inbox-channel", choices=("EDGE_BROWSER", "ZOTERO", "INSTSCI_BROWSER", "LOCAL_INBOX"),
                         default="LOCAL_INBOX")

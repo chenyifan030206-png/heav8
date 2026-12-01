@@ -1,13 +1,15 @@
 """Focused acceptance tests for the V2 boundary cases."""
 from pathlib import Path
 import re
+
+import pymupdf
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import Mock, patch
 from zipfile import ZipFile
 
-from .intake import identify_version, import_zip, pdf_version, xml_evidence
-from .sources import D01, D03, Candidate, Elsevier, candidates, openalex_url, unpaywall
+from .intake import identify_version, import_zip, manuscript_relation, pdf_version, xml_evidence
+from .sources import D01, D03, D07, Candidate, Elsevier, candidates, openalex_url, unpaywall
 from .transport import RetrievalError, Transport, public_url
 from .workflow import Workflow
 
@@ -137,19 +139,53 @@ class SourceTests(unittest.TestCase):
 
     def test_format_entitlement_and_positive_control_gate(self):
         flow = object.__new__(Workflow)
-        flow.rows = [{"doi": doi} for doi in (D01, D03, "10.1016/another")]
+        flow.rows = [{"doi": doi} for doi in (D01, D07, D03, "10.1016/another")]
         flow.elsevier_key = "example-key"
         flow.elsevier_token = ""
         flow.fetch = Mock(side_effect=[
-            ("ARTICLE_METADATA_VERIFIED", ""), ("API_ENTITLEMENT_DENIED", ""),
+            ("ARTICLE_METADATA_VERIFIED", ""), ("ARTICLE_ENTITLEMENT_DENIED", ""),
             ("FULLTEXT_XML_VERIFIED", ""), ("ARTICLE_METADATA_VERIFIED", ""),
-            ("FULLTEXT_XML_VERIFIED", ""), ("FULLTEXT_XML_VERIFIED", ""),
+            ("PDF_VERIFIED", ""), ("FULLTEXT_XML_VERIFIED", ""),
+            ("ARTICLE_ENTITLEMENT_DENIED", ""), ("ARTICLE_ENTITLEMENT_DENIED", ""),
+            ("ARTICLE_FORMAT_UNAVAILABLE", ""), ("PDF_VERIFIED", ""),
         ])
         flow.elsevier(flow.rows[1:])
-        self.assertEqual([(x.args[0]["doi"], x.args[2]) for x in flow.fetch.call_args_list],
-                         [(D01, "metadata"), (D01, "pdf"), (D01, "xml"),
-                          (D03, "metadata"), (D03, "xml"), ("10.1016/another", "xml")])
+        self.assertEqual(
+            [(x.args[0]["doi"], x.args[2]) for x in flow.fetch.call_args_list],
+            [(doi, kind) for doi in (D01, D07, D03) for kind in ("metadata", "pdf", "xml")]
+            + [("10.1016/another", "pdf")],
+        )
         self.assertFalse(flow.fetch.call_args_list[1].kwargs["archive"])
+
+    def test_confirmed_account_scope_stops_future_requests(self):
+        flow = object.__new__(Workflow)
+        flow.rows = [{"doi": doi} for doi in (D01, D07, D03)]
+        flow.elsevier_key = "example-key"
+        flow.elsevier_token = ""
+        flow.fetch = Mock(return_value=("ACCOUNT_API_ENTITLEMENT_DENIED", ""))
+        flow.elsevier(flow.rows)
+        flow.fetch.assert_called_once()
+
+    def test_elsevier_ambiguous_403_is_article_scope(self):
+        reason = b"<service-error><status><statusCode>AUTHORIZATION_ERROR</statusCode><statusText>Insufficient for access to this resource</statusText></status></service-error>"
+        with self.assertRaisesRegex(RetrievalError, "ARTICLE_ENTITLEMENT_DENIED"):
+            Elsevier.check_response(Response(403, {}, [reason]))
+        with self.assertRaisesRegex(RetrievalError, "ACCOUNT_API_ENTITLEMENT_DENIED"):
+            Elsevier.check_response(Response(403, {}, [
+                b"<service-error><status>API key is not authorized to access this API</status></service-error>"
+            ]))
+        with self.assertRaisesRegex(RetrievalError, "ARTICLE_FORMAT_UNAVAILABLE"):
+            Elsevier.check_response(Response(406, {}))
+
+    def test_elsevier_401_requires_explicit_authentication_evidence(self):
+        with self.assertRaisesRegex(RetrievalError, "ARTICLE_ENTITLEMENT_DENIED"):
+            Elsevier.check_response(Response(401, {}, [
+                b"<service-error><status>Insufficient privileges for access to this resource</status></service-error>"
+            ]))
+        with self.assertRaisesRegex(RetrievalError, "ACCOUNT_AUTH_REQUIRED"):
+            Elsevier.check_response(Response(401, {}, [
+                b"<service-error><status>Invalid API key</status></service-error>"
+            ]))
 
     def test_existing_milestone_body_resumes_without_network(self):
         paper = {"doi": D01}
@@ -182,6 +218,35 @@ class IntakeTests(unittest.TestCase):
                          "publishedVersion")
         self.assertEqual(identify_version("Version of Record: https://example.org (link only)", "acceptedVersion"),
                          "acceptedVersion")
+
+    def test_submitted_journal_banner_beats_misleading_source_version(self):
+        self.assertEqual(identify_version("Submitted to INFORMS Journal on Data Science manuscript", "publishedVersion"),
+                         "submittedVersion")
+
+    def test_same_text_with_different_pdf_metadata(self):
+        with TemporaryDirectory() as directory:
+            paths = [Path(directory) / f"copy-{i}.pdf" for i in range(2)]
+            for index, path in enumerate(paths):
+                with pymupdf.open() as doc:
+                    for _ in range(4):
+                        page = doc.new_page()
+                        page.insert_textbox((30, 30, 570, 800), "Materials methods process grain " * 120)
+                    doc.set_metadata({"title": f"Copy {index}"})
+                    doc.save(path)
+            self.assertNotEqual(paths[0].read_bytes(), paths[1].read_bytes())
+            self.assertEqual(manuscript_relation(*paths), "SAME_NORMALIZED_TEXT")
+
+    def test_year_and_journal_link_do_not_prove_publication_imprint(self):
+        with TemporaryDirectory() as directory:
+            file = Path(directory) / "manuscript.pdf"
+            with pymupdf.open() as doc:
+                page = doc.new_page()
+                page.insert_text((20, 20), "Journal of Evidence Available online www.sciencedirect.com")
+                doc.save(file)
+            catalog = Mock()
+            catalog.norm.side_effect = lambda s: re.sub(r"\W", "", s.lower())
+            self.assertEqual(pdf_version(catalog, file, {"journal":"Journal of Evidence"}, "unknownVersion"),
+                             "unknownVersion")
 
     def test_html_and_fake_pdf_are_rejected(self):
         with TemporaryDirectory() as directory:

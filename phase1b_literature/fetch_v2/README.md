@@ -17,3 +17,5 @@ $py = '.\phase1b_literature\_local\venv\Scripts\python.exe'
 已验证的 PDF 从下一轮目标剔除，已缓存下载从本地重新验收。HTTP 字节续传仅在强 ETag、已知长度、Content-Range 和当前部分文件匹配时执行。其他部分文件从头取。项目级锁防止两个 V2 CLI 同时写入；浏览器监听器通过 V2 入口交接。
 
 所有凭据由本机环境传入。缺失的渠道独立暂停，其余来源继续。OpenAlex Content API 以官方免费预算和本项目持久化的 UTC 日上限为约束。官方 CLI 0.3.3 已另行检查参数。 [一次性授权与人工步骤](../user_action_required.txt) · [真实能力验证](../reports/api_capability_report.md)
+
+V3 可从 `phase1b_literature/start_v3_retrieval.ps1` 一次输入本次任务凭据。以 `-StatusOnly` 查看配置状态。独立的 `--mode openalex --input .\phase1b_literature\oa_eligible_dois.txt` 始终先核验 A05 缓存试点，即使其他渠道已取得 A05。随后启动器独立运行开放仓储与 Elsevier 流程。 [V3 授权实测](../reports/v3_api_validation.md)

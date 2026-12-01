@@ -1,8 +1,9 @@
 """Public OA discovery and official API request definitions."""
 from dataclasses import dataclass
 from urllib.parse import quote
+import xml.etree.ElementTree as ET
 
-from .transport import RetrievalError, safe_url
+from .transport import RetrievalError, Transport, safe_url
 
 
 ELSEVIER = "https://api.elsevier.com"
@@ -12,6 +13,7 @@ OPEN_MANUSCRIPT = "https://www.sciencedirect.com/science/article/pii/S2214860418
 M01_MANUSCRIPT_LINK = "https://www.sciencedirect.com/science/article/am/pii/S2214860418308443"
 D01 = "10.1016/j.mtcomm.2024.108615"
 D03 = "10.1016/j.matlet.2026.140165"
+D07 = "10.1016/j.jmrt.2025.02.239"
 M03 = "10.1016/j.mtla.2022.101643"
 M01 = "10.1016/j.addma.2019.03.019"
 ZENODO = "https://zenodo.org/api/records/6451775"
@@ -121,6 +123,45 @@ class Elsevier:
         params = {"view": "META_ABS" if view == "metadata" else "FULL"}
         return transport.download(
             endpoint, target, headers={**self.headers, "Accept": accept},
-            params=params, redirects=False, max_bytes=24_000_000 if view == "xml" else
+            params=params, redirects=False, check_response=self.check_response, max_bytes=24_000_000 if view == "xml" else
             2_000_000 if view == "metadata" else 100_000_000,
         )
+
+
+    @staticmethod
+    def check_response(response):
+        status = response.status_code
+        if status in (400, 404, 406, 415):
+            raise RetrievalError("ARTICLE_FORMAT_UNAVAILABLE", status)
+        if status in (401, 403):
+            # Elsevier documents 401 and 403 for multiple scopes. Read only a bounded error body,
+            # and log only the resulting category, never the message or credential fields.
+            contents = bytearray()
+            for chunk in response.iter_content(2048):
+                contents.extend(chunk)
+                if len(contents) >= 8192:
+                    break
+            message = ""
+            try:
+                entry = ET.fromstring(contents)
+                if entry.tag.rsplit("}", 1)[-1] == "service-error":
+                    message = " ".join(entry.itertext()).lower()
+            except ET.ParseError:
+                pass
+            api_denied = any(phrase in message for phrase in (
+                "api key is not authorized to access this api",
+                "api key does not have access to this api",
+                "api key is not entitled to use this api",
+            ))
+            authentication_failed = any(phrase in message for phrase in (
+                "api key is invalid", "invalid api key", "api key is missing",
+                "no api key supplied", "institution token is invalid",
+            ))
+            if authentication_failed:
+                category = "ACCOUNT_AUTH_REQUIRED"
+            elif api_denied:
+                category = "ACCOUNT_API_ENTITLEMENT_DENIED"
+            else:
+                category = "ARTICLE_ENTITLEMENT_DENIED"
+            raise RetrievalError(category, status)
+        Transport.check(response)

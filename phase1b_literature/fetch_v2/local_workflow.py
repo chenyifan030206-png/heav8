@@ -203,10 +203,10 @@ def run(args, root):
         selected = {line.strip().lower().removeprefix("https://doi.org/") for line in
                     requested.read_text(encoding="utf-8-sig").splitlines() if line.strip()} if requested else None
         if selected is not None:
-            unknown = selected.difference(catalog.doi_list)
+            unknown = selected.difference(doi.lower() for doi in catalog.doi_list)
             if unknown:
                 raise SystemExit(f"Input has {len(unknown)} DOI(s) outside the locked 37-item catalog.")
-            pending = [paper for paper in pending if paper["doi"] in selected]
+            pending = [paper for paper in pending if paper["doi"].lower() in selected]
         def priority(paper):
             return (PRIORITY.index(paper["id"]) if paper["id"] in PRIORITY else len(PRIORITY), paper["id"])
         pending.sort(key=priority)
@@ -219,11 +219,15 @@ def run(args, root):
             oa = [flow.content_row(paper, result, status, True, args.refresh_metadata and paper["doi"] == M03)
                   for paper, (result, status) in zip(local, results, strict=True)]
             write_csv(flow.root / "manifests/openalex_content_availability.csv", oa, OA_FIELDS)
+            if args.mode == "openalex":
+                pilot = next(paper for paper in local if paper["id"] == "A05")
+                flow.cache_content([pilot, *[paper for paper in pending if paper["id"] != "A05"]],
+                                   metadata, args.openalex_content_limit, require_pilot=True)
             if args.mode == "auto":
                 with ThreadPoolExecutor(max_workers=4) as pool:
                     available = list(pool.map(lambda p: flow.repositories(p, metadata[p["doi"]]), pending))
                 still_pending = [paper for paper, found in zip(pending, available, strict=True) if not found]
-                flow.cache_content(still_pending, metadata, args.openalex_content_limit)
+                flow.cache_content(still_pending, metadata, args.openalex_content_limit, require_pilot=True)
                 flow.elsevier(still_pending)
                 if selected is None or M03 in selected:
                     flow.zenodo()

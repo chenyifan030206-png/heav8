@@ -29,7 +29,7 @@ def write_csv(path, rows, fields):
 
 def identify_version(head, declared):
     text = re.sub(r"\s+", " ", head)
-    if re.search(r"\b(?:arxiv:\s*\d|preprint submitted to|version:\s*submitted version|this preprint is|preprints\.org)\b", text, re.I):
+    if re.search(r"\b(?:arxiv:\s*\d|preprint submitted to|submitted to (?:informs|siam|elsevier|springer|ieee|a journal)\b|version:\s*submitted version|this preprint is|preprints\.org|ssrn\.com/abstract=)\b", text, re.I):
         return "submittedVersion"
     if re.search(r"\b(?:journal pre-proof|author accepted manuscript|version:\s*accepted version|accepted manuscript)\b", text, re.I):
         return "acceptedVersion"
@@ -51,17 +51,42 @@ def pdf_version(catalog, file, paper, declared):
         raise RetrievalError(type(error).__name__) from None
     version = identify_version(head, declared)
     if version == "unknownVersion":
-        # Typical repository or cache copies of the publisher imprint.
         imprint = catalog.norm(paper["journal"])
         normalized = catalog.norm(head)
-        if (imprint and imprint in normalized
-                and re.search(r"\b(?:Available online|©\s*(?:20\d\d)|www\.sciencedirect\.com|creativecommons\.org)\b", head, re.I)):
+        # Journal mentions and a DOI on their own also occur on author manuscripts.
+        issue = re.search(r"\b(?:volume|vol\.?|issue)\s*\d+|\b\d{1,4}\s*\(20\d{2}\)\s*[a-z]?\d{3,}", head, re.I)
+        copyright_line = re.search(r"(?:©|copyright)\s*(?:20\d\d|the author)|\bPublished by\b", head, re.I)
+        if imprint and imprint in normalized and issue and copyright_line:
             version = "publishedVersion"
     return version
 
 
-def archive_pdf(catalog, path, paper, declared, url, license_id, channel, archive=True):
+def manuscript_relation(candidate, reference):
+    """Compare full normalized text independently of PDF bytes or line wrapping."""
+    def text(path):
+        with pymupdf.open(path) as document:
+            return "\n".join(page.get_text() for page in document)
+    def words(value):
+        compact = re.sub(r"-\s*\n\s*(?=[a-z])", "", value, flags=re.I)
+        compact = re.sub(r"(?m)^\s*\d{1,3}\s*$", "", compact)
+        return re.findall(r"[^\W_]+", compact.casefold())
+    first, second = words(text(candidate)), words(text(reference))
+    if min(len(first), len(second)) < 500:
+        return "INSUFFICIENT_TEXT"
+    if first == second:
+        return "SAME_NORMALIZED_TEXT"
+    a = set(zip(*(first[offset:] for offset in range(5))))
+    b = set(zip(*(second[offset:] for offset in range(5))))
+    return "NEAR_MATCH_REQUIRES_VERSION_REVIEW" if len(a & b) / max(len(a), len(b)) >= 0.92 else "DISTINCT_TEXT_OR_LAYOUT"
+
+
+def archive_pdf(catalog, path, paper, declared, url, license_id, channel, archive=True, relation=""):
     version = pdf_version(catalog, path, paper, declared)
+    if relation == "SAME_NORMALIZED_TEXT":
+        # Identical manuscript text is not evidence of a version-of-record imprint.
+        version = "submittedVersion"
+    elif relation == "NEAR_MATCH_REQUIRES_VERSION_REVIEW" and declared == "unknownVersion" and version != "submittedVersion":
+        version = "unknownVersion"
     pages, sha, version, usable, identity, complete, _ = catalog.inspect_pdf(
         path, paper["doi"], paper["title"], version
     )

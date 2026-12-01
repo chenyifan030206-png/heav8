@@ -1,65 +1,4 @@
 TY  - JOUR
-TI  - Multi-objective optimization of processing parameters for blue laser cladded CoCrFeMnNi high-entropy alloy coating
-AU  - Yuanhong Qiu
-AU  - Jiangqi Zhu
-AU  - Litong Feng
-AU  - Zhifeng Huang
-AU  - Bingwen Lu
-AU  - Shuohong Gao
-AU  - Hao Qiu
-AU  - Junfei Guo
-AU  - Gang Wang
-AU  - Xingchen Yan
-AU  - Min Liu
-JO  - Optics &amp; Laser Technology
-PY  - 2026
-DO  - 10.1016/j.optlastec.2026.115680
-UR  - https://doi.org/10.1016/j.optlastec.2026.115680
-ER  -
-
-TY  - JOUR
-TI  - Balancing height, dilution and hardness in FeCoCrNiAl–Cr₃C₂ composite coatings via small-sample multi-objective optimization.
-AU  - Qing Xu
-AU  - Yuzhen Yu
-AU  - Weikang Ding
-AU  - Hao Jiang
-JO  - Materials Letters
-PY  - 2026
-DO  - 10.1016/j.matlet.2026.140165
-UR  - https://doi.org/10.1016/j.matlet.2026.140165
-ER  -
-
-TY  - JOUR
-TI  - Optimizing laser cladding process parameters for transformation-induced plasticity FeMnCoCr high entropy alloy: A multi-objective approach
-AU  - Litong Feng
-AU  - Guo Jin
-AU  - Xiufang Cui
-AU  - Bingwen Lu
-AU  - Zhen Dong
-AU  - Yajie Guan
-AU  - Xinyao Li
-AU  - Xingchen Yan
-AU  - Min Liu
-JO  - Surface and Coatings Technology
-PY  - 2025
-DO  - 10.1016/j.surfcoat.2024.131536
-UR  - https://doi.org/10.1016/j.surfcoat.2024.131536
-ER  -
-
-TY  - JOUR
-TI  - Multi-response multi-parameter optimization of CoCrFeNiMo0.2 HEA coatings prepared by internal laser cladding and tribological behaviors
-AU  - Xiangyu Ren
-AU  - Wenlei Sun
-AU  - Lisha Gao
-AU  - Shuang Tian
-AU  - Hongbo Lin
-JO  - Materials Today Communications
-PY  - 2024
-DO  - 10.1016/j.mtcomm.2024.109643
-UR  - https://doi.org/10.1016/j.mtcomm.2024.109643
-ER  -
-
-TY  - JOUR
 TI  - A multi-objective optimization of laser cladding processing parameters of AlCoCrFeNi2.1 eutectic high-entropy alloy coating
 AU  - Zhen Dong
 AU  - Litong Feng
@@ -78,18 +17,6 @@ UR  - https://doi.org/10.1016/j.optlastec.2023.110302
 ER  -
 
 TY  - JOUR
-TI  - Multi-criteria optimization of processing parameters in laser cladding of Al0.5CoCrFeNiNb0.5-Si0.1 high entropy alloy coating
-AU  - M. Nozari Nezhad
-AU  - M.R. Aboutalebi
-AU  - S.H. Seyedein
-AU  - M. Barekat
-JO  - Journal of Materials Research and Technology
-PY  - 2025
-DO  - 10.1016/j.jmrt.2025.02.239
-UR  - https://doi.org/10.1016/j.jmrt.2025.02.239
-ER  -
-
-TY  - JOUR
 TI  - Rapid optimization of iron-based alloy laser cladding process based on orthogonal experiment and machine learning for Q345
 AU  - Yi Zhang
 AU  - Peikang Bai
@@ -99,24 +26,6 @@ JO  - Optics &amp; Laser Technology
 PY  - 2025
 DO  - 10.1016/j.optlastec.2024.112086
 UR  - https://doi.org/10.1016/j.optlastec.2024.112086
-ER  -
-
-TY  - JOUR
-TI  - Experimentally validated predictions of thermal history and microhardness in laser-deposited Inconel 718 on carbon steel
-AU  - Sarah J. Wolff
-AU  - Zhengtao Gan
-AU  - Stephen Lin
-AU  - Jennifer L. Bennett
-AU  - Wentao Yan
-AU  - Gregory Hyatt
-AU  - Kornel F. Ehmann
-AU  - Gregory J. Wagner
-AU  - Wing Kam Liu
-AU  - Jian Cao
-JO  - Additive Manufacturing
-PY  - 2019
-DO  - 10.1016/j.addma.2019.03.019
-UR  - https://doi.org/10.1016/j.addma.2019.03.019
 ER  -
 
 TY  - JOUR
@@ -132,31 +41,6 @@ UR  - https://doi.org/10.1016/j.surfcoat.2024.131575
 ER  -
 
 TY  - JOUR
-TI  - Synthesis, microstructure and phase analysis of laser cladded N i C r M o F e A l S i high entropy alloy
-AU  - A. Eslami
-AU  - S.R. Mousavi
-AU  - M. Barekat
-JO  - Journal of Materials Research and Technology
-PY  - 2026
-DO  - 10.1016/j.jmrt.2025.12.092
-UR  - https://doi.org/10.1016/j.jmrt.2025.12.092
-ER  -
-
-TY  - JOUR
-TI  - Design of process parameters for laser cladded high entropy alloy coatings on deep ground component surface based on machine learning collaborative performance improvement
-AU  - Ersheng Zha
-AU  - Chen Cui
-AU  - Mingbo Chi
-AU  - Yan Zhu
-AU  - Guojun Zhang
-AU  - Jun Guo
-JO  - Materials Characterization
-PY  - 2026
-DO  - 10.1016/j.matchar.2026.116265
-UR  - https://doi.org/10.1016/j.matchar.2026.116265
-ER  -
-
-TY  - JOUR
 TI  - Applying multi-sensor fusion strategy for enhanced predictions of clad hardness and dilution in laser hot-wire cladding process by an ensemble machine learning model
 AU  - Xi Chen
 AU  - Mingpu Yao
@@ -166,21 +50,6 @@ JO  - Journal of Manufacturing Processes
 PY  - 2025
 DO  - 10.1016/j.jmapro.2024.11.052
 UR  - https://doi.org/10.1016/j.jmapro.2024.11.052
-ER  -
-
-TY  - JOUR
-TI  - Thermal-microstructure prediction and process optimization in laser directed energy deposition of Ti–6Al–4V alloy using multiscale physics and surrogate modeling
-AU  - Yushuang Zhang
-AU  - Dawei Fu
-AU  - Yuanqiang Zou
-AU  - Pengwei Liu
-AU  - Zhuo Wang
-AU  - Lei Chen
-AU  - Chen Jiang
-JO  - Journal of Materials Research and Technology
-PY  - 2026
-DO  - 10.1016/j.jmrt.2026.06.241
-UR  - https://doi.org/10.1016/j.jmrt.2026.06.241
 ER  -
 
 TY  - JOUR
@@ -194,31 +63,6 @@ JO  - International Journal of Mechanical Sciences
 PY  - 2025
 DO  - 10.1016/j.ijmecsci.2025.110861
 UR  - https://doi.org/10.1016/j.ijmecsci.2025.110861
-ER  -
-
-TY  - JOUR
-TI  - Multitask learning via task embeddings for glass property prediction with improved sample efficiency
-AU  - Gregor Maier
-AU  - Jan Hamaekers
-AU  - Benedikt Ziebarth
-JO  - Computational Materials Science
-PY  - 2026
-DO  - 10.1016/j.commatsci.2025.114407
-UR  - https://doi.org/10.1016/j.commatsci.2025.114407
-ER  -
-
-TY  - JOUR
-TI  - Hierarchical machine learning driven process optimization of laser directed energy deposition for AlSi10Mg alloy by simultaneously minimizing porosity and pore area
-AU  - Ruirong Zhang
-AU  - Jiale Yang
-AU  - Zhao Xin
-AU  - Hongxin Wang
-AU  - Junpeng Yan
-AU  - Wenchao Yang
-JO  - Journal of Alloys and Compounds
-PY  - 2026
-DO  - 10.1016/j.jallcom.2026.187906
-UR  - https://doi.org/10.1016/j.jallcom.2026.187906
 ER  -
 
 TY  - JOUR
@@ -258,21 +102,6 @@ UR  - https://doi.org/10.1137/21M1436816
 ER  -
 
 TY  - JOUR
-TI  - A multi-output Gaussian process regression with negative transfer mitigation for generating boundary test scenarios of multi-UAV systems
-AU  - Hanxu Jiang
-AU  - Haiyue Yu
-AU  - Yukun Du
-AU  - Xiaotong Xie
-AU  - Qi Gao
-AU  - Jiang Jiang
-AU  - Jianbin Sun
-JO  - Results in Engineering
-PY  - 2025
-DO  - 10.1016/j.rineng.2025.107366
-UR  - https://doi.org/10.1016/j.rineng.2025.107366
-ER  -
-
-TY  - JOUR
 TI  - Federated automatic latent variable selection in multi-output Gaussian processes
 AU  - Jingyi Gao
 AU  - Seokhyun Chung
@@ -293,18 +122,6 @@ JO  - Journal of Manufacturing Processes
 PY  - 2026
 DO  - 10.1016/j.jmapro.2026.07.081
 UR  - https://doi.org/10.1016/j.jmapro.2026.07.081
-ER  -
-
-TY  - JOUR
-TI  - Machine learning based process optimisation in laser metal deposition: A systematic review
-AU  - Laone Ronaldo Pilane
-AU  - Annelize Botes
-AU  - Kumeshan Reddy
-AU  - Dreyer Bernard
-JO  - Scientific African
-PY  - 2026
-DO  - 10.1016/j.sciaf.2025.e03169
-UR  - https://doi.org/10.1016/j.sciaf.2025.e03169
 ER  -
 
 TY  - JOUR

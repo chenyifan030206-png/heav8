@@ -2,7 +2,7 @@
 from collections import Counter
 import json
 from pathlib import Path
-import pandas as pd
+import numpy as np
 
 from heav8.benchmark import load_dataset
 from heav8.report import table
@@ -28,8 +28,17 @@ def audit():
             b={mapping[track] for track in valid}
             if a&b:
                 failures.append((row.run,name,"Group overlap",sorted(a&b)))
-            if row.repeat!="" and row.fold!="":
-                s=spec[row.target][str(int(row.repeat))][int(row.fold)]
+            if row.run.startswith("run-stress"):
+                lvl=float(row.fold)
+                held=data.loc[np.isclose(data[row.repeat].to_numpy(),lvl)]
+                pool=set(data.loc[~data.split_group_id.isin(held.split_group_id)].index)
+                valid_group=set(held.index)
+                if name=="inner_trials" and (train|valid)!=pool:
+                    failures.append((row.run,name,"Level-out inner pool mismatch",row.fold))
+                tally["stress_purge_records"]+=1
+            elif row.repeat!="" and row.fold!="":
+                repeat=42 if row.run=="run-null" else int(row.repeat)
+                s=spec[row.target][str(repeat)][int(row.fold)]
                 if name=="inner_trials":
                     s=s["inner"][int(row.inner_fold)]
                 if train!=set(s["train"]) or valid!=set(s["test"]):
@@ -71,4 +80,5 @@ if __name__=="__main__":
         json.dump(out,fp,indent=2)
         fp.write("\n")
     print(out["status"],out["checks"],"failures",len(out["failures"]))
+
 

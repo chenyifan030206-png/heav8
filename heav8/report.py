@@ -1,0 +1,141 @@
+"""Report only complete matched OOF cases. Preserve partial runs separately."""
+from pathlib import Path
+import json
+
+import numpy as np
+import pandas as pd
+
+from .benchmark import load_dataset, MAIN, pairs
+from .metrics import KEY,UNITS,domain,interval_table,metrics,paired
+from .splits import TARGETS
+
+ROOT=Path("reports/phase1")
+
+def table(name):
+    files=[p for p in sorted(ROOT.glob(f"run-*/{name}.csv")) if p.stat().st_size]
+    return pd.concat([pd.read_csv(p).assign(run=p.parent.name) for p in files],ignore_index=True) if files else pd.DataFrame()
+
+def data_for(d,target,revision,model,feature,all_predictions):
+    group=all_predictions.query("dataset==@d and target==@target and repeat==@revision and model==@model and feature==@feature")
+    return group
+
+def complete(all_predictions):
+    output=[]
+    for key,g in all_predictions.groupby(KEY,sort=True):
+        dataset,target,repeat,model,feature=key
+        frame,repeats=load_dataset(dataset)
+        split=repeats[target][str(repeat)]
+        counts={i:set(f["test"]) for i,f in enumerate(split)}
+        for run,rows in g.groupby("run"):
+            if rows.groupby("fold")["track_id"].agg(set).to_dict()==counts and len(rows)==sum(map(len,counts.values())):
+                output.append(rows)
+                break
+    return pd.concat(output,ignore_index=True)
+
+def nested(outer,oof):
+    output=[]
+    for key,g in outer.groupby(["dataset","target","repeat","fold"]):
+        dataset,target,repeat,fold=key
+        expected = set(pairs(dataset,MAIN))
+        if repeat!=42:
+            continue
+        done = set(zip(g.model,g.feature))
+        if not expected.issubset(done):
+            continue
+        core=g[g.apply(lambda r:(r.model,r.feature) in expected,axis=1)].copy()
+        core=core.loc[core.status=="OK"].drop_duplicates(["model","feature"])
+        frame,targets=load_dataset(dataset)
+        s=targets[target][str(int(repeat))][int(fold)]
+        multiplier=100 if target=="dilution_fraction" else 1
+        mean_errors=[]
+        for inner in s["inner"]:
+            y=frame.loc[inner["test"],target]*multiplier
+            estimate=frame.loc[inner["train"],target].mean()*multiplier
+            mean_errors.extend((y-estimate).abs())
+        core.loc[core.model=="M0","inner_mae"]=np.mean(mean_errors)
+        ranked=core.sort_values(["inner_mae","model","feature"]).dropna(subset=["inner_mae"])
+        if len(ranked)==0:
+            continue
+        picked=ranked.iloc[0]
+        sel=oof.query("dataset==@dataset and target==@target and repeat==@repeat and fold==@fold")
+        sel=sel.loc[(sel.model==picked.model)&(sel.feature==picked.feature)].drop_duplicates("track_id")
+        if len(sel)==len(s["test"]):
+            output.append(sel.assign(model="nested",feature="selected",
+                selected_model=picked.model,selected_feature=picked.feature,source_run=sel.run,run="nested"))
+    if output:
+        return pd.concat(output,ignore_index=True)
+    return pd.DataFrame()
+
+def report(destination):
+    out=Path(destination)
+    out.mkdir(parents=True,exist_ok=False)
+    predictions=table("oof_predictions")
+    complete_oof=complete(predictions)
+    fitted=table("outer_fits")
+    tabular=fitted.loc[:,fitted.columns.intersection(["dataset","target","repeat","fold","model","feature","status","inner_mae","run"])]
+    selected=nested(tabular.dropna(subset=["repeat","fold"]),complete_oof)
+    if len(selected):
+        complete_oof=pd.concat([complete_oof,complete(selected)],ignore_index=True)
+    complete_oof.to_csv(out/"oof_predictions.csv",index=False)
+    stats,intervals,deltas,domains=[],[],[],[]
+    for key,g in complete_oof.groupby(KEY,sort=True):
+        d,t,s,m,f=key
+        ident=dict(zip(KEY,key,strict=True))
+        stats.append(ident|{"unit":UNITS[t]}|metrics(g))
+        if g.yhat.isna().any():
+            continue
+        intervals.extend(ident|i for i in interval_table(g))
+        if m in {"M6","M9","M9-additive","M9-interaction"}:
+            frame,targets=load_dataset(d)
+            for b in ("F1","F2"):
+                if m=="M6" and f==b:
+                    continue
+                base=data_for(d,t,s,"M6",b,complete_oof)
+                if not base.empty and base.yhat.notna().all():
+                    effect=paired(g,base,frame.split_group_id)
+                    if effect is not None:
+                        deltas.append(ident|{"baseline":"M6/"+b}|effect)
+            if s==42:
+                for k,split in enumerate(targets[t][str(s)]):
+                    for track,(nn,hull,threshold) in zip(split["test"],domain(frame,split,f),strict=True):
+                        domains.append(ident|{"fold":k,"track_id":track,"nearest":nn,
+                            "hull_inside":hull,"nearest_cutoff":threshold,"nearest_in_support":nn<=threshold})
+    for name,rows in (("metrics",stats),("intervals",intervals),("paired",deltas),("domain",domains)):
+        pd.DataFrame(rows).to_csv(out/f"{name}.csv",index=False)
+    catalog=predictions.groupby(KEY)["track_id"].nunique().rename("observed_tracks").reset_index()
+    finished=complete_oof.groupby(KEY)["track_id"].nunique().rename("complete_tracks").reset_index()
+    catalog.merge(finished,on=KEY,how="left").to_csv(out/"coverage_manifest.csv",index=False)
+    failed=fitted.loc[fitted.status!="OK"]
+    failed.to_csv(out/"non_ok_outer_fits.csv",index=False)
+    aggregate(out)
+    from .figures import draw
+    draw(out)
+
+def aggregate(out):
+    for kind,prefix in [("learning_curves","learning"),("profile_metrics","functional"),
+                        ("active_metrics","active"),("diagnostic_predictions","diagnostic")]:
+        frame=table(kind)
+        if frame.empty:
+            continue
+        frame.to_csv(out/f"{kind}.csv",index=False)
+        if prefix=="functional":
+            frame.groupby("method")[["mae","rmse","max_abs_error"]].mean().to_csv(out/"functional_summary.csv")
+        if prefix=="active":
+            frame["normalized_mae"]=frame.mae/frame.reference_iqr.where(frame.reference_iqr>0)
+            a=frame.groupby(["dataset","fold","seed","model","policy","budget"])["normalized_mae"].mean()
+            result=[]
+            for key,g in a.groupby(level=[0,1,2,3,4]):
+                budgets=g.index.get_level_values("budget")
+                if len(g)==5:
+                    result.append(dict(zip(["dataset","fold","seed","model","policy"],key,strict=True)) |
+                                  {"auc":np.trapezoid(g.to_numpy(),budgets)})
+            pd.DataFrame(result).to_csv(out/"active_auc.csv",index=False)
+        if prefix=="diagnostic":
+            result=[]
+            for key,g in frame.groupby(KEY+["run"]):
+                if len(g)==len(TARGETS) or len(g.fold.unique())>=3:
+                    result.append(dict(zip(KEY+["run"],key,strict=True)) | metrics(g.assign(iqr=np.nan)))
+            pd.DataFrame(result).to_csv(out/"diagnostic_metrics.csv",index=False)
+
+
+

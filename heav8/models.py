@@ -104,9 +104,14 @@ class Fitted:
     warnings: list
     jitter: float | None
     quantiles: np.ndarray | None = None
+    structured: bool = False
 
     def predict(self,x):
-        xt = self.x_scaler.transform(x)[:,self.keep]
+        xt = self.x_scaler.transform(x)
+        if self.structured:
+            xt[:,~self.keep] = 0
+        else:
+            xt = xt[:,self.keep]
         if self.gaussian:
             mean,sd = self.model.predict(xt,return_std=True)
             sd *= self.y_scaler.scale_[0]
@@ -125,11 +130,12 @@ def fit(x,y,model,params,seed):
     xs = StandardScaler().fit(x)
     ys = StandardScaler().fit(np.asarray(y).reshape(-1,1))
     keep = xs.var_ > 0
-    # PHYS-GP keeps its canonical coordinate indexing, with constant dimensions fixed to zero.
+    # Keep canonical indexing while removing constant dimensions from the covariance.
     xt = xs.transform(x)[:,keep]
-    if model.startswith("M9"):
+    structured = model.startswith("M9")
+    if structured:
         xt = xs.transform(x)
-        keep = np.ones(x.shape[1],dtype=bool)
+        xt[:,~keep] = 0
     if not keep.any() and model != "M0":
         raise ValueError("No nonconstant training predictors")
     yt = ys.transform(np.asarray(y).reshape(-1,1)).ravel()
@@ -151,7 +157,7 @@ def fit(x,y,model,params,seed):
         else:
             reg = estimator(model,params,seed)
             reg.fit(xt,yt)
-    return Fitted(xs,ys,keep,reg,gp,[str(w.message) for w in captured],jitter)
+    return Fitted(xs,ys,keep,reg,gp,[str(w.message) for w in captured],jitter,structured=structured)
 
 def checkpoint_audit():
     path = Path("data/manifests/checkpoints.json")
@@ -161,4 +167,6 @@ def checkpoint_audit():
                 checkpoint = Path("data/raw/weights") / item["name"]
                 if checkpoint.exists() and digest(checkpoint) != item["sha256"]:
                     raise ValueError(f"Checkpoint hash mismatch: {checkpoint.name}")
+
+
 

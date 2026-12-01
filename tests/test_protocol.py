@@ -118,3 +118,17 @@ def test_active_initial_and_policy_deterministic():
     assert scores.argmax()==0
     assert (d.diagonal()==0).all()
 
+
+def test_structured_constant_coordinate_does_not_enter_prediction():
+    x=np.array([[1.,2,0],[2,3,0],[3,1,0],[4,4,0]])
+    model=fit(x,[1,3,2,4],"M9",{"interaction":False,"w":.5},42)
+    mean,sd=model.predict([[2.,3,1000],[2.,3,-1000]])
+    assert mean[0]==mean[1]
+    assert sd[0]==sd[1]
+
+def test_stress_purges_known_shared_groups():
+    from heav8.diagnostics import stress_splits
+    data=pd.DataFrame({"power":[1,2,2,3],"split_group_id":["a","a","b","c"]})
+    split={level:(tr,te) for level,tr,te in stress_splits(data,"power")}
+    assert set(split[1][0].split_group_id)=={"b","c"}
+    assert set(split[2][0].split_group_id)=={"c"}

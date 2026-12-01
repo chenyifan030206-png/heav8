@@ -146,7 +146,7 @@ def draw(out):
             ordering=("M1/F2","M6/F1","M6/F2","M8-Fast/F2","M9/F2")
             for name,h in g.groupby("series"):
                 i=ordering.index(name)
-                axis.plot(h.n_groups,h["median"],marker=MARKERS[i%4],color=COLORS[i%4],
+                axis.plot(h.n_groups,h["median"],marker=(*MARKERS,"X")[i],color=(*COLORS,"#222222")[i],
                           ls=("-","--",":","-.")[i//4],label=name)
             axis.set(title=target,xlabel="Training groups",ylabel=f"Median fold MAE ({UNITS[target]})")
             axis.legend(frameon=False,fontsize=7)
@@ -176,6 +176,7 @@ def draw(out):
         frozen=targets["HV"]["42"][0]
         fig,axes=plt.subplots(2,2,figsize=(7.15,5),layout="constrained")
         records=[]
+        route=None
         for ax,(policy,grp) in zip(axes.flat,trace.groupby("policy"),strict=False):
             first=grp.revealed.iloc[0].split(";")
             tracks=first+grp.queried.tolist()
@@ -190,14 +191,19 @@ def draw(out):
             a=track_data.loc[first]
             ax.scatter(a.energy_J_mm,a.feed_proxy_rpm_s_mm,s=25,marker="s",color=COLORS[0])
             a=track_data.loc[grp.queried]
-            ax.scatter(a.energy_J_mm,a.feed_proxy_rpm_s_mm,s=25,marker="^",color=COLORS[1])
-            for j,row in enumerate(a.itertuples(),start=7):
-                ax.annotate(j,(row.energy_J_mm,row.feed_proxy_rpm_s_mm),
-                            xytext=(3,3),textcoords="offset points",fontsize=7)
+            route=ax.scatter(a.energy_J_mm,a.feed_proxy_rpm_s_mm,s=30,marker="^",c=a.step,
+                             cmap="viridis",vmin=7,vmax=14)
             ax.set(title=policy.replace("_"," "),xlabel="Line energy (J/mm)",
                    ylabel="Feeder proxy (rpm s/mm)")
         if records:
             pd.concat(records).to_csv(root/"active_trajectory_source.csv",index=False)
+        if route is not None:
+            fig.colorbar(route,ax=axes,shrink=.80,label="Query order",ticks=range(7,15))
+            fig.legend(handles=[
+                plt.Line2D([],[],color="#6f6f6f",marker="o",mfc="none",ls="none",label="Eligible pool"),
+                plt.Line2D([],[],color=COLORS[0],marker="s",ls="none",label="Initial six groups"),
+            ],loc="outside upper center",ncols=2,frameon=False,fontsize=8)
         output(fig,root/"active_trajectory")
+
 
 

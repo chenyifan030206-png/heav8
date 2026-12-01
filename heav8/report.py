@@ -1,6 +1,7 @@
 """Report only complete matched OOF cases. Preserve partial runs separately."""
 from pathlib import Path
-import json
+import io
+import zipfile
 
 import numpy as np
 import pandas as pd
@@ -13,7 +14,15 @@ ROOT=Path("reports/phase1")
 
 def table(name):
     files=[p for p in sorted(ROOT.glob(f"run-*/{name}.csv")) if p.stat().st_size]
-    return pd.concat([pd.read_csv(p).assign(run=p.parent.name) for p in files],ignore_index=True) if files else pd.DataFrame()
+    output=[pd.read_csv(p).assign(run=p.parent.name) for p in files]
+    live={p.parent.name for p in files}
+    for archive in sorted((ROOT/"artifacts").glob("run-*.zip")):
+        if archive.stem in live:
+            continue
+        with zipfile.ZipFile(archive) as z:
+            if name+".csv" in z.namelist():
+                output.append(pd.read_csv(io.BytesIO(z.read(name+".csv"))).assign(run=archive.stem))
+    return pd.concat(output,ignore_index=True) if output else pd.DataFrame()
 
 def data_for(d,target,revision,model,feature,all_predictions):
     group=all_predictions.query("dataset==@d and target==@target and repeat==@revision and model==@model and feature==@feature")
@@ -126,16 +135,22 @@ def aggregate(out):
             result=[]
             for key,g in a.groupby(level=[0,1,2,3,4]):
                 budgets=g.index.get_level_values("budget")
-                if len(g)==5:
+                counts = {"HEA25":25,"HEA16":16,"IN71820":20}
+                n_train = counts[key[0]] - (counts[key[0]]//5 + int(key[1]<counts[key[0]]%5))
+                expected = [b for b in (6,8,10,12,14) if b<=n_train]
+                if list(budgets)==expected:
                     result.append(dict(zip(["dataset","fold","seed","model","policy"],key,strict=True)) |
                                   {"auc":np.trapezoid(g.to_numpy(),budgets)})
             pd.DataFrame(result).to_csv(out/"active_auc.csv",index=False)
         if prefix=="diagnostic":
             result=[]
             for key,g in frame.groupby(KEY+["run"]):
-                if len(g)==len(TARGETS) or len(g.fold.unique())>=3:
+                data, specs = load_dataset(key[0])
+                expected = int(data[key[1]].notna().sum())
+                if len(g)==expected and g.track_id.nunique()==expected:
                     result.append(dict(zip(KEY+["run"],key,strict=True)) | metrics(g.assign(iqr=np.nan)))
             pd.DataFrame(result).to_csv(out/"diagnostic_metrics.csv",index=False)
+
 
 
 

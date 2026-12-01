@@ -132,3 +132,8 @@ def test_stress_purges_known_shared_groups():
     split={level:(tr,te) for level,tr,te in stress_splits(data,"power")}
     assert set(split[1][0].split_group_id)=={"b","c"}
     assert set(split[2][0].split_group_id)=={"c"}
+
+def test_residual_branch_requires_independently_sourced_density():
+    from heav8.residual import eligibility
+    frame,_=load_dataset("IN71820")
+    assert "rho_g_mm3" in eligibility(frame)

@@ -3,3 +3,5 @@
 /__pycache__/
 __pycache__/
 .pytest_cache/
+/reports/phase1/preview*/
+/reports/phase1/run-*/

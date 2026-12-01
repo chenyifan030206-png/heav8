@@ -128,7 +128,7 @@ def metadata():
             "grid_sha256":digest(Path("configs/models.yaml")),
             "requirements_sha256":digest(Path("requirements.lock"))}
 
-def benchmark(directory,datasets,seeds,models):
+def benchmark(directory,datasets,seeds,models,labels=None,folds=None):
     checkpoint_audit()
     log = Log(Path(directory))
     (log.directory/"execution.json").write_text(json.dumps(metadata(),indent=2)+"\n")
@@ -137,8 +137,12 @@ def benchmark(directory,datasets,seeds,models):
             for dataset in datasets:
                 frame,targets = load_dataset(dataset)
                 for label, repeats in targets.items():
+                    if labels is not None and label not in labels:
+                        continue
                     for seed in seeds:
                         for k,split in enumerate(repeats[str(seed)]):
+                            if folds is not None and k not in folds:
+                                continue
                             train = frame.loc[split["train"]]
                             test = frame.loc[split["test"]].drop(columns=label)
                             actual = frame.loc[test.index,label]*(100 if label=="dilution_fraction" else 1)
@@ -177,4 +181,5 @@ def benchmark(directory,datasets,seeds,models):
                                          for j,q in enumerate((5,10,25,75,90,95))})
     finally:
         log.close()
+
 

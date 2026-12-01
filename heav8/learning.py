@@ -11,7 +11,7 @@ DEFAULTS = {"M1":{"alpha":1},"M6":{"ard":False,"shape":"m32"},
             "M9":{"interaction":False,"w":0.5},"M8-Fast":{}}
 FEATURES = {"M1":"F2","M9":"F2","M8-Fast":"F2"}
 
-def learning(directory,datasets,models):
+def learning(directory,datasets,models,labels=None):
     log = Log(Path(directory))
     (log.directory/"execution.json").write_text(json.dumps(metadata(),indent=2)+"\n")
     try:
@@ -19,6 +19,8 @@ def learning(directory,datasets,models):
             for dataset in datasets:
                 frame,targets = load_dataset(dataset)
                 for label, repeats in targets.items():
+                    if labels is not None and label not in labels:
+                        continue
                     for fold,split in enumerate(repeats["42"]):
                         pool = frame.loc[split["train"]]
                         test = frame.loc[split["test"]]
@@ -56,4 +58,5 @@ def learning(directory,datasets,models):
                                             n_train=len(train),n_test=len(test),status=event["status"]))
     finally:
         log.close()
+
 

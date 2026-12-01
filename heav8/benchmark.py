@@ -1,6 +1,7 @@
 """Selection and evaluation over immutable fold records."""
 import csv
 import json
+import os
 from pathlib import Path
 import platform
 import subprocess
@@ -128,6 +129,7 @@ def metadata():
     return {"git":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
             "command":sys.argv, "python":sys.version, "platform":platform.platform(),
             "processor":platform.processor(),"threads":1,
+            "tabpfn_device":os.environ.get("HEAV8_TABPFN_DEVICE","cpu"),
             "tabpfn_lock_sha256":digest(Path("requirements-tabpfn.lock")) if Path("requirements-tabpfn.lock").is_file() else None,
             "protocol_sha256":digest(Path("configs/protocol.yaml")),
             "grid_sha256":digest(Path("configs/models.yaml")),
@@ -150,7 +152,6 @@ def benchmark(directory,datasets,seeds,models,labels=None,folds=None):
                                 continue
                             train = frame.loc[split["train"]]
                             test = frame.loc[split["test"]].drop(columns=label)
-                            actual = frame.loc[test.index,label]*(100 if label=="dilution_fraction" else 1)
                             iqr = float(train[label].quantile(.75)-train[label].quantile(.25))
                             iqr *= 100 if label=="dilution_fraction" else 1
                             fitted = []
@@ -175,6 +176,7 @@ def benchmark(directory,datasets,seeds,models,labels=None,folds=None):
                             if eligible and all(m in models for m in MAIN):
                                 selection = min(eligible,key=lambda r:r[2])
                                 fitted.append(("nested",selection[0]+"/"+selection[1],*selection[2:]))
+                            actual = frame.loc[test.index,label]*(100 if label=="dilution_fraction" else 1)
                             for model,feature,_,mean,sd,event,bounds in fitted:
                                 for i,(track,y) in enumerate(actual.items()):
                                     log.write("oof_predictions",dict(dataset=dataset,target=label,repeat=seed,fold=k,
@@ -186,6 +188,7 @@ def benchmark(directory,datasets,seeds,models,labels=None,folds=None):
                                          for j,q in enumerate((5,10,25,75,90,95))})
     finally:
         log.close()
+
 
 
 

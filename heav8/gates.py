@@ -58,8 +58,8 @@ def evaluate(report_dir,reproduction,tests_passed):
     if len(a)==100:
         ac=pd.read_csv(root/"active_metrics.csv")
         ac=ac.query("dataset=='HEA25' and model=='M9' and policy=='entropy_variance'")
-        active={"entropy_vs_random_median_gain":float((1-a.entropy_variance/a["random"]).median()),
-                "entropy_vs_maximin_median_gain":float((1-a.entropy_variance/a.maximin).median()),
+        active={"entropy_vs_random_median_gain":float(1-a.entropy_variance.median()/a["random"].median()),
+                "entropy_vs_maximin_median_gain":float(1-a.entropy_variance.median()/a.maximin.median()),
                 "both_joint_classes":bool(ac.feasible_truth.sum()>0 and (ac.n_test-ac.feasible_truth).sum()>0),
                 "matched_replays":len(a)}
         active_status=("INCONCLUSIVE" if not active["both_joint_classes"] else
@@ -92,3 +92,4 @@ def evaluate(report_dir,reproduction,tests_passed):
     lines.extend(["","Review this report before any Phase II decision."])
     (root/"gate_report.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
     return info
+

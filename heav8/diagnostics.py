@@ -8,9 +8,9 @@ from threadpoolctl import threadpool_limits
 from .benchmark import Log,fit_event,load_dataset,metadata,select
 from .splits import inner_seed,partition
 
-def stress_splits(frame, column):
+def stress_splits(frame, column, min_levels=3):
     levels = sorted(frame[column].unique())
-    if len(levels) < 3:
+    if len(levels) < min_levels:
         return
     for level in levels:
         test=frame.loc[frame[column]==level]
@@ -43,7 +43,9 @@ def run(directory,datasets,kind):
                                 [("M6","F2")]) for seed,k,data,s in cases)
                     else:
                         feed="feeder_rpm" if "feeder_rpm" in frame else "feed_g_s"
-                        fields=[key for key in ("P_W",feed) if key in frame and frame[key].nunique()>=3]
+                        fields=[(key,minimum) for key,minimum in (("P_W",2),(feed,3)) if key in frame]
+                        models=([("M6","SS-raw"),("M6","SS-physics")] if dataset=="SS316L45"
+                                else [("M6","F1"),("M6","F2"),("M9","F2")])
                         tasks=((field,level,tr,te,partition(tr,3,inner_seed(42,k)),inner_seed(42,k),
                                 [("M6","F1"),("M6","F2"),("M9","F2")])
                                for field in fields for k,(level,tr,te) in enumerate(stress_splits(frame,field)))
@@ -65,3 +67,4 @@ def run(directory,datasets,kind):
                                     n_train=len(tr),n_test=len(te),status=event["status"]))
     finally:
         log.close()
+

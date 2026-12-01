@@ -52,7 +52,7 @@ def nested(outer,oof):
         if not expected.issubset(done):
             continue
         core=g[g.apply(lambda r:(r.model,r.feature) in expected,axis=1)].copy()
-        core=core.loc[core.status=="OK"].drop_duplicates(["model","feature"])
+        core=core.drop_duplicates(["model","feature"])
         frame,targets=load_dataset(dataset)
         s=targets[target][str(int(repeat))][int(fold)]
         multiplier=100 if target=="dilution_fraction" else 1
@@ -116,13 +116,23 @@ def report(destination):
     catalog.merge(finished,on=KEY,how="left").to_csv(out/"coverage_manifest.csv",index=False)
     failed=fitted.loc[fitted.status!="OK"]
     failed.to_csv(out/"non_ok_outer_fits.csv",index=False)
+    performance=pd.DataFrame(stats)
+    baseline=performance.query("model=='M6' and feature in ['F1','F2']")[
+        ["dataset","target","repeat","feature","mae"]].rename(
+        columns={"feature":"baseline_feature","mae":"baseline_mae"})
+    relatives=performance.merge(baseline,on=["dataset","target","repeat"])
+    relatives=relatives.loc[(relatives.status=="OK")&(relatives.baseline_mae>0)].copy()
+    relatives["gain"] = 1-relatives.mae/relatives.baseline_mae
+    relatives.groupby(["dataset","repeat","model","feature","baseline_feature"]).gain.agg(
+        gain="mean",targets="size").to_csv(out/"relative_mean_mae.csv")
     aggregate(out)
     from .figures import draw
     draw(out)
 
 def aggregate(out):
     for kind,prefix in [("learning_curves","learning"),("profile_metrics","functional"),
-                        ("active_metrics","active"),("diagnostic_predictions","diagnostic")]:
+                        ("active_metrics","active"),("diagnostic_predictions","diagnostic"),
+                        ("profile_predictions",""),("active_trace","")]:
         frame=table(kind)
         if frame.empty:
             continue
@@ -151,6 +161,7 @@ def aggregate(out):
                 if len(g)==expected and g.track_id.nunique()==expected:
                     result.append(dict(zip(KEY+["run"],key,strict=True)) | metrics(g.assign(iqr=np.nan)))
             pd.DataFrame(result).to_csv(out/"diagnostic_metrics.csv",index=False)
+
 
 
 

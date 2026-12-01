@@ -76,7 +76,8 @@ def tabpfn(model,seed):
         raise ModelBlocked(f"Official TabPFN dependency unavailable: {error}") from error
     version = {"M7":"V2","M8-Fast":"V3_5_FAST","M8":"V3_5"}[model]
     return TabPFNRegressor.create_default_for_version(
-        getattr(ModelVersion,version),model_path=path,device="cpu",random_state=seed)
+        getattr(ModelVersion,version),model_path=path,
+        device=os.environ.get("HEAV8_TABPFN_DEVICE","cpu"),random_state=seed)
 
 def estimator(model, params, seed):
     if model == "M0":
@@ -167,6 +168,7 @@ def checkpoint_audit():
                 checkpoint = Path("data/raw/weights") / item["name"]
                 if checkpoint.exists() and digest(checkpoint) != item["sha256"]:
                     raise ValueError(f"Checkpoint hash mismatch: {checkpoint.name}")
+
 
 
 

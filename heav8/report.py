@@ -92,7 +92,8 @@ def report(destination):
     out=Path(destination)
     out.mkdir(parents=True,exist_ok=False)
     predictions=table("oof_predictions")
-    complete_oof=complete(predictions)
+    preregistered=predictions.loc[(predictions.model!="M8") | (predictions.repeat==42)]
+    complete_oof=complete(preregistered)
     fitted=table("outer_fits")
     tabular=fitted.loc[:,fitted.columns.intersection(["dataset","target","repeat","fold","model","feature","status","inner_mae","run"])]
     selected=nested(tabular.dropna(subset=["repeat","fold"]),complete_oof)
@@ -191,6 +192,7 @@ def aggregate(out):
                 if len(g)==expected and g.track_id.nunique()==expected:
                     result.append(dict(zip(KEY+["run"],key,strict=True)) | metrics(g.assign(iqr=np.nan)))
             pd.DataFrame(result).to_csv(out/"diagnostic_metrics.csv",index=False)
+
 
 
 

@@ -1,0 +1,7 @@
+target,donor,route,material_and_state,group_status,decision
+AIMEN_316L,YE_DED316L,both powder LDED,nominally 316L different equipment plate geometry and thermal history,Appendix C.1 numeric labels not acquired,NOT_ADMITTED
+AIMEN_316L,MDPI_DED316L,both powder LDED,nominally 316L different geometry and loading with design intentionally holding energy density fixed,4 observed bulk groups donor size and support limited and provenance for rows still needs independent tabular review,NOT_ADMITTED
+AIMEN_316L,LEE_TI64,LDED vs LPBF,316L vs Ti64 with varying post heat treatment,different testing and sample histories,NO_CROSS_ROUTE_TRANSFER
+LEE_TI64,LPBF_NI_PII,both LPBF if lead confirmed,Ti64 vs Ni baseline and condition comparability unknown,no verified table or authoritative identity,NOT_ADMITTED
+AIMEN_316L,TRACE_IN625,mixed routes,IN625 strength and ductility cannot be treated as alternate labels for 316L,provenance indexed but condition-level P v feed not tabulated,NOT_ADMITTED
+HEA_V7_A,all candidates,future target manufacturing domain unmeasured,alloy composition and base state differ,no adaptation labels or independent builds,NO_TARGET_LABELS

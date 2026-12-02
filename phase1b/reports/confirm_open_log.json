@@ -1,0 +1,26 @@
+{
+  "opened_utc": "2026-12-02T02:25:48.357638+00:00",
+  "dev_freeze_sha256": "b019d8afedaca9d09d7600098fce35d549585f329dc0cfbd7496385d09c971c1",
+  "sources": {
+    "D03": {
+      "status": "OPENED",
+      "run_count": 29,
+      "recipe_count": 25,
+      "source_sha256": "a5c860b3e14f63f7947b59092419c67590c1615e6b86c1555f5fe668b4cb5ff5",
+      "output_sha256": "015a3c2988b012a8f2f9aa6e4ee131d2d4da0732ba3a1883e62f33110817b7a6",
+      "split_sha256": "b207bca6436f99e20cd39070ca755a1997dbd4d9d83341e514519a62f2627587",
+      "role": "OVERLAP_UNRESOLVED_STRESS"
+    },
+    "D05": {
+      "status": "OPENED",
+      "run_count": 17,
+      "recipe_count": 13,
+      "source_sha256": "11d9a1421cd960fcca8b2d6caf89e7fe039b60224a8b5c66cfbc658ec19b82d2",
+      "output_sha256": "5efc9c85c5779e7b5e5970df8b865aa20ca48b9735c2aa76eba0c396d2162d9c",
+      "split_sha256": "bfa5c44c87c9ccb9084501af7d2f221b06bdd472a39da85e8c6576c64a09be54",
+      "role": "ROTARY_STRESS"
+    }
+  },
+  "DEV_commit": "7a5f9aa253a906b3fdd97255e7e26f7fab5703e1",
+  "protocol_sha256": "c1232a8fe1716c14cff15d0ded6338f02656df76dbe2418075492472cb5bf07a"
+}

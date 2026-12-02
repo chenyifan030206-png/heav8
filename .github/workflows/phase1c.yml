@@ -1,0 +1,21 @@
+name: Phase I-C offline diagnostics
+on:
+  push:
+    branches: ['codex/phase1c-learnability']
+  pull_request:
+    branches: ['codex/phase1b-selective-learning']
+    paths: ['heav8_phase1c/**', 'phase1c/**', '.github/workflows/phase1c.yml']
+permissions:
+  contents: read
+jobs:
+  diagnostic-tests:
+    runs-on: ubuntu-latest
+    env:
+      OPENBLAS_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.5.5 pandas==2.2.3 scipy==1.18.1 scikit-learn==1.9.1 PyYAML==6.0.2
+      - run: python -m unittest heav8_phase1c.test_diagnostics -v

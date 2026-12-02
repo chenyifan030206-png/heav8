@@ -1,0 +1,11 @@
+domain,response,n,mean,SD,CV,nominal_df,nominal_SS,nominal_MS,independent_pure_error_df,independent_pure_error_SS,independent_pure_error_MS,identity,batch,description
+D02,HV,6,177.84166666666667,0.4389267212948694,0.002468075842527732,5,0.96328333333332,0.19265666666666398,,,,UNKNOWN,UNKNOWN,same nominal setting; source does not resolve deposition/coupon/location identities
+D02,dilution,6,0.5407666666666665,0.0025382408606486953,0.004693782026718911,5,3.221333333333315e-05,6.4426666666666295e-06,,,,UNKNOWN,UNKNOWN,same nominal setting; source does not resolve deposition/coupon/location identities
+D02,aspect,6,4.596666666666667,0.018618986725025207,0.004050540984414476,5,0.0017333333333333246,0.00034666666666666494,,,,UNKNOWN,UNKNOWN,same nominal setting; source does not resolve deposition/coupon/location identities
+D04,HV,5,213.52000000000004,5.609991087336941,0.026273843608734266,4,125.88799999999966,31.471999999999916,,,,UNKNOWN,UNKNOWN,same nominal setting; source does not resolve deposition/coupon/location identities
+D04,dilution,5,0.019200000000000002,0.0061400325732035,0.3197933631876823,4,0.0001508,3.77e-05,,,,UNKNOWN,UNKNOWN,same nominal setting; source does not resolve deposition/coupon/location identities
+D04,aspect,5,3.9520000000000004,0.26071056748816296,0.0659692731498388,4,0.2718799999999999,0.06796999999999997,,,,UNKNOWN,UNKNOWN,same nominal setting; source does not resolve deposition/coupon/location identities
+D04,porosity,5,0.0017799999999999997,0.0008167006795638166,0.4588206064965263,4,2.6679999999999997e-06,6.669999999999999e-07,,,,UNKNOWN,UNKNOWN,same nominal setting; source does not resolve deposition/coupon/location identities
+D03,HV,5,750.5060000000001,5.767350344829066,0.00768461590557446,4,133.0493199999998,33.26232999999995,,,,UNKNOWN,UNKNOWN,same nominal setting; source does not resolve deposition/coupon/location identities
+D03,dilution,5,0.17715999999999996,0.01225491738038244,0.06917429092561776,4,0.0006007319999999984,0.0001501829999999996,,,,UNKNOWN,UNKNOWN,same nominal setting; source does not resolve deposition/coupon/location identities
+D03,height,5,0.9066000000000001,0.02245662485771183,0.024770157575239166,4,0.0020172000000000037,0.0005043000000000009,,,,UNKNOWN,UNKNOWN,same nominal setting; source does not resolve deposition/coupon/location identities

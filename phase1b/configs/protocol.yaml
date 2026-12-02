@@ -1,0 +1,15 @@
+protocol_sha256: c1232a8fe1716c14cff15d0ded6338f02656df76dbe2418075492472cb5bf07a
+phase_i: 382e94c4c530749b9ec3b98137340b30b1fa482e
+literature_v3: 73e6ec75f4f31afedb19792c59fad8fbee9ca6f1
+seeds: [42, 17, 73, 101, 2026]
+folds: {outer: 5, inner: 3, cross_fit: 3}
+seed_stages: {inner: 1, inner_cascade: 2, outer_cascade: 3, calibration: 4, model_optimizer: 5}
+fold_ids: zero_based
+tie_relative_tolerance: 0.01
+minimum_share_improvement: 0.03
+features: {main: F1, sensitivity: [Fraw, F2]}
+learning: {budgets: [4, 6, 8, 10, 14, full], ordering_seeds: [100, 101, 102, 103, 104, 105, 106, 107, 108, 109]}
+bootstrap: {draws: 2000, seed: 2026}
+permutations: {target: 20, auxiliary_seeds: [1000, 1019]}
+calibration: {groups_folds: 3, levels: [0.5, 0.8, 0.9], upstream_draws: 256}
+execution: {dtype: float64, blas_threads_per_process: 1, tabpfn_device: cpu}

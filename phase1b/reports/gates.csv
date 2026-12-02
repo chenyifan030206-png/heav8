@@ -1,0 +1,11 @@
+gate,status,evidence
+G0,PASS,"20 offline tests; 100 outer-fold executions; 45005 fit provenance checks; clean runtime OOF {'C0': 69, 'SELECT': 69}, max |delta| {'C0': 0.0, 'SELECT': 0.0}."
+G1,FAIL,"Five-seed median per domain: {'D02': -2.6333, 'D04': 2.49043, 'HEA16': 7.40353, 'HEA25': 0.0}; equal-domain mean=1.81516"
+G2-8,FAIL,"Domain median gains: {'D02': -3.78624, 'D04': -0.11072, 'HEA16': 1.24902, 'HEA25': -0.38607}; equal-domain mean=-0.758503"
+G2-10,FAIL,"Domain median gains: {'D02': 0.0, 'D04': 11.24916, 'HEA16': -0.59298, 'HEA25': 0.0}; equal-domain mean=2.66404"
+G2,FAIL,Both nested coverage and effect criteria apply per budget.
+G3,INCONCLUSIVE,"Qualified single-track source not confirmed. D03 overlap status unresolved; D06/D08 unavailable unless separately audited. Retrospective effects: {'D03': -2.02536, 'D05': 0.0}"
+G3-D05,PASS_STRESS,Five-seed median gain 0%; stress threshold -5%.
+G4,REPORT_AVAILABLE,90% interval coverage and estimability are reported by domain; incomplete or <75% pauses application.
+M03,SPATIAL_BLOCKED,"Unverified raw XY axis, physical scale and origin mapping."
+ACTIVE,NOT_RUN_BY_PROTOCOL,Requires both G1 and G2.

@@ -1,0 +1,23 @@
+name: Phase I-B offline protocol
+on:
+  pull_request:
+    branches: ['codex/phase1b-literature', 'codex/phase1-prestudy', 'main']
+    paths: ['heav8_phase1b/**', 'phase1b/**', 'protocols/**', '.github/workflows/phase1b.yml']
+  push:
+    branches: ['codex/phase1b-selective-learning']
+permissions:
+  contents: read
+jobs:
+  protocol:
+    runs-on: ubuntu-latest
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+      MKL_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.5.5 pandas==2.2.3 scipy==1.18.1 scikit-learn==1.9.1 pytest==8.4.0
+      - run: python -m pytest -q phase1b/tests

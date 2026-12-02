@@ -1,5 +1,6 @@
 """Nested comparison, guarded sharing and fit provenance."""
 from dataclasses import dataclass
+from collections import OrderedDict
 from hashlib import sha256
 import time
 import warnings
@@ -10,6 +11,8 @@ from .data import AUX
 from .models import FAMILIES, ST, ModelBlocked, fit_scalar
 from .mogp import fit_multi
 from .splits import derive, folds, mae
+
+_SCALAR_FIT_CACHE = OrderedDict()
 
 
 @dataclass
@@ -35,16 +38,21 @@ class Engine:
                 "input_sha256": digest, "n": len(x)}
         start = time.perf_counter()
         try:
-            if key in self.cache:
-                model = self.cache[key]
+            cache = _SCALAR_FIT_CACHE if fn.__name__ == "scalar" and cfg[0] == "gp" else self.cache
+            if key in cache:
+                model = cache[key]
                 item["cached"] = True
             else:
                 with warnings.catch_warnings(record=True) as caught:
                     warnings.simplefilter("always")
                     model = fn(x, y, cfg, seed)
                 item["warnings"] = sorted({str(w.message) for w in caught})
-                if len(self.cache) < 250 and cfg[0] != "tab":
-                    self.cache[key] = model
+                if cfg[0] != "tab":
+                    cache[key] = model
+                    if cache is _SCALAR_FIT_CACHE and len(cache) > 600:
+                        cache.popitem(last=False)
+                    elif cache is self.cache and len(cache) > 250:
+                        cache.pop(next(iter(cache)))
             item.update(status="FIT", **model.info)
             return model
         except Exception as error:
@@ -185,7 +193,7 @@ def shared_configs(indices, upstream=ST):
 
 
 def execute(engine, x, y, groups, xt, seed, outer, *, phase="main", oracles=None, details=False,
-            baseline_only=False, four=False, ablations=False, with_full=False):
+            baseline_only=False, four=False, ablations=False, with_full=False, auxiliary_control=False):
     scope = {"phase":phase, "outer":outer, "inner":None}
     final_seed = derive(seed, outer, 5)
     cross_seed = derive(seed, outer, 3)
@@ -207,9 +215,13 @@ def execute(engine, x, y, groups, xt, seed, outer, *, phase="main", oracles=None
             decisions["C1"] = f"INFEASIBLE_OR_FAILED:{error}"
         return results, decisions
     baseline_order = [cfg for configs in FAMILIES.values() for cfg in configs]
+    if auxiliary_control:
+        baseline_order = list(FAMILIES["C0"])
     indices = [(1,), tuple(range(1, len(AUX[engine.study]) + 1))]
     indices = list(dict.fromkeys(indices))
     cascades, joint = shared_configs(indices)
+    if auxiliary_control:
+        joint = []
     chosen_ablations = []
     if ablations:
         chosen_ablations += [("C1_ridge_upstream", shared_configs(indices, ("ridge", 1))[0])]
@@ -273,6 +285,8 @@ def execute(engine, x, y, groups, xt, seed, outer, *, phase="main", oracles=None
         return score
 
     c2_score = gate_cascade(cascades, "C2")
+    if auxiliary_control:
+        return {name: result for name, result in results.items() if name in {"C0", "C1", "C2"}}, decisions
     if ablations:
         for i, ix in enumerate(indices):
             gate_cascade([cfg for cfg in cascades if cfg[1] == ix], f"C2_aux{i+1}")

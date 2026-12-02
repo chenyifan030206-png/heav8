@@ -13,14 +13,16 @@ import pandas as pd
 
 DEV = ("HEA25", "HEA16", "D02", "D04")
 CONFIRM = ("D03", "D05")
+STRESS = ("D09", "D10")
 INPUTS = {
     "HEA25": ("power", "speed", "feed"), "HEA16": ("power", "speed", "feed"),
     "D02": ("power", "speed", "feed"), "D04": ("power", "speed", "feed"),
     "D03": ("power", "speed", "feed", "spot"), "D05": ("power", "speed", "feed"),
+    "D09": ("power", "speed", "feed", "mix", "incline"), "D10": ("power", "speed"),
 }
 AUX = {"HEA25": ("dilution", "width", "height"), "HEA16": ("dilution", "aspect"),
        "D02": ("dilution", "aspect"), "D04": ("dilution", "aspect"),
-       "D03": ("dilution", "height"), "D05": ("dilution",)}
+       "D03": ("dilution", "height"), "D05": ("dilution",), "D09": ("dilution",), "D10": ()}
 SOURCE_TABLES = {
     "D02": ("CCD experiment and results.", "2.3. Characterization", 4, "3", 20, 8),
     "D04": ("BBD matrix and experimental data.", "W/H = ", 6, "5", 17, 9),
@@ -240,6 +242,9 @@ def confirmation_guard(local):
     for name, sha in freeze["files"].items():
         if digest(local / name) != sha:
             raise PermissionError(f"DEV freeze mismatch: {name}")
+    for name, sha in freeze.get("configuration_sha256", {}).items():
+        if digest(Path(name)) != sha:
+            raise PermissionError(f"Frozen configuration mismatch: {name}")
 
 
 def open_confirm(parent, local):
@@ -247,10 +252,25 @@ def open_confirm(parent, local):
     root = parent / "phase1b_literature"
     output = local / "confirm"
     output.mkdir(parents=True, exist_ok=True)
+    audit = {}
+    from .splits import split_manifest
     for study in CONFIRM:
-        raw, recipes = group_recipes(literature_frame(root, study), study)
-        expected = (29, 25) if study == "D03" else (17, 13)
-        if (len(raw), len(recipes)) != expected:
-            raise ValueError(study + " count mismatch")
-        raw.to_csv(output / (study + "_runs.csv"), index=False)
-        recipes.to_csv(output / (study + ".csv"), index=False)
+        try:
+            raw, recipes = group_recipes(literature_frame(root, study), study)
+            expected = (29, 25) if study == "D03" else (17, 13)
+            if (len(raw), len(recipes)) != expected:
+                raise ValueError(study + " count mismatch")
+            raw.to_csv(output / (study + "_runs.csv"), index=False)
+            recipes.to_csv(output / (study + ".csv"), index=False)
+            split_path = output / (study + "_splits.json")
+            write_json(split_path, split_manifest(recipes))
+            audit[study] = dict(status="OPENED", run_count=len(raw), recipe_count=len(recipes),
+                                source_sha256=raw.source_hash.iloc[0], output_sha256=digest(output/(study+".csv")),
+                                split_sha256=digest(split_path),
+                                role="OVERLAP_UNRESOLVED_STRESS" if study=="D03" else "ROTARY_STRESS")
+        except (ValueError, KeyError, IndexError, ModuleNotFoundError) as error:
+            audit[study] = dict(status="DATA_BLOCKED", error=f"{type(error).__name__}: {error}")
+    import datetime
+    write_json(local/"confirm_open_log.json",
+               dict(opened_utc=datetime.datetime.now(datetime.UTC).isoformat(),
+                    dev_freeze_sha256=digest(local/"dev_freeze.json"), sources=audit))

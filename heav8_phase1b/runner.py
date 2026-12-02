@@ -3,6 +3,7 @@ import argparse
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from dataclasses import asdict, dataclass
 from hashlib import sha256
+from functools import lru_cache
 import json
 import os
 from pathlib import Path
@@ -16,7 +17,7 @@ for name in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS", "NUME
 import numpy as np
 import pandas as pd
 
-from .data import (AUX, CONFIRM, DEV, PROTOCOL_SHA, audit_dev, confirmation_guard,
+from .data import (AUX, CONFIRM, DEV, STRESS, PROTOCOL_SHA, audit_dev, confirmation_guard,
                    digest, open_confirm, write_json)
 from .models import features
 from .selection import Engine, execute
@@ -55,10 +56,15 @@ def clean_json(item):
 
 
 def source_file(local, study):
-    folder = "dev" if study in DEV else "confirm"
+    folder = "dev" if study in DEV else "stress" if study in STRESS else "confirm"
     if folder == "confirm":
-        confirmation_guard(local)
+        verified_confirmation(local)
     return local / folder / (study + ".csv")
+
+
+@lru_cache(maxsize=2)
+def verified_confirmation(local):
+    confirmation_guard(local)
 
 
 def source_frame(local, study):
@@ -78,7 +84,7 @@ def build_jobs(stage, local, studies, seed_filter=None):
         assignments = manifest[study] if study in DEV else split_manifest(frame)
         if study in DEV and assignments != split_manifest(frame):
             raise ValueError("Current DEV data differ from the frozen split manifest")
-        if stage in {"benchmark","confirm","baselines","reproduce"}:
+        if stage in {"benchmark","confirm","baselines","reproduce","stress"}:
             seeds = SEEDS if not seed_filter else seed_filter
             for seed in seeds:
                 for f, partition in enumerate(assignments[str(seed)]):
@@ -211,9 +217,10 @@ def process_job(work):
             oracle = None
         result, decisions = execute(engine,x[tr],y[tr],groups[tr],x[te],job.seed,job.fold,phase=phase,
                                     oracles=oracle,details=phase in {"benchmark","confirm"},
-                                    baseline_only=phase=="baselines",four=job.budget=="4",
+                                    baseline_only=phase=="baselines" or job.study=="D10",four=job.budget=="4",
                                     ablations=phase=="benchmark" and job.seed==42,
-                                    with_full=phase=="benchmark" and job.seed==42)
+                                    with_full=phase=="benchmark" and job.seed==42,
+                                    auxiliary_control=phase=="aux-permute")
         calibr = calibration_paths(engine,x[tr],y[tr],groups[tr],job.seed,job.fold) if phase=="calibrate" else None
         payload.update(status="OK" if result else "FAILED", decisions=decisions, n_train=len(set(groups[tr])),
                        n_test=len(set(groups[te])),
@@ -225,12 +232,44 @@ def process_job(work):
     return job.key,payload["status"]
 
 
+def equivalent_jobs(jobs):
+    """A repeated ordering can produce exactly the same training partition."""
+    blocks = {}
+    for job in jobs:
+        key = ((job.study, job.seed, job.fold, job.tr, job.te, job.budget == "4")
+               if job.stage == "learning" else job.key)
+        blocks.setdefault(key, []).append(job)
+    return list(blocks.values())
+
+
+def copy_schedule_aliases(run, aliases):
+    for block in aliases:
+        source, *remaining = block
+        if not remaining:
+            continue
+        payload = json.loads((run / (source.key + ".json")).read_text(encoding="utf-8"))
+        for alias in remaining:
+            path = run / (alias.key + ".json")
+            if not path.exists():
+                updated = dict(payload, job=asdict(alias), run_id=alias.key, exact_fit_reuse=source.key)
+                write_json(path, updated)
+
+
 def run_jobs(args):
-    studies = args.studies or (CONFIRM if args.action=="confirm" else DEV)
-    if any(s not in (CONFIRM if args.action=="confirm" else DEV) for s in studies):
+    allowed = CONFIRM if args.action=="confirm" else STRESS if args.action=="stress" else DEV
+    studies = args.studies or allowed
+    if any(s not in allowed for s in studies):
         raise ValueError("Dataset role inconsistent with this execution stage")
-    if args.action == "confirm" and not (args.local/"confirm").is_dir():
-        open_confirm(args.parent,args.local)
+    if args.action == "confirm":
+        if not (args.local/"confirm_open_log.json").is_file():
+            open_confirm(args.parent,args.local)
+        info = json.loads((args.local/"confirm_open_log.json").read_text(encoding="utf-8"))
+        studies = [s for s in studies if info["sources"][s]["status"] == "OPENED"]
+        if not studies:
+            raise ValueError("No blocked confirmation dataset may enter numerical evaluation")
+    if args.action == "stress":
+        from .stress import extract
+        extract(args.parent/"phase1b_literature",args.local)
     run = args.local / "runs" / (args.run_name or args.action)
     run.mkdir(parents=True,exist_ok=True)
     jobs = build_jobs(args.action,args.local,studies,args.seeds)
@@ -243,8 +282,9 @@ def run_jobs(args):
     if path.exists() and json.loads(path.read_text(encoding="utf-8")) != record:
         raise ValueError("Existing run name has a distinct schedule; choose a new immutable run name")
     write_json(path,record)
-    work = [(j,args.parent,args.local,run,not args.no_tab) for j in jobs]
-    print(f"{args.action}: {len(work)} jobs, {args.workers} workers",flush=True)
+    blocks = equivalent_jobs(jobs)
+    work = [(block[0],args.parent,args.local,run,not args.no_tab) for block in blocks]
+    print(f"{args.action}: {len(jobs)} jobs, {len(work)} distinct fits, {args.workers} workers",flush=True)
     if args.workers == 1:
         for item in work:
             print(*process_job(item),flush=True)
@@ -253,15 +293,20 @@ def run_jobs(args):
             futures = [pool.submit(process_job,item) for item in work]
             for f in as_completed(futures):
                 print(*f.result(),flush=True)
+    copy_schedule_aliases(run, blocks)
 
 
 def freeze_dev(local):
+    if (local/"dev_freeze.json").exists():
+        confirmation_guard(local)
+        raise FileExistsError("DEV has already been frozen")
     files = {}
     for stage in ("benchmark","learning","calibrate","sensitivity","pressure","target-permute","aux-permute"):
         run = local/"runs"/stage
         manifest = run/"schedule.json"
         spec = json.loads(manifest.read_text(encoding="utf-8"))
-        if set(spec["source_hashes"]) != set(DEV) or not spec["tab_cpu"]:
+        expected = [j.key for j in build_jobs(stage, local, DEV)]
+        if set(spec["source_hashes"]) != set(DEV) or not spec["tab_cpu"] or spec["job_ids"] != expected:
             raise ValueError("Development stage is not complete: " + stage)
         selection = [manifest,*(run/(name+".json") for name in spec["job_ids"])]
         for file in selection:
@@ -270,14 +315,17 @@ def freeze_dev(local):
         p = source_file(local,study)
         files[p.relative_to(local).as_posix()] = digest(p)
     commit = subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()
-    write_json(local/"dev_freeze.json",{"protocol_sha":PROTOCOL_SHA,"commit":commit,"files":files})
+    configs = {"phase1b/configs/"+name:digest(Path("phase1b/configs")/name)
+               for name in ("protocol.yaml","models.yaml","roles.csv","dev_audit.json","splits/dev.json")}
+    write_json(local/"dev_freeze.json",{"protocol_sha":PROTOCOL_SHA,"commit":commit,
+                                       "configuration_sha256":configs,"files":files})
 
 
 def parser():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("action", choices=["audit","freeze","benchmark","baselines","learning","calibrate",
                                       "sensitivity","pressure","target-permute","aux-permute",
-                                      "confirm","reproduce","report"])
+                                      "confirm","reproduce","stress","report"])
     cli.add_argument("--parent",type=Path,required=True,help="Local HEA repository containing authorized originals")
     cli.add_argument("--local",type=Path,default=Path("phase1b/local"))
     cli.add_argument("--workers",type=int,default=1)

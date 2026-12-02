@@ -37,11 +37,13 @@ class ModelBlocked(RuntimeError):
 
 def features(frame, study, kind="F1"):
     values = frame.loc[:, INPUTS[study]].to_numpy(dtype=np.float64)
-    if not np.isfinite(values).all() or (values <= 0).any():
+    log_count = 3 if study == "D09" else values.shape[1]
+    if not np.isfinite(values).all() or (values[:, :log_count] <= 0).any():
         raise ValueError("Expected finite positive process settings")
     if kind == "Fraw":
         return values
-    result = np.log(values)
+    result = values.copy()
+    result[:, :log_count] = np.log(values[:, :log_count])
     if kind == "F2":
         result[:, 0] -= result[:, 1]
         result[:, 2] -= result[:, 1]

@@ -1,0 +1,14 @@
+source_id,DOI,version,source_pointer,role,semantics,evidence_tier,permission
+HEA25,10.3390/ma18194463,published,Phase I Tables 4–5,DEV,HV0.2 and mixed dilution depths/areas and feeder rpm,frozen cell audit,CC BY 4.0
+HEA16,10.3390/ma17174243,published,Phase I Table 4,DEV,nominal HV1 and conflicting methods and unclear dilution definition,frozen cell audit,CC BY 4.0
+D01,10.1016/j.mtcomm.2024.108615,published,PDF pp.5 and 10 Tables 3–4,GEOMETRY-AUDIT,dilution inconsistent and HAZ depth is a distinct field,verified local full text,local
+D02,10.1016/j.optlastec.2026.115680,published,PDF p.4 Table 3,DEV,HV0.2 and depth dilution and 6 center records,dual extraction,local
+D03,10.1016/j.matlet.2026.140165,published,Publisher appendices Table 3,CONFIRM-CANDIDATE,HV0.1 and area dilution and overlap unclear,verified local full text and DOCX,local
+D04,10.1016/j.surfcoat.2024.131536,published,PDF p.6 Table 5,DEV,speed inferred mm/s and original table says m/s,dual extraction,local
+D05,10.1016/j.mtcomm.2024.109643,published,PDF p.5 Table 3,CONFIRM-STRESS,internal rotational rpm and HV1,verified local full text,local
+D06,10.1016/j.optlastec.2023.110302,metadata,Publisher abstract only,PENDING,subscription route and no verified eligible 13+ distinct paired recipes,metadata only,unresolved
+D07,10.1016/j.jmrt.2025.02.239,published,Tables 2 and 8 and process figures,GEOMETRY-OPTIONAL,36 planned and 12 high-feed runs excluded by authors,verified local full text,CC BY-NC-ND
+D08,10.1016/j.optlastec.2024.112086,metadata,Publisher abstract only,PENDING,subscription route and no verified eligible 13+ distinct paired recipes,metadata only,unresolved
+D09,10.3390/coatings14091103,published,PDF p.6 Table 5,STRESS,rotary feeder settings and varied powder fraction and tilt,verified local full text,CC BY 4.0
+D10,10.16490/j.cnki.issn.1001-3660.2026.20.011,published,PDF p.5 Table 2,DIRECT-STRESS,36 measured settings then separate 164 synthesized rows,verified local full text,local
+M03,10.1016/j.mtla.2022.101643,published,Zenodo 6451775 and PDF methods,SPATIAL-OPTIONAL,physical origin and coordinate alignment unverified,verified local full text and source data,CC BY 4.0

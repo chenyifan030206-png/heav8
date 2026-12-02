@@ -1,5 +1,6 @@
 """Export aggregate, redistributable evidence while retaining all row-level files locally."""
 import argparse
+from hashlib import sha256
 import json
 from pathlib import Path
 
@@ -130,7 +131,8 @@ def publish(local, out):
     (out/"research_report_zh.md").write_text("\n".join(t)+"\n",encoding="utf-8")
     write_json(out/"manifest.json",{"protocol":PROTOCOL_SHA,
                                    "local_delivery_sha256":digest(deliverables/"manifest.json"),
-                                   "public_artifacts":{p.name:digest(p) for p in sorted(out.glob("*"))
+                                   "public_artifacts":{p.name:sha256(p.read_bytes().replace(b"\r\n",b"\n")).hexdigest()
+                                                       for p in sorted(out.glob("*"))
                                                        if p.is_file() and p.name!="manifest.json"}})
 
 

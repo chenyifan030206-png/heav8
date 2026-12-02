@@ -72,7 +72,7 @@ def pdf_rows(root, study):
         raise ValueError(f"{study} source PDF hash mismatch")
     start, end, page, number, expected, width = SOURCE_TABLES[study]
     limits = {"D02": (40, 232, 286, 406), "D04": (44, 99, 554, 248),
-              "D05": (42, 490, 280, 637)}
+              "D05": (42, 484, 280, 629)}
     with pymupdf.open(path) as document:
         words = document[page - 1].get_text("words", clip=pymupdf.Rect(limits[study]))
     ordered = sorted(words, key=lambda word: word[1])
@@ -129,20 +129,22 @@ def literature_frame(root, study):
     for row in rows:
         if study == "D02":
             _, run, power, speed, feed, hv, dilution, aspect = row
-            normalized = dict(speed=speed / 60, aspect=aspect, wavelength_nm=455, spot_mm=3)
+            normalized = dict(speed=speed / 60, aspect=aspect, wavelength_nm=455, spot_mm=3,
+                              dwell_s=15, speed_unit_evidence="mm/min converted to mm/s")
             units, definition, load = "mm/min", "depth", 0.2
         elif study == "D04":
             _, run, power, speed, feed, dilution, aspect, hv, porosity = row
-            normalized = dict(speed=speed, aspect=aspect, porosity=porosity / 100)
-            units, definition, load = "m/s (Table 5); inferred mm/s", "area", 0.2
+            normalized = dict(speed=speed, aspect=aspect, porosity=porosity / 100, dwell_s=15,
+                              hardness_load_N=2, speed_unit_evidence="mm/s inferred from Tables 3–4 and validation")
+            units, definition, load = "m/s", "area", 0.2
         elif study == "D03":
             run, power, speed, feed, spot, height, dilution, hv = row
             normalized = dict(speed=speed, spot=spot, height=height, dwell_s=10)
             units, definition, load = "mm/s", "area", 0.1
         else:
             run, power, speed, feed, dilution, hv = row
-            normalized = dict(speed=speed)
-            units, definition, load = "r/min", "publisher_definition_pending", 1.0
+            normalized = dict(speed=speed, dwell_s=15)
+            units, definition, load = "r/min", "Eq. 3.3 identifies area and depth ratios as equivalent", 1.0
         records.append(dict(source, **normalized, row_id=f"{study}-{run:02.0f}", power=power,
                             speed_native=speed, speed_native_unit=units, feed_native=feed,
                             feed_native_unit="g/min", feed=feed / 60, HV=hv, HV_load=load,

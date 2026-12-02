@@ -1,0 +1,54 @@
+{
+  "HEA25": {
+    "n_runs": 25,
+    "n_recipes": 25,
+    "n_split_groups": 25,
+    "n_specimens": 0,
+    "n_batches": 0,
+    "repeated_recipe_sizes": [
+      1,
+      1
+    ],
+    "source_sha256": "9a136137a6dda46ab2c0ad60c26b94114974ab4e7adfae6840b91b99d17b343c",
+    "recipe_sha256": "03840df15dd7f94d7c531b20d702b4bcf58d3bae461fa1b8e0f8995e9ca3ca42"
+  },
+  "HEA16": {
+    "n_runs": 16,
+    "n_recipes": 16,
+    "n_split_groups": 16,
+    "n_specimens": 0,
+    "n_batches": 0,
+    "repeated_recipe_sizes": [
+      1,
+      1
+    ],
+    "source_sha256": "57f6e579da5c0ee6275a977d151b019218989be38931018f581975233374b48f",
+    "recipe_sha256": "8373ce2259d874fb8d0926555a6f89a89ba6a5a5634ffadecfce85313a0ac95a"
+  },
+  "D02": {
+    "n_runs": 20,
+    "n_recipes": 15,
+    "n_split_groups": 15,
+    "n_specimens": 0,
+    "n_batches": 0,
+    "repeated_recipe_sizes": [
+      6,
+      1
+    ],
+    "source_sha256": "79d1761a1efd41930e0b6500b9df31f0289da0f8e95aabe2d31650e372bd83aa",
+    "recipe_sha256": "50842e9db5ab65ff3be43de248c8132780e3375190f42861df2249f3cd9fa575"
+  },
+  "D04": {
+    "n_runs": 17,
+    "n_recipes": 13,
+    "n_split_groups": 13,
+    "n_specimens": 0,
+    "n_batches": 0,
+    "repeated_recipe_sizes": [
+      5,
+      1
+    ],
+    "source_sha256": "f50c7a351f5e9a95787d2a79f13dbce4719c5eee560307b5c91942420e817d45",
+    "recipe_sha256": "92ed10addf6c2d72351ffbd36b1ad387c309b9b0e45ddb0b734e7966b371945e"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "G0": "PASS",
+  "detail": "20 offline tests; 100 outer-fold executions; 45005 fit provenance checks; clean runtime OOF {'C0': 69, 'SELECT': 69}, max |delta| {'C0': 0.0, 'SELECT': 0.0}.",
+  "failures": [],
+  "max_abs_delta": {
+    "C0": 0.0,
+    "SELECT": 0.0
+  },
+  "fit_status_counts": {
+    "FIT": 45005
+  },
+  "pair_count": {
+    "C0": 69,
+    "SELECT": 69
+  }
+}

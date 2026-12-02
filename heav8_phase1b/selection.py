@@ -231,7 +231,7 @@ def execute(engine, x, y, groups, xt, seed, outer, *, phase="main", oracles=None
     extra_tab = [("tab","full")] if with_full else []
     candidates = baseline_order + extra_tab + ([] if baseline_only else cascades + joint + extra_cfg)
     values = engine.inner(x, y, groups, candidates, seed, outer, phase)
-    choices = {name: winner(configs, values, require_eligible=name != "BRSM")
+    choices = {name: winner(configs, values)
                for name, configs in FAMILIES.items()}
     choices["BRSM_OLS"] = ("ols",) if ("ols",) in values else None
     choices["BRSM_Ridge"] = winner(FAMILIES["BRSM"][:-1], values)

@@ -104,6 +104,12 @@ def test_gate_zero_is_identical_and_tie_threshold():
                                                ("complex",):(10.,None,True)})==("simple",)
 
 
+def test_rank_diagnostic_is_excluded_from_baseline_selection():
+    ols=("ols",)
+    ridge=("rsm",1)
+    assert winner([ols,ridge], {ols:(1.,None,False),ridge:(2.,None,True)})==ridge
+
+
 def test_mogp_no_shared_equivalence():
     x,y,_=toy(9)
     np.testing.assert_allclose(

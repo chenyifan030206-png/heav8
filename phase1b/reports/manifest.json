@@ -1,0 +1,18 @@
+{
+  "protocol": "c1232a8fe1716c14cff15d0ded6338f02656df76dbe2418075492472cb5bf07a",
+  "local_delivery_sha256": "d0bca0191a7501958a75c2dd316908052ff3ed428876652da304fb7f5ec9c8ca",
+  "public_artifacts": {
+    "confirm_open_log.json": "b2ec0e8a126387f46860a98fb7e98626eb426218dbc4aedff1a5e70168507b91",
+    "data_audit.md": "7829ee23806ae999d52d416b690dcaf4e1cb4b9c1dcf8be87591513aba014c75",
+    "gates.csv": "86aec67d682231e0191947ede6e6baac563c787e8d33f31cff1a879ef64f0e8d",
+    "learning_curves.csv": "a0854cdf13e35df518c5504bfc0e8e8d054455ffa90c42026d3601b531fda83f",
+    "limitations.md": "33e455b3ad321847c139a79664eb4a98afca2f15717037080b1aa008e1984c02",
+    "metrics.csv": "3f5aead51d301c132eeba4990d2d7adee75fdf3cc297300f8e35f39765aaafd9",
+    "negative_transfer.csv": "35072d3640b7f00ed1d12faa643ae856bad9fc70eab1ec3986741547a0341604",
+    "research_report_zh.md": "a564f45d3a86440792f8bc963f95515afbf9bcd3582921c0d3675c5a6e597c83",
+    "run_ledger.csv": "5a2567de600517a583f59997bf907121db15de393be1d044671306e002fdfa59",
+    "source_semantics.csv": "6ec2a782d155193524e8cf12bde0d104997ac10f8f2c350367a497afc24fd450",
+    "uncertainty.csv": "eb81dd38c81b55466e4ab3787b300bb4511216947af2a5476c77af8b05568cdf",
+    "validation.json": "f4fb93387e6bafe48e4b316116d614e7edf3ee273938dd0b901d20bc4f58a714"
+  }
+}

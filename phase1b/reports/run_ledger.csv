@@ -1,0 +1,12 @@
+stage,scheduled,finished,failed
+aux-permute,400,400,0
+benchmark,100,100,0
+calibrate,20,20,0
+confirm,50,50,0
+learning,870,870,0
+pressure,34,34,0
+reproduce,20,20,0
+sensitivity,40,40,0
+smoke-full,1,1,0
+stress,10,10,0
+target-permute,400,400,0

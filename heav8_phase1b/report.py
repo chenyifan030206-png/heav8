@@ -64,9 +64,18 @@ def gather(local, dest):
                 metadata.update(run=run,run_id=item["run_id"],n_train=item.get("n_train"),n_test=item.get("n_test"),
                                 exact_fit_reuse=item.get("exact_fit_reuse",""))
                 failures += item["status"]!="OK"
+                selected=item.get("decisions",{})
+                bad_rsm=(selected.get("BRSM")=="('ols',)" and any(
+                    trial.get("cfg")=="('ols',)" and trial.get("status")=="RANK_DIAGNOSTIC"
+                    for trial in item["trials"]))
                 for entry in item["oof"]:
-                    rows.append(dict(metadata,**entry))
-                for family,value in item.get("decisions",{}).items():
+                    if bad_rsm and entry["model"]=="BRSM":
+                        rows.append(dict(metadata,**dict(entry,model="BRSM_unfiltered_legacy")))
+                    else:
+                        rows.append(dict(metadata,**entry))
+                    if bad_rsm and entry["model"]=="BRSM_Ridge":
+                        rows.append(dict(metadata,**dict(entry,model="BRSM",reporting_alias="BRSM_Ridge")))
+                for family,value in selected.items():
                     decisions.append(dict(metadata,model=family,decision=value,
                                           weight=value.get("lambda") if isinstance(value,dict) else None,
                                           selected=value.get("family") if isinstance(value,dict) else None,
@@ -195,6 +204,11 @@ def gates(local, effects_frame, learning, ledger, coverage):
     med3 = conf.groupby("study").improvement.median().round(5).to_dict() if len(conf) else {}
     result.append(dict(gate="G3",status="INCONCLUSIVE",
                        evidence=f"Qualified single-track source not confirmed. D03 overlap status unresolved; D06/D08 unavailable unless separately audited. Retrospective effects: {med3}"))
+    d05 = conf[conf.study=="D05"] if len(conf) else pd.DataFrame()
+    if len(d05) and d05.seed.nunique()==5:
+        d05_gain=d05.improvement.median()
+        result.append(dict(gate="G3-D05",status="PASS_STRESS" if d05_gain>=-5 else "FAIL_STRESS",
+                           evidence=f"Five-seed median gain {d05_gain:.6g}%; stress threshold -5%."))
     check=local/"validation.json"
     validated=json.loads(check.read_text(encoding="utf-8")) if check.is_file() else {}
     g0=validated.get("G0","INCONCLUSIVE")

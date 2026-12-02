@@ -1,0 +1,11 @@
+{
+  "phase_i": "382e94c4c530749b9ec3b98137340b30b1fa482e",
+  "phase_ib": "21d23677939590dd74080a73d9f61f35d8e10efc",
+  "protocol_sha": "c1232a8fe1716c14cff15d0ded6338f02656df76dbe2418075492472cb5bf07a",
+  "evidence_sha": "55a0f334b873b7771a8dc4bcdb93724bc91547532f801914425cab3b9fa3e699",
+  "oof_sha": "3f61028e9334949423c5f8eeacfe9ca956b44d9174ccbff81e8777e953e998ce",
+  "trials_sha": "ffd2598d91f9c89a1e1d43a1aa14ed28f6e3008ff6abe634bde25b329bf2da14",
+  "existing_inner_trials": 326820,
+  "existing_trials_recomputed": 0,
+  "group_splits_sha": "0c397199707f969ec4cadcd89bf8b1ffc77b5619a504e1d2dd6b14a612a2c7f3"
+}

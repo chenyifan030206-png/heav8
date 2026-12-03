@@ -1,0 +1,7 @@
+reference,evidence,overlap,open_question
+https://arxiv.org/abs/2610.13764,full preprint v2,PFN amortization compared against exact Bayesian inference,keep prior mismatch and amortization gap separate
+https://arxiv.org/abs/2611.04056,full working paper,algebra of component prior objects and structured PFNs,process priors alone do not establish originality
+https://arxiv.org/abs/1807.08912,full preprint v2,meta-learned feature representation and Bayesian last layer,learned explicit Bayesian features are prior art
+https://proceedings.mlr.press/v216/tailor23a.html,full PMLR paper,explicit use of statistical model structure in neural processes,structured inferential layer is prior art
+https://proceedings.mlr.press/v108/carmona20a.html,full PMLR paper,tempering information flow under modular misspecification,conditional evidence weighting must be compared to modular alternatives in scope
+https://doi.org/10.1080/01621459.2025.2580690,publisher abstract and authors preprint DOI-matched title,bias variance implications of limited feedback,conditional model weighting is not a proof of semimodular optimality

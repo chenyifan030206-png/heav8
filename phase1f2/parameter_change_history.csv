@@ -1,0 +1,9 @@
+id,symptom,hypothesis,comparison,parameters,selection_data,stop,action
+R0,Amortized posterior gap,Prior information and inference both plausible,Frozen A0,No edits,Frozen historical previously published,Historical reference,Frozen
+R2A1,Prior hidden,Metadata might help,A1 vs frozen A0,Prior noise and mask summaries,Fresh development,12 epochs,Report all
+R2A2,No sufficient summaries,Information matrix representation may help,A2 vs A1,XTX XTy and count,Fresh development,12 epochs,Report all
+R2A3,Exposure limited,Online variation may help,A3 vs frozen A0,1040 first epoch up to 12480 fresh tasks within fixed gradient budget,Fresh development,12 epochs,Report all
+R2A4,Architecture may approximate poorly,Explicit conditional solves reduce approximation,A4 vs oracle and neural,16 hidden feature units and residual weight 0.15,Fresh development,12 epochs,Report all
+R3,Positive responses tied to same driver,Need separate latent drivers and stress families,Independent strengthened ductility and defect indicators,Log uniform length and noise,Generator diagnostics,Fixed independent stress tasks,Keep
+R5,Unclear basis utility,Compare matched prior and width,Generic vs process plus heat and interaction ablations,8 16 32 dimensions,Synthetic fixed mechanisms,No optimization grid,Keep as diagnostic
+R7,Fixed sharing may cause negative transfer,Conditional tensile evidence can downweight mismatch,Fixed joint conditional and independence,0 1 2 factors and two priors,Synthetic fixed mechanisms,No optimization grid,Report negative migration

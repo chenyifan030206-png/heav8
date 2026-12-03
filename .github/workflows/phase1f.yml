@@ -1,0 +1,20 @@
+name: Phase I-F analytic and isolation checks
+on:
+  pull_request:
+    branches: ['codex/phase1e-paat-pfn']
+    paths: ['phase1f/**', '.github/workflows/phase1f.yml']
+  push:
+    branches: ['codex/phase1f-hp-pfn-development']
+permissions:
+  contents: read
+jobs:
+  diagnostics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.5.5
+      - run: pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m unittest phase1f.test_phase1f -v

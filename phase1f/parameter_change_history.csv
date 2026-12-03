@@ -1,0 +1,4 @@
+step,change,before,after,reason,evidence,retained
+B0,epoch budget,unset,1 benchmark only,measure throughput,0.58 seconds for 65 updates,benchmark only
+A0,epoch budget,1 benchmark,24 epochs with 1000 unique tasks,finish fixed analytic run within local compute,1560 updates and selected epoch 20,yes
+A0,network and optimizer,initial,unchanged,avoid retrospective configuration search,config.json,yes

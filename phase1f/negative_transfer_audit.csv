@@ -1,0 +1,3 @@
+comparison,status,frequency,amplitude,reason
+hierarchical_conditioning_vs_direct,NOT_RUN,,,analytic gate failed before branches were trained
+generic_vs_process_prior,NOT_RUN,,,no matched process training authorized beyond failed gate

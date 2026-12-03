@@ -1,0 +1,7 @@
+ablation,status,reason
+replace_process_prior_with_matched_generic,NOT_RUN,analytic gate failed
+energy_mass_coupling,NOT_RUN,analytic gate failed
+thermal_memory,NOT_RUN,analytic gate failed
+hierarchical_encoding,NOT_RUN,analytic gate failed
+adaptive_gate,NOT_RUN,analytic gate failed
+mechanical_joint_decoder,NOT_RUN,analytic gate failed

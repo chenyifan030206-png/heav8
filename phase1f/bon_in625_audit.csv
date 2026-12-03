@@ -1,0 +1,5 @@
+block_id,power_W,speed_mm_min,block_feed_g_min,overlap_pct,block_hatch_mm,block_z_increment_mm,single_bead_feed_g_min,single_bead_height_width,single_bead_dilution_pct,block_porosity_pct,block_HV_mean,block_HV_SD,YS_MPa,YS_SD,UTS_MPa,UTS_SD,ELF_pct,ELF_SD,tensile_specimens_per_condition,locators
+P415,400,1500,5.20,30,0.46,0.60,5.0,0.33,12,2.40,318,25,656,12,988,4,20.0,5,3,Tables 3/4/6
+P515,500,1500,5.20,30,0.56,0.60,5.0,0.34,19,0.20,309,12,680,8,1037,8,26.6,1,3,Tables 3/4/6
+P420,400,2000,5.20,30,0.44,0.55,5.0,0.27,19,2.42,315,19,660,11,960,9,16.3,1,3,Tables 3/4/6
+P520,500,2000,5.20,30,0.53,0.55,5.0,0.24,29,0.16,324,16,680,16,1034,18,31.6,3,3,Tables 3/4/6

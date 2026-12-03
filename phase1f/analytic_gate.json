@@ -1,0 +1,14 @@
+{
+  "mean_rmse": 0.3240764174947911,
+  "variance_relative_mean": 0.3778014719486237,
+  "passed": false,
+  "parameters": 356258,
+  "seconds": 22.311914600024465,
+  "selected_epoch": 20,
+  "torch": "2.9.1+cpu",
+  "weight_sha256": "3fa09a7543853e711267b892393d62302890b519479aeafbee5567aba7c4eb00",
+  "prior_predictive_sd": 1.4012757941506897,
+  "standardized_mean_rmse": 0.2312724010844797,
+  "max_context_order_and_hidden_value_delta": 9.5367431640625e-07,
+  "max_unrelated_query_delta": 0.0
+}

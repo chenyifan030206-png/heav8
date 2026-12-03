@@ -1,0 +1,12 @@
+reference,evidence,overlap,open_question
+https://doi.org/10.1038/s41586-024-08328-6,publisher primary text,synthetic-prior TabPFN and regression,PFN use and posterior approximation are established
+https://doi.org/10.1038/s41467-026-75163-w,Phase IE audited full text and model card,hierarchical multi-fidelity residual PFN,distinguish manufactured scale and legal observability from fidelity hierarchy
+https://doi.org/10.1038/s41524-026-02089-8,Phase IE full paper in press,TFMs for data-scarce materials,materials application is established
+https://arxiv.org/abs/2605.20234,full preprint,expanded multi-target synthetic prior and task-dependency encoding,multitask prior is established
+https://arxiv.org/abs/2605.18971,full preprint v2,modular realism shifted mechanisms and matched prior ablation,prior-only comparison and realism modularization are established
+https://arxiv.org/abs/2609.02766,full preprint v3,units and contamination controls for physics claims,unit-shift and equation-family holdouts required for scientific comparison
+https://arxiv.org/abs/2305.17535,full preprint v5,prior-fitted posterior as BO surrogate,PFN-based Pareto acquisition alone would not establish novelty
+https://arxiv.org/abs/2112.10510,full preprint v7,set-valued posterior approximation from synthetic tasks,analytic comparison is engineering validation
+https://doi.org/10.1016/j.jmapro.2025.01.039,publisher methods and findings,catchment and track height depend on powder and optics,capture uncertain and process-dependent
+https://doi.org/10.1080/17452759.2026.2688024,publisher public source,existing surrogate thermal history for multilayer DED,validate simplified proxy before quantitative claims
+https://doi.org/10.1007/s11665-026-14887-8,full publisher PDF tables 2 through 6,bridge from single beads to multilayer tensile,4 recipes can support correspondence audit only

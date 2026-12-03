@@ -1,0 +1,13 @@
+id,scope,symptom,cause_hypothesis,evidence,change,before,after,observed_effect,retain,rollback
+D0,analytic teacher,reference check,scalar conjugate oracle,test_scalar_conjugacy,none,NA,NA,pass,yes,no
+D1,context,order and missing-value invariance,query-cross-context only,checkpoint delta 9.54e-7,none,NA,NA,pass,yes,no
+D2,isolation,other queries cannot alter aligned prediction,factorized query decoding,checkpoint delta 0 and unit test,none,NA,NA,pass,yes,no
+D3,posterior mean,standardized RMSE 0.231 exceeds 0.1,small context and geometry inference need investigation,2-shot raw RMSE 0.480 versus 12-shot 0.203,none,96x4,96x4,fail,retain failure checkpoint,no
+D4,posterior variance,37.78 percent mean relative error against 15 percent,near nominal marginal coverage may conceal local dispersion error,2-shot relative error p95 198 percent,none,one Gaussian,one Gaussian,fail,retain failure checkpoint,no
+D5,stress,extrapolation and collinear contexts degrade coverage,distribution shift and posterior geometry sensitivity,far-query 2-shot and collinear 8-shot coverage both 80.86 percent,none,NA,NA,fail,yes,no
+D6,prior sampler,simulation channel check,generate and count explicit mechanism families,768 generated preview tasks,none,length 0.2-3,length 0.2-3,unit and sampling checks pass,yes,no
+D7,multiscale,visibility relationships standalone,observational linkage still needs true dataset test,synthetic group test,none,NA,NA,prototype checks only,yes,no
+D8,mechanical,positivity and ratio boundary,latent transform supports compatible yield,roundtrip and invalid definition tests,none,NA,NA,algebra pass only,yes,no
+D9,gating,no empirical comparison,analytic gate fail,module_ablation.csv,none,NA,NA,not run,NA,no
+D10,real benchmarks,prior data only,unqualified PFN and insufficient independent tensile groups,real_data_metrics.csv and Bon audit,none,NA,NA,not run for HP-PFN,yes,no
+D11,Pareto,no authorized candidate verification,upstream posterior failure and fixed data limitation,gate status,none,NA,NA,not run,NA,no

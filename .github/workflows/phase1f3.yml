@@ -1,0 +1,22 @@
+name: Phase I-F3 probability and isolation checks
+on:
+  pull_request:
+    branches: ['codex/phase1f2-structured-inference']
+    paths: ['phase1f3/**','protocols/PHASE_IF3_DEVELOPMENT_DIRECTIVE.md','.github/workflows/phase1f3.yml']
+  push:
+    branches: ['codex/phase1f3-uncertain-prior-sharing']
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    env:
+      OPENBLAS_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.5.5 scipy==1.18.1 pandas==2.2.3 scikit-learn==1.9.1
+      - run: python -m unittest phase1f3.test_phase1f3 -v
+      - run: python -c "import hashlib,pathlib; assert hashlib.sha256(pathlib.Path('protocols/PHASE_IF3_DEVELOPMENT_DIRECTIVE.md').read_bytes()).hexdigest() == '4a7ab7cfa2a63d51fe34d5e0acba108f1cac597b25c3d7b34493b15c08779178'"

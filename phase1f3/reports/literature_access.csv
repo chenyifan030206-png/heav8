@@ -1,0 +1,7 @@
+item,url,local_status,sha256,details
+sparse,https://pubsonline.informs.org/doi/pdf/10.1287/ijds.2023.0022,failed,,403 Client Error: Forbidden for url: https://pubsonline.informs.org/doi/pdf/10.1287/ijds.2023.0022
+active,https://api.crossref.org/works/10.1016/j.patcog.2025.112410,Crossref,f9de54cf3299c9ca6e62739271b7b5f1ae1a8b2e93a4d45c79f12de267be249b,Federated automatic latent variable selection in multi-output Gaussian processes
+reg,https://api.crossref.org/works/10.1016/j.rineng.2025.107366,Crossref,f6ad76570e446cfea4cec196383923cb6af39a8507e205314d17288ece2fcb50,A multi-output Gaussian process regression with negative transfer mitigation for generating boundary test scenarios of multi-UAV systems
+fully_bayes,https://arxiv.org/pdf/2412.20884,PDF,53c9834996454132be09d941e01e23f20f791ca0cfb047bf0fd744b1dcaa18ec,
+pitfalls,https://arxiv.org/pdf/2607.09073,PDF,1a678d7a5ed63b16c73ccd614e9ea05fd66f12a7bc7521500337548e2f333d60,
+offline,https://arxiv.org/pdf/2611.10965,PDF,e16943c28336d00de6e8f2ce33387c9806a85cb482ef9de7bef6f3f2634cf795,

@@ -1,0 +1,106 @@
+domain,route,view,feature,unit,provenance,available,constant
+HEA25,powder_DED,raw,power,W,named frozen field,True,False
+HEA25,powder_DED,raw,speed,mm/s,named frozen field,True,False
+HEA25,powder_DED,raw,feed,rpm,named frozen field,True,False
+HEA25,powder_DED,physical,line_energy,J/mm,power/speed; speed converted to mm/s,True,False
+HEA25,powder_DED,physical,line_mass,,no verified value/route,False,
+HEA25,powder_DED,physical,rpm_per_speed,rpm*s/mm,Feeder speed proxy; no audited conversion,True,False
+HEA25,powder_DED,physical,nominal_interaction_time,,no verified value/route,False,
+HEA25,powder_DED,physical,volumetric_energy,,no verified value/route,False,
+HEA25,powder_DED,physical,thermal_history,,no verified value/route,False,
+HEA16,powder_DED,raw,power,W,named frozen field,True,False
+HEA16,powder_DED,raw,speed,mm/s,named frozen field,True,False
+HEA16,powder_DED,raw,feed,g/s,named frozen field,True,False
+HEA16,powder_DED,physical,line_energy,J/mm,power/speed; speed converted to mm/s,True,False
+HEA16,powder_DED,physical,line_mass,g/mm,feed in g/s after conversion when necessary,True,False
+HEA16,powder_DED,physical,rpm_per_speed,,no verified value/route,False,
+HEA16,powder_DED,physical,nominal_interaction_time,,no verified value/route,False,
+HEA16,powder_DED,physical,volumetric_energy,,no verified value/route,False,
+HEA16,powder_DED,physical,thermal_history,,no verified value/route,False,
+D02,powder_DED,raw,power,W,named frozen field,True,False
+D02,powder_DED,raw,speed,mm/s,named frozen field,True,False
+D02,powder_DED,raw,feed,g/s,named frozen field,True,False
+D02,powder_DED,physical,line_energy,J/mm,power/speed; speed converted to mm/s,True,False
+D02,powder_DED,physical,line_mass,g/mm,feed in g/s after conversion when necessary,True,False
+D02,powder_DED,physical,rpm_per_speed,,no verified value/route,False,
+D02,powder_DED,physical,nominal_interaction_time,,no verified value/route,False,
+D02,powder_DED,physical,volumetric_energy,,no verified value/route,False,
+D02,powder_DED,physical,thermal_history,,no verified value/route,False,
+D04,powder_DED,raw,power,W,named frozen field,True,False
+D04,powder_DED,raw,speed,mm/s,named frozen field,True,False
+D04,powder_DED,raw,feed,g/s,named frozen field,True,False
+D04,powder_DED,physical,line_energy,J/mm,power/speed; speed converted to mm/s,True,False
+D04,powder_DED,physical,line_mass,g/mm,feed in g/s after conversion when necessary,True,False
+D04,powder_DED,physical,rpm_per_speed,,no verified value/route,False,
+D04,powder_DED,physical,nominal_interaction_time,,no verified value/route,False,
+D04,powder_DED,physical,volumetric_energy,,no verified value/route,False,
+D04,powder_DED,physical,thermal_history,,no verified value/route,False,
+IN71820,powder_DED,raw,P_W,W,named frozen field,True,False
+IN71820,powder_DED,raw,v_mm_s,mm/s,named frozen field,True,False
+IN71820,powder_DED,raw,feed_g_s,g/s,named frozen field,True,False
+IN71820,powder_DED,physical,line_energy,J/mm,P_W/v_mm_s; speed converted to mm/s,True,False
+IN71820,powder_DED,physical,line_mass,g/mm,feed_g_s in g/s after conversion when necessary,True,False
+IN71820,powder_DED,physical,rpm_per_speed,,no verified value/route,False,
+IN71820,powder_DED,physical,nominal_interaction_time,,no verified value/route,False,
+IN71820,powder_DED,physical,volumetric_energy,,no verified value/route,False,
+IN71820,powder_DED,physical,thermal_history,,no verified value/route,False,
+SS316L45,powder_DED,raw,P_W,W,named frozen field,True,False
+SS316L45,powder_DED,raw,v_mm_s,mm/s,named frozen field,True,True
+SS316L45,powder_DED,raw,diameter_mm,mm,named frozen field,True,False
+SS316L45,powder_DED,raw,carrier_L_min,L/min,named frozen field,True,False
+SS316L45,powder_DED,raw,D10_um,um,named frozen field,True,False
+SS316L45,powder_DED,raw,D90_um,um,named frozen field,True,False
+SS316L45,powder_DED,physical,line_energy,J/mm,P_W/v_mm_s; speed converted to mm/s,True,False
+SS316L45,powder_DED,physical,line_mass,,no verified value/route,False,
+SS316L45,powder_DED,physical,rpm_per_speed,,no verified value/route,False,
+SS316L45,powder_DED,physical,nominal_interaction_time,s,diameter_mm/speed; AIMEN d derived from reported nominal power density,True,False
+SS316L45,powder_DED,physical,volumetric_energy,,no verified value/route,False,
+SS316L45,powder_DED,physical,thermal_history,,no verified value/route,False,
+SS316L45,powder_DED,physical,carrier_L_min,L/min,dataset named field,True,False
+SS316L45,powder_DED,physical,D10_um,um,dataset named field,True,False
+SS316L45,powder_DED,physical,D90_um,um,dataset named field,True,False
+AIMEN,powder_DED,raw,P,W,named frozen field,True,False
+AIMEN,powder_DED,raw,speed,mm/s,named frozen field,True,False
+AIMEN,powder_DED,raw,spot,mm,named frozen field,True,False
+AIMEN,powder_DED,raw,feed,g/min,named frozen field,True,True
+AIMEN,powder_DED,raw,S1,indicator,named frozen field,True,False
+AIMEN,powder_DED,raw,S2,indicator,named frozen field,True,False
+AIMEN,powder_DED,raw,S3,indicator,named frozen field,True,False
+AIMEN,powder_DED,physical,line_energy,J/mm,P/speed; speed converted to mm/s,True,False
+AIMEN,powder_DED,physical,line_mass,g/mm,feed in g/s after conversion when necessary,True,False
+AIMEN,powder_DED,physical,rpm_per_speed,,no verified value/route,False,
+AIMEN,powder_DED,physical,nominal_interaction_time,s,spot/speed; AIMEN d derived from reported nominal power density,True,False
+AIMEN,powder_DED,physical,volumetric_energy,,no verified value/route,False,
+AIMEN,powder_DED,physical,thermal_history,,no verified value/route,False,
+AIMEN,powder_DED,physical,S3,indicator,dataset named field,True,False
+AIMEN,powder_DED,physical,S1,indicator,dataset named field,True,False
+AIMEN,powder_DED,physical,S2,indicator,dataset named field,True,False
+Ti64,LPBF,raw,P,W,named frozen field,True,False
+Ti64,LPBF,raw,speed,mm/s,named frozen field,True,False
+Ti64,LPBF,raw,hatch,mm,named frozen field,True,True
+Ti64,LPBF,raw,layer,mm,named frozen field,True,True
+Ti64,LPBF,raw,heat_C,degC,named frozen field,True,False
+Ti64,LPBF,raw,heat_h,h,named frozen field,True,False
+Ti64,LPBF,physical,line_energy,J/mm,P/speed; speed converted to mm/s,True,False
+Ti64,LPBF,physical,line_mass,,no verified value/route,False,
+Ti64,LPBF,physical,rpm_per_speed,,no verified value/route,False,
+Ti64,LPBF,physical,nominal_interaction_time,,no verified value/route,False,
+Ti64,LPBF,physical,volumetric_energy,J/mm^3,"LPBF geometry, not DED",True,False
+Ti64,LPBF,physical,thermal_history,,no verified value/route,False,
+Ti64,LPBF,physical,heat_C,degC,dataset named field,True,False
+Ti64,LPBF,physical,hatch,mm,dataset named field,True,True
+Ti64,LPBF,physical,layer,mm,dataset named field,True,True
+Ti64,LPBF,physical,heat_h,h,dataset named field,True,False
+Bon_IN625,powder_DED,raw,power_W,as reported,named frozen field,True,False
+Bon_IN625,powder_DED,raw,speed_mm_min,mm/min,named frozen field,True,False
+Bon_IN625,powder_DED,raw,block_feed_g_min,g/min,named frozen field,True,True
+Bon_IN625,powder_DED,raw,block_hatch_mm,mm,named frozen field,True,False
+Bon_IN625,powder_DED,raw,block_z_increment_mm,mm,named frozen field,True,False
+Bon_IN625,powder_DED,physical,line_energy,J/mm,power_W/speed_mm_min; speed converted to mm/s,True,False
+Bon_IN625,powder_DED,physical,line_mass,g/mm,block_feed_g_min in g/s after conversion when necessary,True,False
+Bon_IN625,powder_DED,physical,rpm_per_speed,,no verified value/route,False,
+Bon_IN625,powder_DED,physical,nominal_interaction_time,,no verified value/route,False,
+Bon_IN625,powder_DED,physical,volumetric_energy,,no verified value/route,False,
+Bon_IN625,powder_DED,physical,thermal_history,,no verified value/route,False,
+Bon_IN625,powder_DED,physical,block_hatch_mm,mm,dataset named field,True,False
+Bon_IN625,powder_DED,physical,block_z_increment_mm,mm,dataset named field,True,False

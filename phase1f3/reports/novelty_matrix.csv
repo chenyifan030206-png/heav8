@@ -1,0 +1,9 @@
+reference,evidence,prior_art,difference
+https://doi.org/10.1287/ijds.2023.0022,primary publisher methods; local PDF blocked,sparse nonstationary multioutput GP with dynamic spike-and-slab and EM,finite fixed response factors with mandated exact marginals and grouped held-recipe predictive guard
+https://doi.org/10.1016/j.patcog.2025.112410,Crossref identity verified,Federated automatic latent variable selection in multi-output Gaussian processes,specific implementation and equivalence not established from metadata
+https://doi.org/10.1016/j.rineng.2025.107366,publisher abstract and Crossref,regularization of cross-output weights for negative-transfer mitigation,explicit independent fallback on grouped predictive evidence
+https://doi.org/10.1137/25M1724833,SIAM and authors' preprint,fully Bayesian GP hyperparameters using determinant-free HMC,dense bounded discrete integration for small groups
+https://arxiv.org/abs/2607.09073,local preprint,negative transfer and multi-task BO pitfalls,grouped manufacturing prediction instead of acquisition optimization
+https://arxiv.org/abs/2611.10965,local preprint,multi-task GP transfer for offline Q-learning,different target and grouping; not evidence for real tensile transfer
+https://proceedings.mlr.press/v108/carmona20a.html,F2 full text,semi-modular feedback limitation,current discrete predictive comparison does not claim semi-modular optimality
+https://arxiv.org/abs/1807.08912,F2 full text,learned feature priors and explicit Bayesian regression,no neural expansion this phase

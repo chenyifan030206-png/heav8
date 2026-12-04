@@ -1,0 +1,23 @@
+name: Phase I-F4a information and calibration checks
+on:
+  push:
+    branches: ['codex/phase1f4a-information-diagnostics']
+  pull_request:
+    branches: ['codex/phase1f4-contrast-identified-learning']
+    paths: ['phase1f4a/**','.github/workflows/phase1f4a.yml']
+permissions:
+  contents: read
+jobs:
+  diagnostics:
+    runs-on: ubuntu-latest
+    env:
+      OPENBLAS_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.5.5 scipy==1.18.1 pandas==2.2.3 scikit-learn==1.9.1
+      - run: python -m unittest phase1f4a.test_f4a -v
+      - run: python -m phase1f4a.mixtures
+      - run: python -m phase1f4a.design

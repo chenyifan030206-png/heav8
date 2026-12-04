@@ -1,0 +1,6 @@
+module,symptom,hypothesis,change,before,after,split,budget,actual,decision
+D1,F4 oracle mis-specified output scale and noise,need separate truth oracle from structural Oracle,freeze complete generative world,O2 only,O0 and O1 with independent replay,320 frozen tasks,original seeds,O2 and O3 replay to machine precision,retain
+D3,identical branch names and no information ceiling,group by covariance before scoring,paired noise and new controls,positive and strength synonymous,9 registered controls at fixed amplitudes,independent controls,144 tasks,high information only available in controls,retain
+D5,variance omitted mechanism means,law of total variance,include between component variance,weighted within covariance only,total covariance and Q-conditioned weights,4 fixed cases,40000 outer draws each,mechanism only case shows substantial reduction,retain
+D7,384 samples may be too noisy,MC hard scale ratios need convergence audit,record nested MC,384,384 1536 6144,same historical groups,6144 final,384 leaves observable calibration and moment sensitivity,retain
+D6,weak absolute research benefit,structural tuning cannot create information,evaluate ceiling then stop,no new gate,original 5 percent screening retained,frozen historical and controls,no new search,frozen ceiling far below threshold,pause M3

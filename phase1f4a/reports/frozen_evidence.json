@@ -1,0 +1,46 @@
+{
+  "baseline": "9feb756f974bc1dd293d017a76ebc02c81669e34",
+  "counts": {
+    "synthetic_tasks": 320,
+    "real_response_rows": 5055,
+    "real_joint_rows": 78
+  },
+  "files": {
+    "agent.md": {
+      "blob": "3b0b3b8b06b9c91f43941a1f3b1e8fcd1302d281",
+      "sha256": "96c6dedac9b9e6b0ae4e0cfaa76cfec060f183cd1e72e70c45764ebf7672d969"
+    },
+    "AGENTS.md": {
+      "blob": "5b38590799440821cd85df98eb63873120cd50ba",
+      "sha256": "6a473c3479731bcafc4215ef379f69c8c6ea1baa0d46e2a9917e227611e06864"
+    },
+    ".github/workflows/phase1f4.yml": {
+      "blob": "d6ddb603e64eddc1914c831e656afc57e76c498b",
+      "sha256": "59017c55dd1ef90719a97a62236d723b03ab23a02e1abb48713cc81aedd3f8ea"
+    },
+    "phase1f4/synthetic.py": {
+      "blob": "da2410465fb75934722222c0394669ed9f3601ab",
+      "sha256": "a156fbd70231051f3a5d1b91a9f3bc06d64decf685dddfab16406b19b850cc3a"
+    },
+    "phase1f4/models.py": {
+      "blob": "f7c4fd7658747caefe0d375a9f51fa23e6554a2c",
+      "sha256": "e926ededaa4985143b707064acda8ed616d48dc43eee6dc311b1f7709284d071"
+    },
+    "phase1f4/README.md": {
+      "blob": "751474797ebbd3752d0f28705af70497ff6de994",
+      "sha256": "c3ba68cc36b789156741f9c6360f99287f45dc38b421e8f562d5f62e50ec061d"
+    },
+    "phase1f4/reports/matched_baselines.csv": {
+      "blob": "d5867675c3899c250fc3bcff2056e631255bd950",
+      "sha256": "10efc8f866cedfff9adefd9e95917a0274dadbbccc9261d2e3bfaac8a402c65c"
+    },
+    "phase1f4/reports/real_dev_metrics.csv": {
+      "blob": "331a6fe2e21781b8b74041ebb0812b9bd5d20cd5",
+      "sha256": "2ec8f9a1f488c16e68edddb8a772de3b73afebc6e0500a193fb1ee635d8129c0"
+    },
+    "phase1f4/reports/joint_tensile_metrics.csv": {
+      "blob": "fa76c684c2a63f236e9c5da4340bac9d3c3e9cfe",
+      "sha256": "4cb1c77a66fbc2204ba99dc2480a89e421f6d99d1bbe62959f18cb0f594e2e71"
+    }
+  }
+}

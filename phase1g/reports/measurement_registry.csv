@@ -1,0 +1,16 @@
+domain,response,unit,definition,measurement_level,specimen_geometry,gauge_mm,loading_direction_or_orientation,locator
+AIMEN,YS,MPa,Rp0.2,coupon,sectioned wall coupon,25 for EL only,unknown,Testing/coupons.csv
+AIMEN,UTS,MPa,Rm,coupon,sectioned wall coupon,25 for EL only,unknown,Testing/coupons.csv
+AIMEN,EL,pct,A25 mm,coupon,sectioned wall coupon,25,unknown,Testing/coupons.csv
+AIMEN,HV,HV0.3,Vickers average and SD,coupon,wall coupon,NA,unknown,Testing/coupons.csv
+AIMEN,width and height,mm,wall width and reported actual layer height,construct,wall,NA,NA,Testing/parameters.csv
+LuoTi,UTS YS EL,MPa or pct,uniaxial tensile with fracture elongation,specimen round or flat,round and flat separate,unknown,unknown per raw record,mechanical property table.xlsx
+LuoTi,HV,HV,Vickers with original reading spread,indent,metallographic,NA,unknown,vickers microhardness table.xlsx Sheet1
+LuoTi,porosity_ct,pct,Avizo CT volumetric porosity,recipe summary,qualification parent unknown,NA,NA,PSP linkage I/O recorded source
+LuoTi,porosity_arch,pct,Archimedes porosity,recipe summary,qualification parent unknown,NA,NA,PSP linkage
+LuoAl,YS UTS EL,MPa or pct,quasistatic DIC plus elongation to fracture,specimen,flat,24 virtual gauge,unknown per raw record,Mechanical property table plus PMC10859257
+LuoAl,HV,HV0.1,Vickers 100 gf 10 s,indent,dense locations,NA,NA,Vickers microhardness table and PMC10859257
+LuoAl,porosity_ct,pct,X-ray tomography 10 um voxel,recipe summary,build mapping unknown,NA,NA,PSP linkage
+LuoAl,porosity_arch,pct,Archimedes weights and ratio,recipe summary,build mapping unknown,NA,NA,Archimedes porosity and PSP linkage
+Ye316L,density and YS UTS EL,as published,bulk Table C.1,unverified,unknown,unknown,unknown,appendix complete rows not retrieved
+Bon_IN625,YS UTS EL,as published,bulk means and SD,4 recipe summaries,reported 3 specimens each,source audit,independent build mapping unknown,phase1f/bon_in625_audit.csv

@@ -1,0 +1,21 @@
+name: Phase I-G audit and isolation
+on:
+  push:
+    branches: ['codex/phase1g-real-information-identification']
+  pull_request:
+    branches: ['codex/phase1f4a-information-diagnostics']
+    paths: ['phase1g/**','.github/workflows/phase1g.yml']
+permissions:
+  contents: read
+jobs:
+  isolation:
+    runs-on: ubuntu-latest
+    env:
+      OPENBLAS_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.5.5 scipy==1.18.1 pandas==2.2.3 scikit-learn==1.9.1 openpyxl==3.1.5
+      - run: python -m unittest phase1g.test_phase1g -v

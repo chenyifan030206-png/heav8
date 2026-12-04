@@ -1,0 +1,6 @@
+module,change,reason,budget,decision
+G1,AIMEN available-case build mean then paired recipe mean,preserve actual measured target and prevent pseudo replicates,one fixed aggregation,retain
+G2,Ti geometry-specific means and Al raw specimen means,avoid mixing stress geometries and table selection,one fixed aggregation,retain
+G3,B3 ridge cross-fitted residual increment,evaluate independent paired signal,nested 3fold no search,retain diagnostic
+G4,extra hardness-only training experiment,test label-efficiency hypothesis with held Q shielded,registered nested budgets,retain diagnostic
+G5,independent controls for transform mean correlation and fixed scale,attribute AIMEN point forecast gap,one prior-scale multiplier and existing T structures,retain diagnostic

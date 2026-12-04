@@ -1,0 +1,6 @@
+source,doi,role,stage,file
+AIMEN,10.5281/zenodo.8090777,historical DEV,POST_BUILD,Testing.zip
+LuoTi,10.5281/zenodo.6587905,new within-route DEV,POST_BUILD,"PSP, tensile and indent XLSX"
+LuoAl,10.5281/zenodo.10008435,new within-route DEV,POST_BUILD,"PSP, tensile, Archimedes, geometry and indent XLSX"
+Ye316L,10.1016/j.jmapro.2025.11.055,source audit,NA,Appendix C.1; see access audit
+Bon_IN625,10.1007/s11665-026-14887-8,historical comparison,NA,Phase I-F Bon audit; four groups

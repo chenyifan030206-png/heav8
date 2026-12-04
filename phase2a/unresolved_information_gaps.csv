@@ -1,0 +1,14 @@
+id,gate,missing_information,requested_evidence,decision_impact
+G01,IDENTITY,A vs D legacy identity and what reference should mean,powder lot to build to test specimen crosswalk,prevents treating frozen A values as target reference
+G02,HISTORICAL_PROCESS,executed target run settings,controller log and independent measurement metadata,requires documented alternative new reference if unavailable
+G03,MACHINE,official current machine model and control resolution,signed manual and lab capability sheet,engineering map cannot be resolved
+G04,POWDER_FEED,rpm vs mass feed,lot-linked gravimetric calibration with uncertainty,prevents M and S mapping
+G05,OPTICS,spot and laser mode,spot definition plane and actual duty/current mode,affects E and S interpretation
+G06,FEASIBLE_DOMAIN,joint material-machine feasible region,qualified prior runs with failure boundaries and tolerances,prevents separation of map and physical execution
+G07,MATERIAL,nominal to actual powder and substrate chain,COAs lot distribution and actual chemistry with process dating,prevents material comparability
+G08,MULTILAYER_BUDGET,two tensile blanks per build and quantity,drawings usable volumes density cut and expected yield,12 builds and 24 coupons still provisional
+G09,BATCH,block and reference repeats,execution sequence trace IDs and reference linkage,may confound apparent improvement
+G10,MEASUREMENT,standards and measurement settings,approved lab SOP and all gauge and load settings,acquisition template ready but settings remain pending
+G11,EVALUATION,minimal practical changes and quality limits,author decision before prospective freeze,no pass criterion inferred retrospectively
+G12,MODEL,real grouped DEV performance and prospective freeze,sealed A dataset plus full predictions and executable manifest,no winner selected
+G13,DATA_LIMITED,A manufacture repeatability and real coverage,independent reference builds and held out recipes,no A variance or performance improvement estimated

@@ -1,0 +1,10 @@
+domain,recipes,rows,source_sha256,route,historical_role,response,within_recipe,same_build,cross_scale,strength_joint,shared_real,notes
+HEA25,25,25,03840df15dd7f94d7c531b20d702b4bcf58d3bae461fa1b8e0f8995e9ca3ca42,powder_DED,DEV,HV|dilution|width|height,within published process domain,unknown at row level,not demonstrated,NA,NOT_EVALUABLE,
+HEA16,16,16,8373ce2259d874fb8d0926555a6f89a89ba6a5a5634ffadecfce85313a0ac95a,powder_DED,DEV,HV|dilution|aspect,within published process domain,unknown at row level,not demonstrated,NA,NOT_EVALUABLE,
+D02,15,15,50842e9db5ab65ff3be43de248c8132780e3375190f42861df2249f3cd9fa575,powder_DED,DEV,HV|dilution|aspect,within published process domain,unknown at row level,not demonstrated,NA,NOT_EVALUABLE,
+D04,13,13,92ed10addf6c2d72351ffbd36b1ad387c309b9b0e45ddb0b734e7966b371945e,powder_DED,DEV,HV|dilution|aspect|porosity,within published process domain,unknown at row level,not demonstrated,NA,NOT_EVALUABLE,
+IN71820,20,20,bfcfaceae4df1827db8fedc05e7493122449e0a24fa536f89c564ff913350bc1,powder_DED,DEV,W_mm|H_mm|A_add_mm2,within published process domain,unknown at row level,not demonstrated,NA,NOT_EVALUABLE,
+SS316L45,45,45,18408611a46723b17bd9cc138e6c9c3ba17f9b5a1d841ccb27b822c8c1523214,powder_DED,DEV,W_mm|H_mm|A_add_mm2|catchment_percent,within published process domain,unknown at row level,not demonstrated,NA,NOT_EVALUABLE,
+AIMEN,11,11,776d72ae06d4c0c07c7654e79d53472fe309d6f2cff3889b476a7635aac04faa,powder_DED,DEV,YS|UTS|EL,verified aggregate labels,unknown at row level,not demonstrated,eligible within-domain,NOT_EVALUABLE,
+Ti64,10,10,df06eec259892a0068ad392b7a2761428cbdc73837e8fe22dce0dab6ccec6eb5,LPBF,DEV,UTS|EL,verified aggregate labels,unknown at row level,not demonstrated,UTS_EL only,NOT_EVALUABLE,
+Bon_IN625,4,4,0cab8d80a6a775142709f2630381fcbccd2224e0c128f00a29aba82ffceed7eb,powder_DED,DEV,YS_MPa|UTS_MPa|ELF_pct,verified aggregate labels,unknown at row level,nominal_match_different_feed,eligible within-domain,NOT_EVALUABLE,Bon single track 5.0 and blocks 5.20 g/min

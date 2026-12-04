@@ -1,0 +1,24 @@
+source,evidence,overlap,scope_or_open_question
+https://proceedings.neurips.cc/paper_files/paper/2002/hash/5b8e4fd39d9786228649a8a8bec4e008-Abstract.html,primary derivative GP paper,linear functionals and derivative observations,finite contrasts are established
+https://proceedings.mlr.press/v89/alvarez19a/alvarez19a.pdf,primary full text,convolution process valid multioutput covariance,contrast-specific projected cross block in fixed full margins requires incremental evidence
+https://arxiv.org/abs/1106.6251,full methodological review for terminology,coregionalization and operator-valued kernels,use primary examples for scientific claims
+https://doi.org/10.1287/ijds.2023.0022,F3 publisher methods,sparse nonstationary GP sharing,finite rank contrast factors and archived E-M-S design audit
+https://doi.org/10.1016/j.patcog.2025.112410,F3 verified Crossref,Federated automatic latent selection in MOGP,full equivalence not established
+https://doi.org/10.1016/j.rineng.2025.107366,F3 abstract and metadata,negative transfer regularization,group predictive shrinkage measured here
+https://arxiv.org/abs/1704.02030,primary preprint,predictive distribution stacking from held-out evidence,tempered score averaging here is not optimization-based stacking
+https://proceedings.mlr.press/v108/carmona20a.html,F2 full primary text,controlled modular feedback,conditional and joint likelihood law verified with shared margins
+https://proceedings.mlr.press/v108/foster20a.html,primary locator,Bayesian experimental design,conditional future module not run
+https://www.mdpi.com/2504-4494/7/3/105,publisher locator,DED process literature,do not use uncertain physical thresholds from metadata
+https://doi.org/10.3390/ma17133307,publisher locator,DED process literature,screening lead only
+https://doi.org/10.1007/s40684-020-00302-7,publisher locator,DED process literature,screening lead only
+https://doi.org/10.3390/machines11010058,publisher locator,DED process literature,screening lead only
+https://www.mdpi.com/2076-3417/13/1/117,publisher locator,DED process literature,screening lead only
+https://www.sciencedirect.com/science/article/pii/S0278612521001928,publisher locator,manufacturing adaptive design,not used for actual recipe design
+https://doi.org/10.1137/21M1436816,publisher locator,multioutput negative transfer literature,screening lead only
+https://doi.org/10.1038/s41586-024-08328-6,Phase IF prior audit,small-data TFM,benchmark only
+https://doi.org/10.1038/s41467-026-75163-w,Phase IE prior audit,multifidelity PFN,benchmark context only
+https://arxiv.org/abs/2609.17895,Phase IE prior audit,TabPFN-3.5,opaque pretraining remains a limitation
+https://arxiv.org/abs/2607.09073,F3 archived PDF,negative transfer in multitask BO,no BO run
+https://doi.org/10.1038/s41467-025-56267-1,Phase IE table and JATS,Ti64 actual selected literature conditions,LPBF pressure diagnosis
+https://doi.org/10.1007/s11665-026-14887-8,Phase IF primary PDF,IN625 single bead and bulk process map,process / build differences prevent cross-scale validation
+https://doi.org/10.5281/zenodo.8090777,verified archive and source README,AIMEN 316L walls and tensile,within-domain joint tensile

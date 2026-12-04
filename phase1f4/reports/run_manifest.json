@@ -1,0 +1,82 @@
+{
+  "commit": "715a287a95684e306be1922d4c79f20f957918b7",
+  "baseline": "7146877f00df4a9a8055cfefb2b3e623953a7bbb",
+  "config": {
+    "reference_gate": 1e-08,
+    "seeds": [
+      42,
+      17,
+      73,
+      101,
+      2026
+    ],
+    "smoke_per_mechanism": 4,
+    "development_per_mechanism": 32,
+    "seed_families": [
+      52017,
+      87073,
+      130101
+    ],
+    "held_family_seed": 191239,
+    "shots": [
+      4,
+      8
+    ],
+    "steps": [
+      0.25,
+      0.5
+    ],
+    "rho": [
+      0,
+      -0.6,
+      -0.3,
+      0.3,
+      0.6
+    ],
+    "rho_prob": [
+      0.5,
+      0.125,
+      0.125,
+      0.125,
+      0.125
+    ],
+    "shrink": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1
+    ],
+    "retain_oracle": 0.5,
+    "severe_increase": 0.1,
+    "severe_tolerance": 0.02,
+    "overall_CRPS_gain": 0.05,
+    "bootstrap_n": 2000,
+    "bootstrap_seed": 99117,
+    "cpu_limit_minutes": 20,
+    "match_log_tolerance": 1e-05,
+    "approximate_log_tolerance": 0.05
+  },
+  "frozen_inputs": {
+    "basis_complexity_audit.csv": "ce94a8bdfcf51fa41fcd31f878a64d5a60cba45b1e7aaa79cd4d402bd32034ac",
+    "basis_predictive_comparison.csv": "460366205e59dc1b47d4ec23b70d7e694342def8bae941177a5121e09a473966",
+    "f2_matched_ablation.csv": "a3d07ba9552091634a14415fb3e10f0b13b42600e0bc9d1ec019f2baf363133f",
+    "f2_matched_summary.csv": "1a609c4bc7b9a348bc0a4aa43ecc55035002969c87638bb0d699d6be41ef83e6",
+    "literature_access.csv": "69e2a68a1a6165073603533dcbb53a1ea02f1fd337d0f7b5ef0e221692c63cda",
+    "mechanical_joint_calibration.csv": "21eca9e9329606b8d11caf65fefd71df064b675b5e03766c8fc4d9fd856dd365",
+    "negative_transfer_summary.csv": "62c2b8262d9fb944bc2f825dc115c84c49dab10009f442ea203edc704cf41774",
+    "negative_transfer_tail_risk.csv": "25f5fc57dd6360b75cebc6ead80cbcc06c49f496ad97019bc1daa32dca246a35",
+    "novelty_matrix.csv": "ab811e85ea54552ff8b4fd28d8a0119e625835879c66613c36655f43fac9149b",
+    "numerical_stability.csv": "aba3caf257194c3d502d63dab88e17442ee077fa06843391c57dc0490dbb4f61",
+    "parameter_change_history.csv": "8bf3943122416ffa7c72a59a440105ed977332fb1b8b40172dc464c0e237e49a",
+    "physical_feature_contract.csv": "7cdc9a42eeca5ef8fd90eb9f01920dd0ff54d15529f35435cb5254d41ccdb3d8",
+    "predictive_evidence_audit.csv": "b9efa44b9b577ba61e06920772a6eac5cdd3fa2df91a82a627cca7862adcdbb0",
+    "prior_mixture_weights.csv": "349367dfd0ea7bc73a43798e207c0d2e28a7f8c8c2a07b848d2f529f5d1e27f4",
+    "real_data_metrics.csv": "a04b44d328b348a578bf7c6bfedec047685c38bb233701315c78a12e2e55be25",
+    "real_response_summary.csv": "95c920f78c7ccdc2ab25042a40502872ec94bb481f4d5c00d42dfd6f0bb96910",
+    "response_level_sharing.csv": "1986d677f249d47069c06774de8cab277e6746eef2ce3053232a3a000ff8946a",
+    "synthetic_mechanism_registry.csv": "34101789c0820c61d92ec82a4dc3ff683ae66924d29e4a1125bd91341b10cad2",
+    "unknown_prior_metrics.csv": "116b3bf4614c993a3c1eefe650d7ae8c98d330aff612b3c1d50e63be4619b62a"
+  },
+  "protocol_sha256": "96c6dedac9b9e6b0ae4e0cfaa76cfec060f183cd1e72e70c45764ebf7672d969"
+}

@@ -1,0 +1,23 @@
+name: Phase I-F4 CIL engineering and isolation
+on:
+  push:
+    branches: ['codex/phase1f4-contrast-identified-learning']
+  pull_request:
+    branches: ['codex/phase1f3-uncertain-prior-sharing']
+    paths: ['phase1f4/**','agent.md','AGENTS.md','.github/workflows/phase1f4.yml']
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    env:
+      OPENBLAS_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.5.5 scipy==1.18.1 pandas==2.2.3 scikit-learn==1.9.1
+      - run: python -m unittest phase1f4.test_cil -v
+      - run: python -m phase1f4.numerics
+      - run: python -c "import hashlib,pathlib; assert hashlib.sha256(pathlib.Path('agent.md').read_bytes()).hexdigest() == '96c6dedac9b9e6b0ae4e0cfaa76cfec060f183cd1e72e70c45764ebf7672d969'"

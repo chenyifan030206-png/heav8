@@ -1,0 +1,44 @@
+hardness_build,tensile_build,group,pairing
+T2,T1,800.0|8.0|8.0|1.0,same recipe different build
+T2,T2,800.0|8.0|8.0|1.0,same build
+T2,T3,800.0|8.0|8.0|1.0,same recipe different build
+T5,T5,800.0|8.0|8.0|2.0,same build
+T5,T6,800.0|8.0|8.0|2.0,same recipe different build
+T5,T7,800.0|8.0|8.0|2.0,same recipe different build
+T9,T8,1000.0|15.0|8.0|1.0,same recipe different build
+T9,T9,1000.0|15.0|8.0|1.0,same build
+T9,T10,1000.0|15.0|8.0|1.0,same recipe different build
+T12,T11,1000.0|15.0|8.0|2.0,same recipe different build
+T12,T12,1000.0|15.0|8.0|2.0,same build
+T12,T13,1000.0|15.0|8.0|2.0,same recipe different build
+T15,T14,1200.0|18.0|8.0|1.0,same recipe different build
+T15,T15,1200.0|18.0|8.0|1.0,same build
+T15,T16,1200.0|18.0|8.0|1.0,same recipe different build
+T18,T17,1200.0|18.0|8.0|2.0,same recipe different build
+T18,T18,1200.0|18.0|8.0|2.0,same build
+T18,T19,1200.0|18.0|8.0|2.0,same recipe different build
+T21,T20,1400.0|21.0|8.0|1.0,same recipe different build
+T21,T21,1400.0|21.0|8.0|1.0,same build
+T21,T22,1400.0|21.0|8.0|1.0,same recipe different build
+T24,T23,1400.0|21.0|8.0|2.0,same recipe different build
+T24,T24,1400.0|21.0|8.0|2.0,same build
+T24,T25,1400.0|21.0|8.0|2.0,same recipe different build
+T27,T26,800.0|8.0|8.0|3.0,same recipe different build
+T27,T27,800.0|8.0|8.0|3.0,same build
+T27,T28,800.0|8.0|8.0|3.0,same recipe different build
+T30,T29,1000.0|15.0|8.0|3.0,same recipe different build
+T30,T30,1000.0|15.0|8.0|3.0,same build
+T30,T31,1000.0|15.0|8.0|3.0,same recipe different build
+T30,T36,1000.0|15.0|8.0|3.0,same recipe different build
+T33,T32,1200.0|18.0|8.0|3.0,same recipe different build
+T33,T33,1200.0|18.0|8.0|3.0,same build
+T33,T34,1200.0|18.0|8.0|3.0,same recipe different build
+T33,T37,1200.0|18.0|8.0|3.0,same recipe different build
+T36,T29,1000.0|15.0|8.0|3.0,same recipe different build
+T36,T30,1000.0|15.0|8.0|3.0,same recipe different build
+T36,T31,1000.0|15.0|8.0|3.0,same recipe different build
+T36,T36,1000.0|15.0|8.0|3.0,same build
+T37,T32,1200.0|18.0|8.0|3.0,same recipe different build
+T37,T33,1200.0|18.0|8.0|3.0,same recipe different build
+T37,T34,1200.0|18.0|8.0|3.0,same recipe different build
+T37,T37,1200.0|18.0|8.0|3.0,same build

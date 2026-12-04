@@ -4,8 +4,8 @@ AIMEN,UTS,MPa,Rm,coupon,sectioned wall coupon,25 for EL only,unknown,Testing/cou
 AIMEN,EL,pct,A25 mm,coupon,sectioned wall coupon,25,unknown,Testing/coupons.csv
 AIMEN,HV,HV0.3,Vickers average and SD,coupon,wall coupon,NA,unknown,Testing/coupons.csv
 AIMEN,width and height,mm,wall width and reported actual layer height,construct,wall,NA,NA,Testing/parameters.csv
-LuoTi,UTS YS EL,MPa or pct,uniaxial tensile with fracture elongation,specimen round or flat,round and flat separate,unknown,unknown per raw record,mechanical property table.xlsx
-LuoTi,HV,HV,Vickers with original reading spread,indent,metallographic,NA,unknown,vickers microhardness table.xlsx Sheet1
+LuoTi,UTS YS EL,MPa or pct,uniaxial tensile with fracture elongation,specimen round or flat,round and flat separate,24 mm DIC virtual gauge,vertical build direction at protocol level,mechanical property table.xlsx and Data in Brief 108911 sections 3.2 and 3.5
+LuoTi,HV,HV,Vickers with original reading spread,indent,metallographic,100 gf 10 s,specimen linkage unknown,vickers microhardness table.xlsx Sheet1 and Data in Brief 108911 section 3.5
 LuoTi,porosity_ct,pct,Avizo CT volumetric porosity,recipe summary,qualification parent unknown,NA,NA,PSP linkage I/O recorded source
 LuoTi,porosity_arch,pct,Archimedes porosity,recipe summary,qualification parent unknown,NA,NA,PSP linkage
 LuoAl,YS UTS EL,MPa or pct,quasistatic DIC plus elongation to fracture,specimen,flat,24 virtual gauge,unknown per raw record,Mechanical property table plus PMC10859257

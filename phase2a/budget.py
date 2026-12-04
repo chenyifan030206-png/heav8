@@ -30,7 +30,11 @@ def greedy(method):
             a = basis(points)
             info = a.T@a + 1e-6*np.eye(10)
             scores = [np.linalg.solve(info,f)@f for f in basis(np.array(remaining))]
-        points = np.vstack([points, remaining.pop(int(np.argmax(scores)))])
+        # Symmetric candidates are tied up to numerical linear-algebra error.
+        # A fixed coordinate order makes the selected design platform-independent.
+        best = np.max(scores)
+        tied = np.flatnonzero(np.isclose(scores,best,rtol=1e-8,atol=1e-12))
+        points = np.vstack([points, remaining.pop(int(tied[0]))])
     return points
 
 

@@ -1,0 +1,14 @@
+entity,field,recorded_value,unit,grade,approval_needed,source
+Phase II target powder,nominal chemical composition,Fe20Co16Ni34Cr24Al4Ti2,at.%,USER_TARGET,confirm target vintage label and lot,reference_process_registry.csv
+HEA_v7 A VC-4,nominal chemical composition,Fe22Co21Ni32Cr16Al4Ti5,at.%,TRACEABLE_IDENTITY,confirm v7 specimen reference identity,V01
+HEA_v7 D VC-6,nominal chemical composition,Fe20Co16Ni34Cr24Al4Ti2,at.%,TRACEABLE_IDENTITY,confirm v7 specimen reference identity,V01
+Phase II powder,manufacturing method and supplier,UNKNOWN,NA,UNKNOWN,powder combination and blending SOP and delivery record,V06
+Phase II powder,lot and certificate composition,UNKNOWN,NA,UNKNOWN,COA elemental mass fraction and provenance and named lots,V06
+Phase II powder,particle size and device flowability,UNKNOWN,um,UNKNOWN,D10 D50 D90 and method and hold condition,V06
+Phase II powder,drying or storage history,UNKNOWN,NA,UNKNOWN,lot preparation and carryover checks,V06
+Phase II powder,remaining verified mass,UNKNOWN,g,UNKNOWN,inventory,author lab
+HEA_v7 historical substrate,grade and stock dimensions,316L / 200x200x5,grade / mm,AUTHOR_REPORTED_COMMON,verify plate ID and reference run link,V04
+Phase II substrate,grade and material equivalence,UNKNOWN,grade,UNKNOWN,author confirm grade and historical comparability,author lab
+Phase II substrate,plate thickness and lot and orientation,UNKNOWN,mm,UNKNOWN,COA surface state roughness and specimen blank drawings,author lab
+Phase II build,usable width length height and reserve,UNKNOWN,mm,UNKNOWN,cutting layout including tab and discarded edges,author lab
+Phase II material,loss-adjusted mass estimate,UNKNOWN,g,UNKNOWN,density machining volume carrier feed capture and threshold approved,author lab

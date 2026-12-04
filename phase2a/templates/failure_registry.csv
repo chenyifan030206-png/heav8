@@ -1,0 +1,1 @@
+event_id,recipe_id,track_id,build_id,specimen_id,stage,failure_code,detectable_range,method,disposition,detected_at,reason,raw_locator

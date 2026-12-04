@@ -1,0 +1,20 @@
+name: Phase II-A readiness checks
+on:
+  push:
+    branches: ['codex/phase2a-experimental-readiness']
+  pull_request:
+    branches: ['codex/phase1h-contrast-trend-learning']
+    paths: ['phase2a/**', '.github/workflows/phase2a.yml']
+permissions:
+  contents: read
+jobs:
+  readiness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy==2.3.5
+      - run: python -m phase2a.intake validate phase2a/templates
+      - run: python -m unittest discover -s phase2a/tests -v

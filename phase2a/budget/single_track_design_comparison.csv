@@ -1,0 +1,4 @@
+design,n_initial,additional_repeats,prospective,dev_independent_recipes,validation_disjoint,reference_initial_plus_repeats,matched_E,matched_M,matched_S,min_pair_distance,interior_mean_distance,interior_p90_distance,interior_max_distance,linear_rank,linear_condition,quadratic_rank,quadratic_condition,quadratic_logdet
+phase1h,12,4,4,12,True,3,4,5,4,0.5,0.4171536775150401,0.5988948154726338,0.9705024471890836,4,3.2681911990742973,10,61.53757360914621,-1.5690291197101165
+maximin,12,4,4,12,True,3,4,5,5,0.5,0.4171536775150401,0.5988948154726338,0.9705024471890836,4,2.4274473248395205,10,12.36013685928075,1.5718947989456968
+D_optimal,12,4,4,12,True,3,4,5,5,0.5,0.4171536775150401,0.5988948154726338,0.9705024471890836,4,2.4274473248395205,10,12.36013685928075,1.5718947989456968

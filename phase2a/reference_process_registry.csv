@@ -1,0 +1,47 @@
+field,scope,original_value,unit,evidence_grade,source_id,locator,restriction
+target_nominal_composition,HEA_v8 designated material,Fe20Co16Ni34Cr24Al4Ti2,at.%,USER_TARGET,U01,Phase I-E through II-A,target specification
+v7_identity_for_target,HEA_v7 D VC-6,D / VC-6,label,TRACEABLE_IDENTITY,V01,Ch4 candidate table and D source trace,identity crosswalk needs author sign-off for future reference
+v7_identity_for_historical_tensile,HEA_v7 A VC-4,Fe22Co21Ni32Cr16Al4Ti5,at.%,TRACEABLE_IDENTITY,V01,Ch4 candidate table and A provenance,distinct nominal composition
+reference_process_to_target,Phase II experimental reference,UNKNOWN,NA,IDENTITY_CONFLICT,V01;V02;V03,A vs D legacy series,A performance cannot anchor the stated target
+YS_Historical_Frozen,HEA_v7 A VC-4,665.19,MPa,INSTRUMENT_PRIMARY,V02,report page 1 one completed specimen,legacy benchmark only
+UTS_Historical_Frozen,HEA_v7 A VC-4,1040.35,MPa,INSTRUMENT_PRIMARY,V02,report page 1 one completed specimen,legacy benchmark only
+EL_Historical_Frozen,HEA_v7 A VC-4,26.61,%,INSTRUMENT_PRIMARY,V02,report page 1 digital strain at break,legacy benchmark only
+YS_target_historical,HEA_v7 D VC-6,384.23,MPa,INSTRUMENT_PRIMARY,V03,report page 1 one completed specimen,any reuse requires entity and process confirmation
+UTS_target_historical,HEA_v7 D VC-6,717.86,MPa,INSTRUMENT_PRIMARY,V03,report page 1 one completed specimen,any reuse requires entity and process confirmation
+EL_target_historical,HEA_v7 D VC-6,42.83,%,INSTRUMENT_PRIMARY,V03,report page 1 digital strain at break,any reuse requires entity and process confirmation
+laser_power_setting,historical A-D shared report,1800,W,AUTHOR_REPORTED_COMMON,V04,source trace row substrate and laser settings,unsigned actual run variables unknown
+scan_speed_setting,historical A-D shared report,5,mm/s,AUTHOR_REPORTED_COMMON,V04,source trace row substrate and laser settings,unsigned actual run variables unknown
+actual_laser_power,historical targeted run,UNKNOWN,W,UNKNOWN,V04,missing run log,current equipment independently verify
+actual_scan_speed,historical targeted run,UNKNOWN,mm/s,UNKNOWN,V04,missing run log,current equipment independently verify
+feeder_speed,historical A or D multilayer,UNKNOWN,rpm,UNKNOWN,V04;V05,source trace and preliminary VC-1 single-track plan,preliminary plan cannot establish run settings
+powder_mass_flow,historical A or D multilayer,UNKNOWN,g/min,UNKNOWN,V04;V05,missing executed feed log,no rpm conversion
+feeder_calibration,historical A or D multilayer,UNKNOWN,NA,UNKNOWN,V04,missing calibration curve,require lot and instrument linked data
+spot_diameter,historical A or D multilayer,UNKNOWN,mm,UNKNOWN,V04;V05,preliminary VC-1 single-track plan cannot establish actual spot,definition and workpiece plane needed
+laser_mode,historical A or D multilayer,UNKNOWN,NA,UNKNOWN,V04,missing machine log,continuous or pulsed and duty if relevant
+carrier_gas,historical A or D multilayer,UNKNOWN,NA,UNKNOWN,V04,missing machine log,separate type purity and flow
+shielding_gas,historical A or D multilayer,UNKNOWN,NA,UNKNOWN,V04,missing machine log,separate type purity and flow
+substrate_grade,historical A-D shared report,316L,grade,AUTHOR_REPORTED_COMMON,V04,source trace,lot and COA unavailable
+substrate_dimensions,historical A-D shared report,200x200x5,mm,AUTHOR_REPORTED_COMMON,V04,source trace,plate dimensions only
+powder_batch,historical A or D multilayer,UNKNOWN,NA,UNKNOWN,V06,COA and batch gap,nominal formula does not certify weighed lot
+powder_size_distribution,historical A or D multilayer,UNKNOWN,um,UNKNOWN,V06,COA and lot gap,need method and D10 D50 D90
+preheat,historical A or D multilayer,UNKNOWN,degC,UNKNOWN,V04,missing executed log,include location and timing
+layer_count,historical A-D shared report,3,layer,AUTHOR_REPORTED_COMMON,V04,source trace,target run still requires mapping
+deposit_total_thickness,historical A-D shared report,>=6,mm,AUTHOR_REPORTED_COMMON,V04,source trace,total and not layer increment
+layer_height,historical A or D multilayer,UNKNOWN,mm,UNKNOWN,V04,missing executed log,total thickness cannot recover layer increment
+hatch_overlap,historical A or D multilayer,UNKNOWN,mm or %,UNKNOWN,V04,missing executed log,require definition
+interlayer_time,historical A or D multilayer,UNKNOWN,s,UNKNOWN,V04,missing executed log,include timestamps and dwell convention
+scan_strategy,historical A or D multilayer,UNKNOWN,NA,UNKNOWN,V04;V05,90 degree suggested in plan only,path layers and orientation required
+tensile_sampling_direction,historical A or D,UNKNOWN,NA,UNKNOWN,V04,missing cutting map,relative track and build axes
+post_heat_treatment,historical A or D,UNKNOWN,NA,UNKNOWN,V04;V05,document records preliminary no-aging intent only,require actual state
+tensile_shape_and_method,historical A-D shared report,wire-cut dogbone,NA,AUTHOR_REPORTED_COMMON,V04,source trace,full drawing and actual gauge unknown
+tensile_width_A,HEA_v7 A VC-4,2.02,mm,INSTRUMENT_PRIMARY,V02,report page 1 actual tested slot,width only
+tensile_thickness_A,HEA_v7 A VC-4,1.43,mm,INSTRUMENT_PRIMARY,V02,report page 1 actual tested slot,thickness only
+tensile_width_D,HEA_v7 D VC-6,2.03,mm,INSTRUMENT_PRIMARY,V03,report page 1 actual tested slot,width only
+tensile_thickness_D,HEA_v7 D VC-6,1.62,mm,INSTRUMENT_PRIMARY,V03,report page 1 actual tested slot,thickness only
+tensile_gauge_length,historical A or D,UNKNOWN,mm,UNKNOWN,V02;V03;V04,report does not identify gauge and extraction is digital,do not infer from separation displacement and strain
+tensile_test_speed,historical A-D shared report,0.8,mm/min,CORROBORATED,V04;V07,author confirmation and native ramp rate code 69,crosshead setting not strain rate
+hardness_load,historical A-D shared report,0.2,kgf,AUTHOR_REPORTED_COMMON,V04,Vickers method and load,1.961 N reported in manuscript
+hardness_location,historical A-D shared report,middle region,NA,AUTHOR_REPORTED_COMMON,V04;V08,method and source trace,precise per-indent position and A ten-indent subset unresolved
+hardness_dwell_spacing,historical A or D,UNKNOWN,s and um,UNKNOWN,V04,source open issues,unknown optics load schedule
+hardness_A_frozen,HEA_v7 A VC-4,376.77 ± 8.98,HV0.2,HISTORICAL_SUBSET_OPEN,V08;U01,A twenty registered points vs intended ten subset,preserve historic fact and no sample-selection by agreement
+historical_manufacturing_repeat_count,historical A or D,UNKNOWN,build,UNKNOWN,V02;V03;V07,one tested slot each but independent builds untraceable,summary rows no replication

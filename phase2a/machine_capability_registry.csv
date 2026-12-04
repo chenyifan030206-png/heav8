@@ -1,0 +1,14 @@
+variable,engineering_unit,machine_rated_min,machine_rated_max,machine_resolution,calibrated_actual_range,target_qualified_min,target_qualified_max,status,evidence_required
+laser_power,W,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,MISSING_PROCESS_INFORMATION,model manual and calibrated power at work plane under actual duty
+scan_speed,mm/s,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,MISSING_PROCESS_INFORMATION,machine trajectory record and repeated speed check with turnarounds
+feeder_setpoint,rpm,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,MISSING_PROCESS_INFORMATION,controller precision and stable rotation range per feeder
+powder_feed_mass_flow,g/min,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,MISSING_PROCESS_INFORMATION,lot-specific gravimetric catch mass over timed repeat and uncertainty
+spot,mm,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,MISSING_PROCESS_INFORMATION,measurement plane and beam definition
+laser_mode,category,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,MISSING_PROCESS_INFORMATION,source model and actual mode plus pulse frequency and duty if relevant
+carrier_and_shield,gas and L/min,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,MISSING_PROCESS_INFORMATION,independent gas flow calibration and purity
+preheat,degC,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,MISSING_PROCESS_INFORMATION,range sensor calibration placement and readings
+path_overlap_and_layer_increment,mm and %,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,MISSING_PROCESS_INFORMATION,controller geometry setting precision and measured cross section
+interlayer_time,s,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,MISSING_PROCESS_INFORMATION,door or fixture sequence as timestamped in controller
+safe_joint_manufacturing_envelope,dimensionless map after calibration,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,MISSING_PROCESS_INFORMATION,owner-approved combined domain with quality constraints and failure definitions
+actual_specimen_capacity,count per independent build,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,BUDGET_PENDING_APPROVAL,measured build drawing and CNC or EDM cutting layout
+tensile_and_hardness_equipment,serial and calibration,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,MISSING_PROCESS_INFORMATION,calibration certificate and laboratory method sign-off

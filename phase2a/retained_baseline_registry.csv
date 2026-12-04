@@ -1,0 +1,11 @@
+baseline,implementation_locator,training_scope,outputs,constraints
+Ridge,phase1g/analysis.py model,DEV fold only,point,alpha 1 baseline
+Bayesian Ridge,phase1h/evaluate.py,DEV fold only,point and estimator observation SD,Gaussian assumption tracked
+Regularized RSM,phase1g/analysis.py model,DEV fold only,point,full degree two and Ridge alpha 1
+Ordinary trend GP,phase1h/model.py trend_GP,DEV fold only,joint latent and observation posterior,finite fixed prior nodes; no direction shrinkage
+Generic Matern integration GP,phase1h/model.py GP_integrated,DEV fold only,mixture predictions and joint uncertainty,training likelihood weights
+Official TabPFN,heav8_phase1b/models.py tab_model,DEV fold only,point baseline pending authorised checkpoint,verify official checkpoint and runtime; potential unknown pretraining overlap
+Raw and consistent mechanics interfaces,phase1h/evaluate.py transformed_run,DEV fold only,raw or joint transformed predictions,eligible matched YS UTS EL only; sample joint before delta
+Joint contrast and covariance,phase1h/model.py Posterior.linear,DEV fold fixed,latent and future difference,propagate shared reference covariance and legitimate errors
+Group split and leakage tests,phase1h/test_phase1h.py,split specified before fitting,query firewall and diagnostics,recipe and manufacturing group must be jointly protected
+Explicit solver,phase1f2/structured_inference/covariance_reference.py,conditional on legal data,Gaussian posterior,report conditioning; no explicit inverse

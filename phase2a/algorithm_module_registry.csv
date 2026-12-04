@@ -1,0 +1,15 @@
+id,original_question,math_structure,observed_result,decision,evidence_needed_for_reconsideration,source
+M0,独立实体与数据隔离,recipe和制造连通分组及受保护查询,历史泄露测试通过但有来源基板未披露,RETAIN,真实批次与构件谱系,phase1h/reports/leakage_test_report.md
+M1,方向对照可辨识性,可逆E M S及有限差分,AIMEN严格单轴秩零,RETAIN_DIAGNOSTIC,真实同域匹配点和实际量值,phase1h/reports/contrast_identifiability.csv
+M2a,显式后验是否正确,float64 Cholesky QR与观测空间对账,F2正常3328任务达标且病态单列,RETAIN,真实数据病态分组和误差模型,phase1f2/phase1f2_research_report_zh.md
+M2b,常规小样本概率基线,普通趋势GP与通用Matérn节点积分,常规底座作为受控对照可复现,RETAIN,真实同材料的分组开发结果,phase1h/reports/matched_predictor_metrics.csv
+M2c,物理核和专用先验是否有稳健增量,结构化核及先验生成,Phase I G1失败且F2 F3专用对照未稳定胜出,PAUSE,独立开发配方上的可复核真实曲率或机制,phase1f3/reports/phase1f3_research_report_zh.md
+M2d,趋势锚定与方向收缩能否提高预测,锚定Matérn和方向系数先验收缩,CRPS与差值门槛失败,PAUSE,预定方向的严格匹配对和参考重复,phase1h/reports/development_screen.csv
+M3a,辅助标签选择与残差级联,交叉拟合级联及选择回退,G1/G2失败且G3未确认,PAUSE,合法辅助信息和真实独立的稳定增量,phase1b/reports/research_report_zh.md
+M3b,跨尺度部分共享是否有价值,固定边缘块及对照方向低秩相关,理论原任务平均收益0.0221%且I-G预测辅助未稳定增量,PAUSE,可追溯同构件配对且合法加工后独立信息,phase1f4a/reports/phase1f4a_research_report_zh.md
+M3c,锚点相对迁移是否稳健,来源专家与带噪相对响应残差,跨来源可比拉伸不足,PAUSE,真实相容独立来源与目标重复,phase1e/phase1e_pilot_report_zh.md
+M3d,神经摊销能否恢复教师后验,PFN近似线性高斯推断,0.2313 RMSE和37.78%方差误差,PAUSE,明确工程瓶颈与获准的真实数据问题,phase1f/phase1f_research_report_zh.md
+M4,力学一致的概率响应及参考差值,联合后验协方差和对数及比值变换,代数验证通过且真实改进未稳定,RETAIN_INTERFACE,共同YS UTS EL记录与构件级校准,phase1h/reports/trend_model_math.md
+M5,可制造质量与强塑性联合评估,质量单列及Pareto目标,缺A真实质量和前瞻拉伸,DEFER,工程阈值与真实独立制造质量,phase1h/reports/architecture_status.md
+M6a,几何代理与空间函数能否预测性能,函数GP或测量位置GP,几何代理最佳增量0.86%且空间硬度资格不足,PAUSE,完整空间坐标和按实体分组的真实HV, reports/phase1/results/gate_report.md
+M6b,有限预算是否能提升对照辨识,目标对照方差减缩与有限候选回放,真实池较maximin RMSE高11.41%,PAUSE,同材料独立验证及预登记效用,phase1h/reports/offline_replay_metrics.csv

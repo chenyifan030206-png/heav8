@@ -1,0 +1,21 @@
+name: Phase I-H trend mathematics and isolation
+on:
+  push:
+    branches: ['codex/phase1h-contrast-trend-learning']
+  pull_request:
+    branches: ['codex/phase1g-real-information-identification']
+    paths: ['phase1h/**','.github/workflows/phase1h.yml']
+permissions:
+  contents: read
+jobs:
+  diagnostics:
+    runs-on: ubuntu-latest
+    env:
+      OPENBLAS_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r phase1h/requirements.txt
+      - run: python -m unittest phase1h.test_phase1h -v

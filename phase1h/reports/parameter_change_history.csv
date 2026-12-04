@@ -1,0 +1,6 @@
+module,prior,change,evidence,retention
+trend,Phase I-G fixed Ridge trend,H1 joint Gaussian b and beta and anchored residual and finite nodes,H0 source path plug-in uncertainty,ordinary trend retained for diagnosis
+contrast,frozen H1 matched baseline,one deterministic training-only shrinkage rule,preregistration and design residual support,screen failed keep evidence
+offline design,frozen four plus four budget,score target geometry defined from initial reference without evaluation covariates,static separation audit before replay,screen failed
+pressure,primary G domains,secondary Lee and Bon archived splits after primary scope,coverage H4 with frozen pressure protocol,kept separate
+reporting,initial dry run,additional direction rank and gain-probability and future noise reporting,no predictive change,retained

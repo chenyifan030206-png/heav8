@@ -1,0 +1,15 @@
+gate,model,reference,observed,auxiliary,threshold,passes,n
+point_CRPS_and_tail,contrast_anchored,trend_GP,-0.019938311010018306,0.5426137724961342,0.05,False,12
+per_domain_response_coverage,contrast_anchored,trend_GP,0.5818181818181818,0.8571428571428571,0.8,False,12
+exact_contrast_MAE,contrast_anchored,trend_GP,-0.053978514253110066,,0.05,False,12
+point_CRPS_and_tail,physical_anchored,trend_GP,-0.01752344968238917,0.5426150017687277,0.05,False,12
+per_domain_response_coverage,physical_anchored,trend_GP,0.6,0.8571428571428571,0.8,False,12
+exact_contrast_MAE,physical_anchored,trend_GP,-0.056036947430062156,,0.05,False,12
+point_CRPS_and_tail,physical_anchored,physical_linear,0.28137154047979457,0.11693435783470951,0.05,False,12
+per_domain_response_coverage,physical_anchored,physical_linear,0.6,0.8571428571428571,0.8,False,12
+exact_contrast_MAE,physical_anchored,physical_linear,0.2922091730923538,,0.05,True,12
+point_CRPS_and_tail,physical_anchored,raw_anchored,-0.017922909046608648,0.4370435432434978,0.05,False,12
+per_domain_response_coverage,physical_anchored,raw_anchored,0.6,0.8571428571428571,0.8,False,12
+exact_contrast_MAE,physical_anchored,raw_anchored,-0.07373189289164062,,0.05,False,12
+budget_replay_real,target_contrast,maximin,-0.11409440905218449,,0.05,False,20
+budget_replay_synthetic,target_contrast,maximin,-0.13765149362209694,,0.05,False,30

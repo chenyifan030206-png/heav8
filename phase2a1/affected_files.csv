@@ -1,0 +1,20 @@
+path,scope,impact,version_action
+agent.md,§1 and §9 and §15,wrong chemistry attached to A and future scope,append erratum and draft replacement for review
+AGENTS.md,reference to frozen agent.md,indirect dependency,retain frozen entry
+phase1e/phase1e_pilot_report_zh.md,future target paragraph,combined identity history,annotate interpretation via erratum
+phase1e/tensile_dataset_registry.csv,HEA_V7_A row,combined metadata only,retain frozen row and use erratum crosswalk
+phase1e/source_compatibility_audit.csv,HEA_V7_A target label,interpretive eligibility only,neither scheme implies transfer eligibility
+phase1f/phase1f_research_report_zh.md,history and target paragraph,combined identity history,numerical conclusions unchanged
+protocols/PHASE_IF3_DEVELOPMENT_DIRECTIVE.md,section 0,target nickname ambiguity,keep frozen protocol
+phase1g/reports/architecture_status.md,reference and validation wording,future target requires confirmation,apply erratum prospectively
+phase1g/reports/minimum_experiment_requirements.md,budget title and interpretation,abstract budget applies to reviewed material branch,retain historical proposal
+phase1g/reports/phase1g_research_report_zh.md,scope and author review,DEV evidence cannot substitute A or D,retain frozen report
+phase1h/reports/minimum_experiment_plan.md,budget title and assumptions,abstract design material choice pending,retain frozen analysis
+phase1h/reports/phase1h_research_report_zh.md,target and author review,neither historical measurement was a model anchor,retain frozen analysis
+phase2a/author_review_checklist.md,target selection premise,update actionable checklist with both options,use II-A1 lab form
+phase2a/experimental_readiness_report_zh.md,target paragraph,chemistry becomes pending author decision,read with II-A1 erratum
+phase2a/missing_equipment_information.md,target identity gate,provides prior context for both branches,read with II-A1 form
+phase2a/powder_substrate_registry.csv,Phase II target row,planning assumption superseded by pending A or D choice,retain v7 evidence
+phase2a/reference_process_registry.csv,Phase II designated target and source scope,planning assumption pending decision,retain legacy fields and evidence grades
+phase2a/phase1_closure_report.md,I-H historical scope,material-specific interpretation correction,no changes to pass or fail
+phase1h/reports/joint_trend_uncertainty_audit.csv,numeric token search only,false positive continuous LuoTi predictions,no impact

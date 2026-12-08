@@ -1,0 +1,17 @@
+dataset,field,meaning,unit,stage,availability,limitation
+S02,P,Nominal laser power,W,PRE_PROCESS,29 of 29,No realized thermal-history logs
+S02,v,Nominal scan speed,mm/s,PRE_PROCESS,29 of 29,No measured within-track variation
+S02,M,Reported feed,g/min,PRE_PROCESS,29 of 29,Mass input is nominal and excludes catch efficiency
+S02,d,Nominal design spot diameter,mm,PRE_PROCESS if defined and available,29 of 29,Levels 2 4 6; realized optical footprint unverified
+S02,height,Deposit height,mm,OUTCOME,29 of 29,Individual physical track IDs not verified
+S02,dilution,Area fraction dilution as percentage,%,OUTCOME,29 of 29,Separate from depth proxy
+S02,HV,Local microhardness,HV0.1,OUTCOME,29 of 29,No bulk tensile linkage
+S02,replication,Same recipe center rows,records,DEV audit,5 rows mapped to one recipe,Independent deposit versus measurement identity remains unknown
+S02,log,Frozen legacy log(P v M),Fold standardized,PRE_PROCESS,reproducible,Deliberately retains omission for matched comparison
+S02,log_spot,log(P v M d),Fold standardized,PRE_PROCESS when d available,reproducible,Primary d ablation versus same method and other inputs
+S02,ems,P/v and M/(60v) and v,J/mm plus g/mm plus mm/s,PRE_PROCESS,reproducible,Invertible deterministic rewrite of P v M
+S02,ems_spot,P/(vd) and M/(60v) and d/v and d,J/mm^2 plus g/mm plus s plus mm,PRE_PROCESS,reproducible,Invertible nominal descriptors; no extra measured process state
+CuCrZr,F,Feed drive speed,r/min,PRE_PROCESS,49 of 49,No mass-flow conversion assumed
+CuCrZr,S,Scanning speed,mm/min,PRE_PROCESS,49 of 49,Kept as published; P/S ranks only used for energy holdout
+CuCrZr,dilution,Reported dilution with height and depth proxy,%,OUTCOME,49 of 49,Area formula Eq. 2 simplified to depth fraction Eq. 3 by authors; keep recorded values and separate definition
+CuCrZr,hardness,Recipe-level hardness,unknown,OUTCOME,not available,No hardness dataset generated

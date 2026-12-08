@@ -1,0 +1,16 @@
+endpoint,http_status,bytes,content_type,sha256,final_url_or_error
+cuczr_xml,ERROR,0,,,"HTTPSConnectionPool(host='www.ebi.ac.uk', port=443): Read timed out. (read timeout=17)"
+cuczr_pmc,ERROR,0,,,"HTTPSConnectionPool(host='www.ebi.ac.uk', port=443): Read timed out. (read timeout=17)"
+cuczr_mdpi,403,402,text/html,d69464cef14014a05345d8d69df91dec235450eced079c55ac2624674485f0b2,https://www.mdpi.com/1996-1944/19/18/3887
+hong_cr,200,19222,application/json,ac3ab6d7929b0146e3fbd947a96a46796536669988028efc961294f8365630a6,https://api.crossref.org/works/10.1016/j.surfcoat.2025.132412
+hong_doi,200,2774,text/html;charset=UTF-8,7c2172b3fd8fc3cee6b326bd4a15bb666a682fde00714c665932f2008ad71c0d,https://linkinghub.elsevier.com/retrieve/pii/S0257897225006863
+hong_ssrn,403,5244,text/html; charset=UTF-8,4f86fad816481c5df59c7c1a58f534e550f2e5f012e4a40aa7907756ad528d97,https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5222178
+nicr_cr,200,12886,application/json,06278671280b3b671df6afb6f8b1b78f9ffbfcf2102c707c3045884c7046630b,https://api.crossref.org/works/10.2139/ssrn.6066714
+nicr_ssrn,403,5498,text/html; charset=UTF-8,840ada2b8ff088ef1d56a85f16505761b6e4d8bbec6799f3eeaa972da375aae3,https://papers.ssrn.com/sol3/Delivery.cfm/2756dc89-cb07-4feb-a611-37f657254995-MECA.pdf?abstractid=6066714&mirid=1
+s01_cr,200,19835,application/json,c58798c0dc7882a135597de1e56c59305d91921e7011769ff0852d85192879f8,https://api.crossref.org/works/10.1016/j.jmrt.2025.09.119
+s01_html,403,832980,text/html; charset=UTF-8,f75fb1dafee82d4653345fbddea2fb9033e953a72d3f5c63799ad1c1f2963bdc,https://www.sciencedirect.com/science/article/pii/S2238785425023737
+s01_pdf,403,832980,text/html; charset=UTF-8,b007897afcf29b2fbb49b6fc106ed43a8f2696e4296635558759ddcb91f570f2,https://www.sciencedirect.com/science/article/pii/S2238785425023737/pdfft?isDTMRedir=true&download=true
+cuczr_xml_asset,200,205639,text/xml;charset=UTF-8,b327406e4acc5336b355f5d2664110f15cae77d5e15eea6e7c78127f68dd414e,https://mdpi-res.com/d_attachment/materials/materials-19-03887/article_deploy/materials-19-03887.xml
+cuczr_pdf,200,14224574,application/pdf,7f9492950c88df1cdcb849762305c9b20e3d45c742dadf652aa5a0e1acd77dc5,https://mdpi-res.com/d_attachment/materials/materials-19-03887/article_deploy/materials-19-03887.pdf
+hong_pdf,403,832980,text/html; charset=UTF-8,ecf43c3410b9c5bcf32deacf2a18a32dd410fa2bfb26665c51a3e95029974eeb,https://www.sciencedirect.com/science/article/pii/S0257897225006863/pdfft?isDTMRedir=true&download=true
+s01_elsevier_open,200,2043,text/xml;charset=UTF-8,d27eb938cf2495a13fd0b72e649d6666285b40b444a34703f00193bc4f92d11e,https://api.elsevier.com/content/article/pii/S2238785425023737?httpAccept=text/xml

@@ -78,4 +78,3 @@ def random_reference(hv, ok, n, fit_best, pool_best):
     regret = np.mean(pool_best - best[valid]) if valid.any() else np.nan
     gain = np.mean(best[valid] - fit_best) if valid.any() and np.isfinite(fit_best) else np.nan
     return float(selected.sum(axis=1).mean()), float((valid & (best > fit_best)).mean()), float(valid.mean()), regret, gain
-

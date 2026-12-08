@@ -21,4 +21,3 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r requirements.lock
       - run: python -m pytest --import-mode=importlib -q quality316l/test_quality.py performance316l/test_replay.py
-

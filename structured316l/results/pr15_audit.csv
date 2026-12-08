@@ -1,0 +1,9 @@
+split,model,metric,provided,frozen
+fivefold,RSM_fixed_spot,R2,0.847606,0.847605805636191
+fivefold,RSM_fixed_spot,MAE,8.094612,8.09461185198586
+fivefold,RSM_fixed_spot,min_R2,0.815416,0.8154159549487855
+fivefold,RSM_fixed_spot,max_R2,0.886017,0.8860174152874629
+feed,RSM_fixed_spot,R2,-2.36767,-2.3676696291788955
+feed,TrendGP_fixed_log,R2,0.758797,0.7587968430415329
+feed,TrendGP_fixed_log,MAE,9.983717,9.983717259322662
+fivefold,SELECT,R2,0.694815,0.694814537747128

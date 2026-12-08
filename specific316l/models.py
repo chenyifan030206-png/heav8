@@ -19,6 +19,8 @@ def features(x, mode):
         return x[:,:3]
     if mode=="log":
         return np.log(x[:,:3])
+    if mode=="log_spot":
+        return np.log(x)
     if mode=="ems":
         return np.c_[p/v,m/v,v]
     if mode=="specific":

@@ -1,0 +1,16 @@
+id,doi_or_url,substrate,powder,scale,reported_records,numeric_rows,unique_numeric_recipes,responses,evidence,role
+S01,10.1016/j.jmrt.2025.09.119,316L,CoCrFeNiMn fixed,single-track,30,19,19,area dilution fraction plus aspect plus wetting angle,publisher HTML section 2 and Table 5 has ellipsis after 12; Table 4 nominal power differs from rounded executed setpoint,partial no evaluation
+S02,10.1016/j.matlet.2026.140165,316L,FeCoCrNiAl-Cr3C2 fixed study system,track or overlap unclear,29,29,25,height plus area dilution plus HV0.1,published PDF and Supplementary Table 3; five center records; exact batch and mixture log unavailable,standalone related DEV
+S03,10.1016/j.mtcomm.2024.108615,45 steel,CoCrFeNiMn fixed,single-track,27,27,27,depth dilution fraction and aspect and HAZ depth,existing audited D01 PDF Table 4,excluded from 316L database
+S04,https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6066714,316L reported,NiCrCoSi,cladding geometry,25,0,0,hardness plus dilution plus aspect,SSRN L25 abstract and source text; complete paired design and formal version not verified,discovery only
+S05-track,10.1016/j.jmapro.2025.11.055,316L,316L fixed,single-track,40,40,40,area dilution plus derived h and t,PDF A.3 and B.1 printed p439,main DEV
+S05-bulk,10.1016/j.jmapro.2025.11.055,316L,316L fixed,multilayer,25,25,25,reported optical density and spread plus YS UTS EL,PDF C.1 printed p440; two or more tensile tests per condition with recipe aggregates,standalone tensile DEV
+S06,10.1184/R1/26065804,316L,316L powder lots differ in size distributions,single-track,45,45,45,bead H W A and catchment,existing SS316L45 per-track source publication Tables 2 and 3,standalone historic DEV
+S07,10.3390/met11060932,316L,316L fixed,single-track and bulk,2 bulk recipes,0,0,geometry imaging plus bulk tensile,publisher full text confirms four large builds and two coupons per build under two recipes; no training table extracted,method and replication contrast
+S08,10.1007/s40516-020-00128-w,unverified,316L reported,bulk,unknown,0,0,unverified,Crossref and InstSci queue; numerical table unavailable,discovery only
+S09,10.5281/zenodo.8090777,held as published LMD domain,316L reported,multilayer wall,37 wall and 148 specimen slots,35 walls,11,YS UTS EL,previously audited Testing.zip; recipes and walls grouped,standalone historical DEV
+S10,10.1007/s00170-025-17239-3,304 stainless steel,316L fixed,low power powder DED,over 150 samples,0,0,geometry and porosity,Springer full text section Materials confirms 304; Figshare share link HTTP 403; group and raw worksheets unverified,related route and excluded from primary
+C01,10.1080/17452759.2026.2648350,316L,316L and AlCrFeNi proportions vary,multilayer,unknown,0,0,YS UTS EL,publisher Methods confirms in situ changing blends,algorithm and mechanism precedent only
+C02,10.3390/coatings14091103,316L,FeCuNiCrAl addition varies,single-track,orthogonal design,0,0,HV and dilution and contact angle,publisher Methods factor HEA addition content and tilt,excluded fixed powder
+C03,10.1371/journal.pone.0342446,316L,AlCoCrFeNiCuNb chemistry varies,cladding,unknown,0,0,microstructure and hardness,publisher full text,excluded fixed powder
+C04,10.1016/j.intermet.2025.108852,316L,AlCrFeNiNb,coating,unknown,0,0,corrosion,publication screening; no complete process response table verified,discovery only

@@ -1,0 +1,15 @@
+{
+  "baseline": "bd8c7a5f9661a10ad7f00b89ba9f41bde87fd009",
+  "replay_seeds": [10000, 10200],
+  "replay_shot": 12,
+  "replay_fixed4_shots": [6, 8, 10],
+  "validation_shots": [6, 8, 10, 12, 16],
+  "constraints": {"strict": [0.90, 10, 15], "wide": [0.85, 10, 18]},
+  "gp": [2, 0.12],
+  "rsm": 1,
+  "hardness_krr": [0.1, 0.1],
+  "margin_sd": [0.5, 1],
+  "joint_probability": [0.25, 0.5, 0.75],
+  "stage": "PRE_PROCESS",
+  "role": "DEV"
+}

@@ -1,0 +1,8 @@
+id,doi,source_scope,n_recipes,n_manufactured,numeric_status,role
+PIL,10.1007/s00170-026-17941-w,316L powder and 316L substrate with four build blocks,16,48,Tables 3 and 4 verified publisher CC BY 4.0 PDF; per-height hardness only method locations; Table 4 specimen means,standalone block holdout
+S02,10.1016/j.matlet.2026.140165,FeCoCrNiAl-Cr3C2 on 316L; nominal spot and unresolved single-track versus overlap,25,29,inherited 29 verified rows and five same-recipe center measurements,main hardness DEV
+S01,10.1016/j.jmrt.2025.09.119,CoCrFeNiMn on 316L,19 verified of 30,30 reported,publisher retransmission PDF HTTP 403; middle 11 unavailable,partial no training
+LIN,10.1002/adem.202500419,AlCrFeNiV coating on 316L reported,unknown,unknown,Wiley full access 403; publisher abstracts report HV0.1 and data on request,no full recipe table
+GAL,10.1016/j.procir.2026.07.029,316L thin walls on verified 304 substrate,4,16,PII S221282712601293X PDF text confirms 4 recipes and 4 replicates per recipe; table 1 roughness; HV1 depth curves without paired raw depths,thermal history context outside substrate scope
+NIL,10.12454/j.jsuese.202300783,Ni60 fixed powder on 316L,16,16,2025 publisher PDF Tables 3 and 4 complete measured track geometry; only eight selected hardness profiles in figure,standalone quality DEV and no hardness fit
+NIA,10.2351/7.0001896,2026 Ni60 on 316L and geometry plus hardness,unknown,unknown,AIP official metadata and abstract only; no verified rows,method reference and overlap unverified

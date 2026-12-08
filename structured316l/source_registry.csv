@@ -1,0 +1,9 @@
+id,identifier,verified_evidence,additional_complete_rows,status
+S01,10.1016/j.jmrt.2025.09.119,Fixed CoCrFeNiMn and 316L; published Table 5 HTML shows 19 of 30 rows; article PDF HTTP 403 and Elsevier FULL 401; tested XLSX supplement URL 404,0,11 middle rows unavailable
+S02,10.1016/j.matlet.2026.140165,Publisher Methods p1 design varies beam diameter D and states constant overlap ratio; Supplement Table 3 preserves 29 rows and 25 recipes; no measured per-run beam diameter or specimen layout,0,Existing nominal pre-process diameter; track versus overlap unknown
+N01,10.1002/adem.202500419,Wiley abstract reports AlCrFeNiV on 316L and HV0.1; full article endpoint 403; underlying data on reasonable request,0,No complete paired table
+N02,10.1007/s12206-019-1116-1,Kim Kang Lee JMST 33 5731–5737; SKKU provenance and Springer preview confirm varied P v feed for 316L DED; substrate and replicate mapping not verified,0,Publisher preview has no experimental table
+N03,10.1007/s40516-020-00128-w,Ascari et al. Springer article and Bologna plus Parma author repository metadata; hardness and tensile depend on orientation; visible publisher preview has no tables,0,No complete paired numeric table
+N04,10.2139/ssrn.6066714,Fixed NiCrCoSi on 316L L25 candidate; Crossref title search resolves posted-content; SSRN PDF 403; no verified subsequent journal article,0,No complete paired numeric table
+N05,10.1016/j.nxmate.2026.103669,PII S2949822826020861 matched via Elsevier metadata; publisher abstract compares DED and casting and reports response ranges; no linked per-recipe settings,0,No verified fixed-substrate recipe-linked training table
+Ye,10.1016/j.jmapro.2025.11.055,PR15 validated 40 unique single-track settings and 25 unique bulk settings; density and tensile measured on different builds linked by recipe,0,Existing separate DEV tables

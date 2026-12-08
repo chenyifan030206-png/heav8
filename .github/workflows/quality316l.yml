@@ -1,0 +1,23 @@
+name: 316L quality feasibility
+on:
+  push:
+    branches: ['codex/316l-quality-feasibility']
+  pull_request:
+    branches: ['codex/316l-performance-directed-learning']
+    paths: ['quality316l/**', 'specific316l/models.py', '.github/workflows/quality316l.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.lock
+      - run: python -m pytest --import-mode=importlib -q quality316l/test_quality.py performance316l/test_replay.py

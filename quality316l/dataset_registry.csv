@@ -1,0 +1,10 @@
+id,doi,substrate,powder,manufacturing_scope,numeric_rows,distinct_recipes,manufactured_units_verified,evidence,role
+S02,10.1016/j.matlet.2026.140165,316L,FeCoCrNiAl-Cr3C2 study system,track_or_overlap_unresolved,29,25,unknown,Supplementary Table 3 previously audited; nominal d; five center rows with unknown manufacturing IDs,main DEV height dilution HV0.1
+S01,10.1016/j.jmrt.2025.09.119,316L,CoCrFeNiMn,single track,19,19,unknown,Table 5 missing rows 13–23 in public version; Elsevier XML only coredata; PDF HTTP 403,partial excluded
+HONG,10.1016/j.surfcoat.2025.132412,316L,CoCrNi-Y2O3,coating,0,unknown,unknown,Published abstract and publisher excerpt; PDF HTTP 403; SSRN 5222178 same study and also HTTP 403,discovery only
+NI_CO_SI,10.2139/ssrn.6066714,316L,NiCrCoSi,cladding route details pending,0,unknown,unknown,Posted L25 design and paired outcomes in abstract; SSRN download HTTP 403; no journal version verified,discovery only
+CU_CR_ZR,10.3390/ma19183887,316L,CuCrZr fixed,single-pass plus separately reported overlap,49,47,unknown,CC BY publisher XML and PDF Tables 5–7 and 9; two recipe overlaps across tables; Table 9 has 25 recipe-level rows,standalone quality DEV on Table 9
+PIL,10.1007/s00170-026-17941-w,316L,316L,blocked study design,48,16,48,Inherited Tables 3 and 4 with four substrate blocks and HV0.5 specimen summaries,historical independent domain
+NI60,10.12454/j.jsuese.202300783,316L,Ni60,single track,16,16,16,Inherited Tables 3 and 4; selected hardness plots only,historical independent quality domain
+YE_TRACK,10.1016/j.jmapro.2025.11.055,316L,316L,single track,40,40,unknown,Inherited Appendix A.3 and B.1; h and t derived from geometry,historical independent quality domain
+YE_BULK,10.1016/j.jmapro.2025.11.055,316L,316L,multilayer,25,25,unknown,Inherited Appendix C.1 recipe aggregates with tensile tags,historical independent tensile domain

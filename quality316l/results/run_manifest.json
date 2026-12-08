@@ -1,0 +1,15 @@
+{
+  "run_code_commit": "b7eb84e93b6801819eebba01bb3337cbc9d02639",
+  "timings_seconds": 56.87998730002437,
+  "scikit_learn": "1.6.1",
+  "numpy": "2.2.6",
+  "pandas": "2.2.3",
+  "hashes": {
+    "quality316l/config.json": "3d4dedd775b279482d26b0427b5b6c3abe59235a32ca6548b401fcd66754ba13",
+    "specific316l/data/s02_track.csv": "120146fecd803d70d7c57ccd07a976d863042fb34d3755c15adeebfecf624c17",
+    "quality316l/run.py": "188f15db6a4e946dad38c4c6f446ff164cf9188bcd7573fb785e913e5471f7d7",
+    "quality316l/model.py": "37d899b48dcc1fb2673e455878053713cb409ab76a9563e83649e78de4690050",
+    "specific316l/models.py": "4877e402351bc64de7965835d4bb17642ea357b05764bbe069d0f81ecf8fa3a2"
+  },
+  "hash_normalization": "LF"
+}

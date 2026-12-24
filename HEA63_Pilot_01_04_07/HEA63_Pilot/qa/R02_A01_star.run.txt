@@ -1,0 +1,14 @@
+R02_A01_star 6c805d6ad24ce2e3ff0526dc88c9af18718be5785605dd19c1a1e1ce4495d8b4
+C:\Users\user\Desktop\科研小论文\heav8\HEA63_Pilot_01_04_07\HEA63_Pilot\.venv\Lib\site-packages\pydantic_settings\sources\utils.py:51: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(  # noqa: B028  (called from many sources at differing depths, so no stacklevel is correct)
+Processing request of type ListToolsRequest
+Processing request of type CallToolRequest
+{'project': 'C:\\Users\\user\\Desktop\\科研小论文\\heav8\\HEA63_Pilot_01_04_07\\HEA63_Pilot', 'compiler': ['D:\\Program Files\\COMSOL\\COMSOL63\\Multiphysics\\bin\\win64\\comsolcompile.exe'], 'batch': ['D:\\Program Files\\COMSOL\\COMSOL63\\Multiphysics\\bin\\win64\\comsolbatch.exe'], 'found': True, 'busy': False, 'free_GiB': 324.79}
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+R02_A01_star batch
+Processing request of type CallToolRequest
+R02_A01_star needs_validation
+point 0 prior to minimum and at minimum [[0.00064, 292.41218588626293, 4, 0.0012297494534224767, -0.04895346405668328, -0.18751244807943301, 0.2390310911052354, 0.19007762704855213], [0.0009600000000000001, 292.3239126499564, 4, 0.0012431474145608728, 0.008137455410556122, -0.257791728804516, 0.33327176914670487, 0.34140922455726097]]
+point 1 prior to minimum and at minimum [[0.00192, 293.1244792791974, 3, 2.358190462640456e-06, -2.657200005781501e-06, -8.257421124502672e-06, 8.271777023828997e-06, 5.6145770180474955e-06], [0.00256, 293.1104208468671, 3, 4.1551949005738e-06, -3.722996166114884e-06, -2.9130761583898746e-05, 2.9353798043384856e-05, 2.563080187726997e-05]]

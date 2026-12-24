@@ -107,6 +107,14 @@ public class Build {
     var a=h.feature("deposit"); a.selection().named("domA");
     a.set("k_mat","userdef");a.set("k","bkPilot*a_k(T)");
     a.set("Cp_mat","userdef");a.set("Cp","bCPilot*a_cpApp(T)");
+    // Diagnostic row-sum mass lumping for first-order elements.
+    for(String dom:new String[]{"domSS","domA"}){
+      String tag="lump"+dom;
+      c.common().create(tag,"WeakContribution");
+      c.common(tag).selection().named(dom);
+      String cap=dom.equals("domSS")?"rhoSS*ss_cpApp(T)":"rhoA*bCPilot*a_cpApp(T)";
+      c.common(tag).set("weakExpression",cap+"*(Tt*test(T)-laginterp(1,Tt*test(T)))");
+    }
     h.create("feed","HeatSource",3);h.feature("feed").selection().named("domA");
     h.feature("feed").set("Q0","qAddPilot");
     for(int j=0;j<4;j++)surface(m,"faceZ"+j,"exposeP"+j+"*(qPilot+qEnvPilot)");
@@ -134,7 +142,7 @@ public class Build {
     m.study("std1").feature("time").set("tlist",list);
     m.study("std1").createAutoSequences("sol");
     var s=m.sol("sol1");var t=s.feature("t1");
-    t.set("timemethod","bdf");t.set("maxorder",2);t.set("rtol",0.001);
+    t.set("consistent","off");t.set("timemethod","bdf");t.set("maxorder",2);t.set("rtol",0.001);
     t.set("atolglobalmethod","unscaled");t.set("atolglobalvaluemethod","manual");t.set("atolglobal",0.05);
     t.set("initialstepbdfactive",true);t.set("initialstepbdf",0.001);
     t.set("maxstepconstraintbdf","expr");t.set("maxstepexpressionbdf",cap);
@@ -143,19 +151,29 @@ public class Build {
     s.runAll();
     System.out.println("TIMES "+java.util.Arrays.toString(s.getPVals()));
   }
+  static void extrema(Model m){
+    for(String s:new String[]{"domSS","domA"})for(String k:new String[]{"Max","Min"}){
+      String tag=k+s;m.result().numerical().create(tag,k+"Volume");
+      var n=m.result().numerical(tag);n.selection().named(s);
+      n.set("expr",new String[]{s.equals("domA")?"if(gBirth>0.01,T,pInit)":"T"});
+      n.set("unit",new String[]{"K"});System.out.println(tag+" "+java.util.Arrays.toString(n.getReal()[0]));
+    }
+  }
   public static void main(String[] args)throws Exception{
     Model m=ModelUtil.create("Pilot");
     geometry(m);
     m.component("comp1").physics().create("ht","HeatTransfer","geom1");
     pInstall(m);path(m);pBirth(m);bind(m);
     grid(m,1.5,1.5);
-    m.param().set("pEta","0");
+    
     physics(m);
-    solve(m,"0 0.06","pDtOn");
+    solve(m,"0 0.012","pDtOn");
     m.save("result.mph");
     integral(m,"stored","domA","rhoA*bCPilot*a_hRel(T)","J");
     integral(m,"active","domA","gBirth","mm^3");
-    integral(m,"temp","domSS","T","K*mm^3");
+    integral(m,"steel","domSS","rhoSS*ss_hRel(T)","J");
+    extrema(m);
+    for(int i=0;i<2;i++)integral(m,"beam"+i,"faceZ"+i,"qPilot*exposeP"+i,"W");
     m.save("result.mph");
   }
 }

@@ -113,7 +113,7 @@ public class Build {
       c.common().create(tag,"WeakContribution");
       c.common(tag).selection().named(dom);
       String cap=dom.equals("domSS")?"rhoSS*ss_cpApp(T)":"rhoA*bCPilot*a_cpApp(T)";
-      c.common(tag).set("weakExpression",cap+"*(d(T,t)*test(T)-laginterp(1,d(T,t)*test(T)))");
+      c.common(tag).set("weakExpression","-"+cap+"*((laginterp(1,x*x)-x*x)*d(Tx,t)*test(Tx)+(laginterp(1,x*y)-x*y)*d(Tx,t)*test(Ty)+(laginterp(1,x*z)-x*z)*d(Tx,t)*test(Tz)+(laginterp(1,y*x)-y*x)*d(Ty,t)*test(Tx)+(laginterp(1,y*y)-y*y)*d(Ty,t)*test(Ty)+(laginterp(1,y*z)-y*z)*d(Ty,t)*test(Tz)+(laginterp(1,z*x)-z*x)*d(Tz,t)*test(Tx)+(laginterp(1,z*y)-z*y)*d(Tz,t)*test(Ty)+(laginterp(1,z*z)-z*z)*d(Tz,t)*test(Tz))");
     }
     h.create("feed","HeatSource",3);h.feature("feed").selection().named("domA");
     h.feature("feed").set("Q0","qAddPilot");

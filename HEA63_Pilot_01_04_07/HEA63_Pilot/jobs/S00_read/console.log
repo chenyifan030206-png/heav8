@@ -1,0 +1,14 @@
+[1]
+[K]
+[0.0, 1.0, 2.0, 3.0, 4.0]
+[[300.00000188999906, 300.24999869000436, 300.4999986900038, 300.7499986900043, 300.9999986900034]]
+HT true
+BoundaryHeatSource [heatSourceType, Pb, Qb_input_src, Qb_input, SourcePosition, materialType, harmonicPerturbation, loadGroup, StudyStep, showPhysicsSymbols, pairContrib]
+HeatFluxBoundary [HeatFluxType, q0_input, P0, minput_temperature_src, minput_temperature, editModelInputs, minput_pressure_src, minput_pressure, HeatTransferCoefficientType, ExtNaturalConvectionType, IntNaturalConvectionType, ExtForcedConvectionType, IntForcedConvectionType, ExternalFluidType, h, Lwall, Ldia, phi_tilt, Ldis, Hchimn, D, Dcyl, Dsph, Dvcyl, Hvcyl, Lpl, x_pl, matList, rhoMat_mat, rhoMat, kMat_mat, kMat, CpMat_mat, CpMat, etaMat_mat, etaMat, U_src, U, pA_src, pA, Text_src, Text, phiext_src, phiext, phis_src, phis, BoilingFluidType, WaterSurfaceType, BenzeneSurfaceType, nPentaneSurfaceType, EthanolSurfaceType, Lv, Tsat, sigma, s, Csf, pAmb_src, pAmb, liqmatList, vapmatList, mulMat_mat, mulMat, rholMat_mat, rholMat, CplMat_mat, CplMat, klMat_mat, klMat, rhovMat_mat, rhovMat, materialType, loadGroup, StudyStep, showPhysicsSymbols, pairContrib]
+Exception:
+	com.comsol.util.exceptions.UnknownEntityException: Î´ÖªÌØÕ÷ ID: Solid¡£
+Messages:
+	Unknown feature ID X#Solid
+
+HeatSource [heatSourceType, qs, P0, Q0_src, Q0, materialType, harmonicPerturbation, loadGroup, StudyStep, showPhysicsSymbols, pairContrib]
+[order_temperature, boundaryFlux_temperature, boundaryFluxSmooth_temperature, order_discontinuousdamagedtissueindicator_disc, boundaryFlux_discontinuousdamagedtissueindicator_disc, boundaryFluxSmooth_discontinuousdamagedtissueindicator_disc, order_continuousdamagedtissueindicator_disc, boundaryFlux_continuousdamagedtissueindicator_disc, boundaryFluxSmooth_continuousdamagedtissueindicator_disc, order_thermaldamageindicator_disc, boundaryFlux_thermaldamageindicator_disc, boundaryFluxSmooth_thermaldamageindicator_disc, order_radiativeintensity_disc, boundaryFlux_radiativeintensity_disc, boundaryFluxSmooth_radiativeintensity_disc, order_incidentradiation_disc, boundaryFlux_incidentradiation_disc, boundaryFluxSmooth_incidentradiation_disc, order_surfaceradiosity_disc, boundaryFlux_surfaceradiosity_disc, boundaryFluxSmooth_surfaceradiosity_disc, hiddenRowLabels, valueType, frame]

@@ -13,7 +13,7 @@ public class Build {
     pInstall(m);
     m.component("comp1").material("matSS").selection().set(new int[]{});
     m.component("comp1").material("matA").selection().all();
-    for(String name : new String[]{"a_fL","a_k","a_hRel","a_cpApp","ss_fL","ss_k","ss_cpApp"}) {
+    for(String name : new String[]{"a_cpSens","ss_cpSens","ss_hRel","a_fL","a_k","a_hRel","a_cpApp","ss_fL","ss_k","ss_cpApp"}) {
       for(int temp : new int[]{300,1000,1670,1700,1750,1800,2000}) {
         m.param().set("testval",name+"("+temp+"[K])");
         System.out.println("MAT_READ "+name+" "+temp+" "+m.param().evaluate("testval"));
@@ -23,3 +23,4 @@ public class Build {
     m.save("result.mph");
   }
 }
+

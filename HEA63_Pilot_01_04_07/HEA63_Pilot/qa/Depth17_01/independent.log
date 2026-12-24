@@ -1,0 +1,22 @@
+integration maximum differences [3.63797881e-12 7.10542736e-14]
+     steps  end_s max_dt_s max_K_sampled min_K_domain     Ein_J          
+       max    max      max           max          min       min       max
+id                                                                       
+V07  67908  258.0   0.0038   2447.310771       293.15  59719.68  72990.72
+V08  67908  258.0   0.0038   2425.630870       293.15  59719.68  72990.72
+V09  59484  226.0   0.0038   2378.409863       293.15  49766.40  60825.60
+V10  59484  226.0   0.0038   2352.422532       293.15  49766.40  60825.60
+total 4076544 228286464 3.3222022466362e-08 3.199966158717871e-08 1.000444171950221e-10
+ p metric    minimum  min_s     maximum  worst_s  worst_base  worst_fine  worst_pct  alerts  over15
+ 1 I973_d 321.893414     14 1979.146982        6  335.142279  327.972188   2.139417       0       0
+ 1 I973_m   3.134738      6 1105.826372       10   91.219449   72.151080  20.903842       0       2
+ 1 band_d  -9.741187      3   -3.262326        8   -3.852633   -4.166298   8.141583       0       0
+ 2 I973_d 390.158310      6 1880.203545        6  397.203819  390.158310   1.773777       0       0
+ 2 I973_m -13.051353      6  967.684541       14   -1.385026   -2.706717  95.427193       0       2
+ 2 band_d -10.188955     11   -2.345261       14   -2.210586   -2.345261   6.092287       0       0
+reversals Empty DataFrame
+Columns: [p, s, feature, fine_gap, base_gap, relative_error, sign_alert]
+Index: []
+threshold Empty DataFrame
+Columns: [p, s, feature, fine_gap, base_gap, relative_error, sign_alert]
+Index: []

@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+A_k.txt 945 exact
+A_hRel.txt 945 exact
+SS316L_prior_k.txt 370 exact
+SS316L_prior_hRel.txt 370 exact
+k_low 945 exact
+k_high 945 exact
+H_low 945 exact
+H_high 945 exact
+qa 561 3366 2.6739144232124e-08 293.15 554.6840388240244 1.6589979168202262e-08 1.2790005712304264e-06
+  File "C:\Users\user\Desktop\科研小论文\heav8\HEA63_Pilot_01_04_07\HEA63_Pilot\qa\Depth17_01\primary.py", line 20, in <module>
+    print(q,len(a),len(b),a.res.abs().max(),a.low.min(),b.final.max(),a.dR.abs().max(),a.dU.abs().max())
+                                                                      ^^^^
+  File "C:\Users\user\Desktop\科研小论文\heav8\HEA63_Pilot_01_04_07\HEA63_Pilot\qa\Depth17_01\deps\pandas\core\generic.py", line 6321, in __getattr__
+    return object.__getattribute__(self, name)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'DataFrame' object has no attribute 'dR'

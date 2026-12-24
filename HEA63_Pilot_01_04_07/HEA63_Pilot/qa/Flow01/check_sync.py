@@ -9,7 +9,7 @@ for d in (project/'jobs').glob('MF*'):
     for p in d.glob('*'):
         if p.is_file() and (p.name in ['result.mph','Build.java','state.json','console.log','batch.log','submitted.sha256'] or (p.name.startswith('Build_') and p.suffix=='.mph' and d.name in ['MF00','MF01','MF02','MF03','MF12'])):files.append(p)
 repo=Path(git('rev-parse','--show-toplevel').decode().strip())
-tree={p.split(b'\t')[1].decode():p.split(b'\t')[0].split()[2].decode() for p in git('ls-tree','-r','-z',ref).split(b'\x00') if p}
+tree={p.split(b'\t')[1].decode():p.split(b'\t')[0].split()[2].decode() for p in git('ls-tree','--full-tree','-r','-z',ref).split(b'\x00') if p}
 total=0
 for p in files:
     name=p.relative_to(repo).as_posix()

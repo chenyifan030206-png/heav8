@@ -1,0 +1,3 @@
+PASS history replay & rejection, parser fixture only
+PASS 33 schedules, energy and event bounds
+PASS 26 FV records and first-layer fork equivalence check

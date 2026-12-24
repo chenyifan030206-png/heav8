@@ -1,0 +1,29 @@
+[
+  {
+    "name": "tabpfn-v2-regressor-v2_default.ckpt",
+    "source": "https://huggingface.co/api/models/Prior-Labs/TabPFN-v2-reg/tree/02a44705ff7790b50cded404bc59adb94da456a1?expand=true",
+    "revision": "02a44705ff7790b50cded404bc59adb94da456a1",
+    "local_sha256": "2ab5a07d5c41dfe6db9aa7ae106fc6de898326c2765be66505a07e2868c10736",
+    "official_checkpoint_sha256": "2ab5a07d5c41dfe6db9aa7ae106fc6de898326c2765be66505a07e2868c10736",
+    "verified": true,
+    "size_bytes": 44390977
+  },
+  {
+    "name": "tabpfn-v3.5-fast-20260909.safetensors",
+    "source": "https://huggingface.co/api/models/Prior-Labs/tabpfn_3_5/tree/06bf2ba35c80a92a3b9abb436b99cf49e7a0365e?expand=true",
+    "revision": "06bf2ba35c80a92a3b9abb436b99cf49e7a0365e",
+    "local_sha256": "14e0b81285bca7a6d1ef121169f27f651f76dff49cad6c0b8779d5c836018550",
+    "official_checkpoint_sha256": "14e0b81285bca7a6d1ef121169f27f651f76dff49cad6c0b8779d5c836018550",
+    "verified": true,
+    "size_bytes": 334181708
+  },
+  {
+    "name": "tabpfn-v3.5-20260909.safetensors",
+    "source": "https://huggingface.co/api/models/Prior-Labs/tabpfn_3_5/tree/06bf2ba35c80a92a3b9abb436b99cf49e7a0365e?expand=true",
+    "revision": "06bf2ba35c80a92a3b9abb436b99cf49e7a0365e",
+    "local_sha256": "ece4d67eadfea42eb0e610df5189bea60cb7f31073d81e9c7a019b76eacf0be3",
+    "official_checkpoint_sha256": "ece4d67eadfea42eb0e610df5189bea60cb7f31073d81e9c7a019b76eacf0be3",
+    "verified": true,
+    "size_bytes": 876027932
+  }
+]

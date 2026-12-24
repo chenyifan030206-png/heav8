@@ -1,0 +1,91 @@
+{
+  "benchmark": {
+    "complete_cases": 1788,
+    "expected_cases": 1788,
+    "missing": [],
+    "failed_pred_rows": 0
+  },
+  "learning_curves": [
+    {
+      "dataset": "HEA25",
+      "model": "M1",
+      "expected": 1200,
+      "observed": 1200,
+      "ok": 1200
+    },
+    {
+      "dataset": "HEA25",
+      "model": "M6",
+      "expected": 2400,
+      "observed": 2400,
+      "ok": 2400
+    },
+    {
+      "dataset": "HEA25",
+      "model": "M9",
+      "expected": 1200,
+      "observed": 1200,
+      "ok": 1200
+    },
+    {
+      "dataset": "HEA25",
+      "model": "M8-Fast",
+      "expected": 1200,
+      "observed": 1200,
+      "ok": 1200
+    },
+    {
+      "dataset": "HEA16",
+      "model": "M1",
+      "expected": 750,
+      "observed": 750,
+      "ok": 750
+    },
+    {
+      "dataset": "HEA16",
+      "model": "M6",
+      "expected": 1500,
+      "observed": 1500,
+      "ok": 1500
+    },
+    {
+      "dataset": "HEA16",
+      "model": "M9",
+      "expected": 750,
+      "observed": 750,
+      "ok": 750
+    },
+    {
+      "dataset": "HEA16",
+      "model": "M8-Fast",
+      "expected": 750,
+      "observed": 750,
+      "ok": 750
+    }
+  ],
+  "active": [
+    {
+      "dataset": "HEA25",
+      "expected": 16000,
+      "observed": 16000
+    },
+    {
+      "dataset": "HEA16",
+      "expected": 9600,
+      "observed": 9600
+    },
+    {
+      "dataset": "IN71820",
+      "expected": 12000,
+      "observed": 12000
+    }
+  ],
+  "null": {
+    "expected": 2000,
+    "observed": 2000
+  },
+  "functional": {
+    "expected": 1680,
+    "observed": 1680
+  }
+}

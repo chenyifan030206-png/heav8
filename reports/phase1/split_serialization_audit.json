@@ -1,0 +1,30 @@
+{
+  "issue": "Initial CI failed on SHA-256 of CRLF working-tree split files vs LF Git blobs.",
+  "resolution": "Canonical LF serialization and hashing.",
+  "memberships": [
+    {
+      "path": "configs/splits/HEA25.json",
+      "initial_local_crlf_sha256": "a46265d1ec9e927f9bad5457fae22f77533b258fa54b6bf9c21ff57b56d3837c",
+      "canonical_git_lf_sha256": "3710b229107a2dd3fc110a5c70e077462aab44bd6f3fc5965185e78332f0079e",
+      "parsed_memberships_identical": true
+    },
+    {
+      "path": "configs/splits/HEA16.json",
+      "initial_local_crlf_sha256": "0fb23a0013d9fa167892cb2e1593d795409e366fac7ab0315bb8fa2979d8545e",
+      "canonical_git_lf_sha256": "f3bf49fb324bdd4a809f381e5468cbcf395ee49d26033bc0fcd08ae98ffa705a",
+      "parsed_memberships_identical": true
+    },
+    {
+      "path": "configs/splits/IN71820.json",
+      "initial_local_crlf_sha256": "22458786aeacbd93c8a2c9807b6db6c18cf9dfe0b64e3eebd18d319c11c39795",
+      "canonical_git_lf_sha256": "5a1c52a53524bda473ee8b4aa8ecbcbb44a8f46196b39b77961eebc65d11bd76",
+      "parsed_memberships_identical": true
+    },
+    {
+      "path": "configs/splits/SS316L45.json",
+      "initial_local_crlf_sha256": "a9576735e56170fa2bced67f9209080300860e2b771b9683d4450a48dc7aac99",
+      "canonical_git_lf_sha256": "722a180e1b617f8a9fffb39e99decb66ca015853cc4c71913304f82f85e6b8e6",
+      "parsed_memberships_identical": true
+    }
+  ]
+}

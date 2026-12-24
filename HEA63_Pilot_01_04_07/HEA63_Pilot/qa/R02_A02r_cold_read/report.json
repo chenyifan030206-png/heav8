@@ -1,0 +1,48 @@
+{
+  "case": "cold",
+  "samples": 395,
+  "max_dt_s": 0.00026116604949251096,
+  "end_s": 0.06,
+  "Pmin_W": 0.0,
+  "Pmax_W": 0.0,
+  "Ein_J": 0.0,
+  "net_nonlaser_J": 0.000853739303001778,
+  "deltaE_J": 0.00010670600696402466,
+  "residual_J": -0.0007470332960377534,
+  "correction_J": -0.10023832127719366,
+  "end_mm3": 1.1968822627622353,
+  "target_mm3": 1.19687499970703,
+  "MaxdomSS": [
+    500.01422423568584,
+    0.004883386459488774
+  ],
+  "MindomSS": [
+    444.8028996865374,
+    0.06
+  ],
+  "MaxdomA": [
+    500.0,
+    0.0
+  ],
+  "MindomA": [
+    293.3149441140908,
+    0.03298485338488309
+  ],
+  "MinrawA": [
+    293.312162306219,
+    0.033219902829426357
+  ],
+  "MaxrawA": [
+    500.7577011699543,
+    0.02311277671406611
+  ],
+  "added_to_physical_dissipation": 0.008817150122285749,
+  "flags": [
+    "MaxdomSS hot overshoot",
+    "MaxrawA hot overshoot"
+  ],
+  "status": "REJECT",
+  "job": "R02_A02r_cold_read",
+  "source": "d8788702f7d5931e5a43ff45591ba47fe98da3eb9830232a16003d90dd2713c4",
+  "reopened": true
+}

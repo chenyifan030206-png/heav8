@@ -1,0 +1,65 @@
+{
+  "status": "EXPLORATORY_NUMERIC_FAIL",
+  "gates": [
+    {
+      "gate": "G0",
+      "status": "PASS",
+      "evidence": "Audited core tables, 28 offline tests, clean reproduction PASS."
+    },
+    {
+      "gate": "G1",
+      "status": "FAIL",
+      "evidence": "Mean within-dataset relative MAE and group-subset gates evaluated at predeclared thresholds."
+    },
+    {
+      "gate": "G2",
+      "status": "FUNCTIONAL_UNPROVEN",
+      "evidence": "Best functional GP improvement vs independent-location GP is 0.86%. Geometry proxy only."
+    },
+    {
+      "gate": "G3",
+      "status": "FAIL",
+      "evidence": "Finite-pool replay. Entropy plus variance compared with the matched random and maximin policies."
+    }
+  ],
+  "G1_comparisons": {
+    "HEA25/M6/F1": {
+      "primary": -0.05714198233907647,
+      "repeat_median": -0.06421678945234839,
+      "complete_repeats": 5,
+      "threshold": 0.1
+    },
+    "HEA25/M6/F2": {
+      "primary": 0.023113804561155443,
+      "repeat_median": -0.08969140159567274,
+      "complete_repeats": 5,
+      "threshold": 0.05
+    },
+    "HEA16/M6/F1": {
+      "primary": -0.810726393598714,
+      "repeat_median": -0.5671222485552294,
+      "complete_repeats": 5,
+      "threshold": 0.05
+    }
+  },
+  "G1_learning": {
+    "8": {
+      "gain": -0.06089660292547609,
+      "matched_target_folds": 200,
+      "expected": 200
+    },
+    "10": {
+      "gain": -0.024313505328671714,
+      "matched_target_folds": 200,
+      "expected": 200
+    }
+  },
+  "G2_gain": 0.008587601365746211,
+  "G3_active": {
+    "entropy_vs_random_median_gain": -0.01483253633622561,
+    "entropy_vs_maximin_median_gain": -0.007000665439951925,
+    "both_joint_classes": true,
+    "matched_replays": 100
+  },
+  "complete_pooled_comparisons": 1822
+}

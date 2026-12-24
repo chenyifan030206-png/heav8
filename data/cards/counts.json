@@ -1,0 +1,42 @@
+{
+  "HEA25": {
+    "rows": 25,
+    "distinct_conditions": 25,
+    "condition_groups": 25,
+    "coupons": null,
+    "duplicate_recipe_rows": 0
+  },
+  "HEA16": {
+    "rows": 16,
+    "distinct_conditions": 16,
+    "condition_groups": 16,
+    "coupons": null,
+    "duplicate_recipe_rows": 0
+  },
+  "IN71820": {
+    "rows": 20,
+    "distinct_conditions": 20,
+    "condition_groups": 20,
+    "coupons": null,
+    "duplicate_recipe_rows": 0
+  },
+  "SS316L45": {
+    "rows": 45,
+    "distinct_conditions": 45,
+    "condition_groups": 45,
+    "coupons": null,
+    "duplicate_recipe_rows": 0
+  },
+  "Ti64": {
+    "rows": 125,
+    "distinct_conditions": 125,
+    "condition_groups": 125,
+    "coupons": null,
+    "duplicate_recipe_rows": 0
+  },
+  "HEA8_LOCAL": {
+    "rows": 0,
+    "distinct_conditions": 0,
+    "condition_groups": 0
+  }
+}

@@ -1,0 +1,11 @@
+C:\Users\user\Desktop\科研小论文\heav8\HEA63_Pilot_01_04_07\HEA63_Pilot\.venv\Lib\site-packages\pydantic_settings\sources\utils.py:51: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(  # noqa: B028  (called from many sources at differing depths, so no stacklevel is correct)
+Processing request of type ListToolsRequest
+Processing request of type CallToolRequest
+{'project': 'C:\\Users\\user\\Desktop\\科研小论文\\heav8\\HEA63_Pilot_01_04_07\\HEA63_Pilot', 'compiler': ['D:\\Program Files\\COMSOL\\COMSOL63\\Multiphysics\\bin\\win64\\comsolcompile.exe'], 'batch': ['D:\\Program Files\\COMSOL\\COMSOL63\\Multiphysics\\bin\\win64\\comsolbatch.exe'], 'found': True, 'busy': False, 'free_GiB': 324.16}
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+R02_A01_info batch
+Processing request of type CallToolRequest
+R02_A01_info needs_validation

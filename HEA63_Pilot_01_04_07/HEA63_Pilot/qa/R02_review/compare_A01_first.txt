@@ -1,0 +1,32 @@
+order REJECT 292.48636 293.07569 287.72013 1810.18837 1692.36282 2145.56466 0.0021124099857550032
+time REJECT 292.27914 292.95605 287.15633 1811.97653 1695.6828 2189.35557 0.0006446638067659853
+local REJECT 293.15 293.15 288.99912 1810.68705 1694.01333 2177.83452 0.0006179894595514073
+full REJECT 293.15 293.15 289.0278 1667.76037 1592.44583 2113.76299 0.0006016046771789742
+zero SHORT_CHECK_ONLY 293.15 293.15 293.15 293.15 293.15 293.15 7.440226491953604e-13
+cold REJECT 444.79814 293.31624 293.31338 500.01391 500.0 500.57872 -0.000805828714401836
+onset REJECT 293.15 293.15 288.99912 951.46164 880.14819 951.46164 0.0004975008286443241
+time MaxdomSS vs local K 1.28949 fraction of local rise 0.00085
+time MaxdomA vs local K 1.66947 fraction of local rise 0.001192
+time MaxrawA vs local K 11.52105 fraction of local rise 0.006113
+full MaxdomSS vs local K -142.92668 fraction of local rise 0.094183
+full MaxdomA vs local K -101.56749 fraction of local rise 0.072503
+full MaxrawA vs local K -64.07153 fraction of local rise 0.033996
+{
+  "status": "HOLD",
+  "notes": [
+    "local rejected",
+    "half absent",
+    "band absent",
+    "fine absent",
+    "cold rejected",
+    "coldhalf absent",
+    "delta absent",
+    "narrow absent",
+    "wide absent",
+    "local readback required",
+    "half readback required",
+    "cold readback required",
+    "zero readback required"
+  ],
+  "formal_queue": false
+}

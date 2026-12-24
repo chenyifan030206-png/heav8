@@ -1,0 +1,5 @@
+
+TotalVisibleMemorySize FreePhysicalMemory
+---------------------- ------------------
+              66865632           37751408
+

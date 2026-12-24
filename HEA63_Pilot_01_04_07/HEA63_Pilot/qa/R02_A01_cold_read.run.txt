@@ -1,0 +1,84 @@
+R02_A01_cold_read 654d7090b00ef39f8a3747d920db9fa0838e0e2c6d76f1e0c487a9a65d03ae6a
+C:\Users\user\Desktop\科研小论文\heav8\HEA63_Pilot_01_04_07\HEA63_Pilot\.venv\Lib\site-packages\pydantic_settings\sources\utils.py:51: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(  # noqa: B028  (called from many sources at differing depths, so no stacklevel is correct)
+Processing request of type ListToolsRequest
+Processing request of type CallToolRequest
+{'project': 'C:\\Users\\user\\Desktop\\科研小论文\\heav8\\HEA63_Pilot_01_04_07\\HEA63_Pilot', 'compiler': ['D:\\Program Files\\COMSOL\\COMSOL63\\Multiphysics\\bin\\win64\\comsolcompile.exe'], 'batch': ['D:\\Program Files\\COMSOL\\COMSOL63\\Multiphysics\\bin\\win64\\comsolbatch.exe'], 'found': True, 'busy': False, 'free_GiB': 323.19}
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+R02_A01_cold_read batch
+Processing request of type CallToolRequest
+R02_A01_cold_read batch
+Processing request of type CallToolRequest
+R02_A01_cold_read batch
+Processing request of type CallToolRequest
+R02_A01_cold_read batch
+Processing request of type CallToolRequest
+R02_A01_cold_read batch
+Processing request of type CallToolRequest
+R02_A01_cold_read batch
+Processing request of type CallToolRequest
+R02_A01_cold_read batch
+Processing request of type CallToolRequest
+R02_A01_cold_read batch
+Processing request of type CallToolRequest
+R02_A01_cold_read batch
+Processing request of type CallToolRequest
+R02_A01_cold_read batch
+Processing request of type CallToolRequest
+R02_A01_cold_read batch
+Processing request of type CallToolRequest
+R02_A01_cold_read batch
+Processing request of type CallToolRequest
+R02_A01_cold_read batch
+Processing request of type CallToolRequest
+R02_A01_cold_read needs_validation
+{
+  "case": "cold",
+  "samples": 350,
+  "max_dt_s": 0.0002611907431807744,
+  "end_s": 0.06,
+  "Pmin_W": 0.0,
+  "Pmax_W": 0.0,
+  "Ein_J": 0.0,
+  "net_nonlaser_J": 0.000853761680390459,
+  "deltaE_J": 4.7932965988622955e-05,
+  "residual_J": -0.000805828714401836,
+  "correction_J": -0.1002264899810957,
+  "end_mm3": 1.1968822627622353,
+  "target_mm3": 1.19687499970703,
+  "MaxdomSS": [
+    500.0139100885195,
+    0.004898338100809881
+  ],
+  "MindomSS": [
+    444.7981363705682,
+    0.06
+  ],
+  "MaxdomA": [
+    500.0,
+    0.0
+  ],
+  "MindomA": [
+    293.31624232183935,
+    0.03246956295106679
+  ],
+  "MinrawA": [
+    293.3133770290866,
+    0.03270453348887532
+  ],
+  "MaxrawA": [
+    500.578724351058,
+    0.021190977136257116
+  ],
+  "added_to_physical_dissipation": 0.008670628868269937,
+  "flags": [
+    "MaxdomSS hot overshoot",
+    "MaxrawA hot overshoot"
+  ],
+  "status": "REJECT",
+  "job": "R02_A01_cold_read",
+  "source": "654d7090b00ef39f8a3747d920db9fa0838e0e2c6d76f1e0c487a9a65d03ae6a",
+  "reopened": true
+}

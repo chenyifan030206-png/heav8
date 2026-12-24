@@ -1,0 +1,8 @@
+.venv/
+*.class*
+*.mph*
+*.tmp
+__pycache__/
+*.recovery/
+*.lock
+*.status

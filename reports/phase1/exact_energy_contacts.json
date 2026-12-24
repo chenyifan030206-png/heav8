@@ -1,0 +1,185 @@
+{
+  "HEA25": {
+    "matched_line_energy_groups": [],
+    "feed_coordinate": "rpm s/mm"
+  },
+  "HEA16": {
+    "matched_line_energy_groups": [],
+    "feed_coordinate": "g/mm"
+  },
+  "IN71820": {
+    "matched_line_energy_groups": [
+      {
+        "line_energy_J_mm": 52.5,
+        "tracks": [
+          {
+            "track": "IN718-01",
+            "power_W": 700.0,
+            "speed_mm_s": 13.333333333333334,
+            "per_length": 0.00375
+          },
+          {
+            "track": "IN718-11",
+            "power_W": 700.0,
+            "speed_mm_s": 13.333333333333334,
+            "per_length": 0.0075
+          }
+        ]
+      },
+      {
+        "line_energy_J_mm": 46.666666666666664,
+        "tracks": [
+          {
+            "track": "IN718-02",
+            "power_W": 700.0,
+            "speed_mm_s": 15.0,
+            "per_length": 0.0033333333333333335
+          },
+          {
+            "track": "IN718-12",
+            "power_W": 700.0,
+            "speed_mm_s": 15.0,
+            "per_length": 0.006666666666666667
+          }
+        ]
+      },
+      {
+        "line_energy_J_mm": 42.0,
+        "tracks": [
+          {
+            "track": "IN718-03",
+            "power_W": 700.0,
+            "speed_mm_s": 16.666666666666668,
+            "per_length": 0.003
+          },
+          {
+            "track": "IN718-13",
+            "power_W": 700.0,
+            "speed_mm_s": 16.666666666666668,
+            "per_length": 0.006
+          }
+        ]
+      },
+      {
+        "line_energy_J_mm": 38.18181818181818,
+        "tracks": [
+          {
+            "track": "IN718-04",
+            "power_W": 700.0,
+            "speed_mm_s": 18.333333333333332,
+            "per_length": 0.0027272727272727275
+          },
+          {
+            "track": "IN718-14",
+            "power_W": 700.0,
+            "speed_mm_s": 18.333333333333332,
+            "per_length": 0.005454545454545455
+          }
+        ]
+      },
+      {
+        "line_energy_J_mm": 35.0,
+        "tracks": [
+          {
+            "track": "IN718-05",
+            "power_W": 700.0,
+            "speed_mm_s": 20.0,
+            "per_length": 0.0025
+          },
+          {
+            "track": "IN718-15",
+            "power_W": 700.0,
+            "speed_mm_s": 20.0,
+            "per_length": 0.005
+          }
+        ]
+      },
+      {
+        "line_energy_J_mm": 60.0,
+        "tracks": [
+          {
+            "track": "IN718-06",
+            "power_W": 1000.0,
+            "speed_mm_s": 16.666666666666668,
+            "per_length": 0.003
+          },
+          {
+            "track": "IN718-16",
+            "power_W": 1000.0,
+            "speed_mm_s": 16.666666666666668,
+            "per_length": 0.006
+          }
+        ]
+      },
+      {
+        "line_energy_J_mm": 54.54545454545455,
+        "tracks": [
+          {
+            "track": "IN718-07",
+            "power_W": 1000.0,
+            "speed_mm_s": 18.333333333333332,
+            "per_length": 0.0027272727272727275
+          },
+          {
+            "track": "IN718-17",
+            "power_W": 1000.0,
+            "speed_mm_s": 18.333333333333332,
+            "per_length": 0.005454545454545455
+          }
+        ]
+      },
+      {
+        "line_energy_J_mm": 50.0,
+        "tracks": [
+          {
+            "track": "IN718-08",
+            "power_W": 1000.0,
+            "speed_mm_s": 20.0,
+            "per_length": 0.0025
+          },
+          {
+            "track": "IN718-18",
+            "power_W": 1000.0,
+            "speed_mm_s": 20.0,
+            "per_length": 0.005
+          }
+        ]
+      },
+      {
+        "line_energy_J_mm": 46.15384615384615,
+        "tracks": [
+          {
+            "track": "IN718-09",
+            "power_W": 1000.0,
+            "speed_mm_s": 21.666666666666668,
+            "per_length": 0.002307692307692308
+          },
+          {
+            "track": "IN718-19",
+            "power_W": 1000.0,
+            "speed_mm_s": 21.666666666666668,
+            "per_length": 0.004615384615384616
+          }
+        ]
+      },
+      {
+        "line_energy_J_mm": 42.857142857142854,
+        "tracks": [
+          {
+            "track": "IN718-10",
+            "power_W": 1000.0,
+            "speed_mm_s": 23.333333333333332,
+            "per_length": 0.002142857142857143
+          },
+          {
+            "track": "IN718-20",
+            "power_W": 1000.0,
+            "speed_mm_s": 23.333333333333332,
+            "per_length": 0.004285714285714286
+          }
+        ]
+      }
+    ],
+    "feed_coordinate": "g/mm"
+  }
+}

@@ -1,0 +1,150 @@
+  // Diagnostic-only. Exactly one active track (or dark gap) per window.
+  static final double[][] WIN={@WINS@};
+  static final boolean SLICE=@SLICE@;
+  static void hxPath(Model m){
+    var c=m.component("comp1");c.variable().create("pathA");var v=c.variable("pathA");
+    v.set("xcPilot","hxX+hxDX*(t-hxStart)/(hxEnd-hxStart)");
+    v.set("ycPilot","hxY+hxDY*(t-hxStart)/(hxEnd-hxStart)");
+    v.set("powerPilot","hxPower");
+    v.set("qPilot","2*pEta*powerPilot/(pi*pRadius^2)*exp(-2*((x-xcPilot)^2+(y-ycPilot)^2)/pRadius^2)");
+  }
+  static void assign(Model m,int track){
+    double[] r=TRACK[Math.max(0,track)];
+    for(int j=0;j<2;j++){
+      m.param().set(j==0?"hxX":"hxY",num(r[4+j],"mm"));
+      m.param().set(j==0?"hxDX":"hxDY",num(r[6+j]-r[4+j],"mm"));
+    }
+    m.param().set("hxStart",num(r[2],"s"));m.param().set("hxEnd",num(r[3],"s"));
+    m.param().set("hxLayer",track<0?"0":Integer.toString((int)r[0]));
+    m.param().set("hxPower",num(track<0?0:r[8],"W"));
+  }
+  static void hxFace(Model m){
+    var c=m.component("comp1");var v=c.variable("pathA");
+    v.set("rpB","hxStart+if(hxLayer==2,abs(y-hxY),abs(x-hxX))/(5[mm/s])");
+    v.set("rpLo","max(hxStart,rpB-pWidth/(10[mm/s]))");
+    v.set("rpHi","min(hxEnd,rpB+pWidth/(10[mm/s]))");
+    v.set("rpU","min(1,max(0,(t-rpLo)/max(1e-10[s],rpHi-rpLo)))");
+    v.set("rpG","rpU^2*(3-2*rpU)");
+    v.set("rpF","rpG/(rpG+0.01)");
+    v.set("rpDen","laginterp(1,rpF)");
+    v.set("rpDX","if(rpDen>0,laginterp(1,x*rpF)/rpDen-x,0[m])");
+    v.set("rpDY","if(rpDen>0,laginterp(1,y*rpF)/rpDen-y,0[m])");
+    v.set("hxCross","if(hxLayer==2,abs(x-hxX),abs(y-hxY))");
+    for(int l=1;l<=3;l++){
+      String tag="hxFace"+l;
+      v.set("hxMask"+l,"if((hxLayer=="+l+")&&(hxCross<1[mm]),exposeP"+l+",0)");
+      c.common().create(tag,"WeakContribution");var a=c.common(tag);
+      a.selection().geom("geom1",2);a.selection().named("faceZ"+l);
+      a.set("weakExpression","hxMask"+l+"*qPilot*(rpDX*test(dtang(T,x))+rpDY*test(dtang(T,y)))");
+    }
+    for(String tag:new String[]{"lumpdomSS","lumpdomA","diagFeed","rDiffdomSS","rDiffdomA","hxFace1","hxFace2","hxFace3"}){
+      c.common(tag).set("integrationOrder","2");
+      if(!"2".equals(c.common(tag).getString("integrationOrder")))throw new IllegalStateException("quad "+tag);
+    }
+  }
+  static void auditWindow(Model m,int track){
+    extrema(m);
+    for(String k:new String[]{"Min","Max"}){
+      var z=m.result().numerical();String tag=k+"rawA";z.create(tag,k+"Volume");
+      var n=m.result().numerical(tag);n.selection().named("domA");n.set("expr",new String[]{"T"});n.set("unit",new String[]{"K"});
+      System.out.println(tag+" "+java.util.Arrays.toString(n.getReal()[0]));
+    }
+    for(String k:new String[]{"MaxdomSS","MindomSS","MaxdomA","MindomA","MinrawA","MaxrawA"})
+      for(double x:m.result().numerical(k).getReal()[0])if(!(x>=293.14&&x<=2900))throw new IllegalStateException(k+" bounds "+x);
+    integral(m,"steel","domSS","rhoSS*ss_hRel(T)","J");
+    integral(m,"stored","domA","rhoA*bCPilot*a_hRel(T)","J");
+    integral(m,"active","domA","gBirth","mm^3");
+    integral(m,"fixW","bottomContact","-qFixPilot","W");
+    for(int l=0;l<6;l++){
+      String sel=l<4?"faceZ"+l:(l==4?"plateSides":"sideSteps");
+      String w=l<4?"exposeP"+l:(l==4?"1":"wallG");
+      integral(m,"loss"+l,sel,"-("+w+")*qEnvPilot","W");
+      if(l<4)integral(m,"beam"+l,sel,w+"*qPilot","W");
+    }
+    if(track>=0){
+      int l=(int)TRACK[track][0];
+      var a=m.result().numerical();a.create("orph","IntSurface");var o=m.result().numerical("orph");
+      o.selection().named("faceZ"+l);o.set("expr",new String[]{"hxMask"+l+"*qPilot*if(rpDen>0,0,1)"});
+      o.set("intorder",2);o.set("unit",new String[]{"W"});
+      for(double v:o.getReal()[0])if(!(Math.abs(v)<1e-8))throw new IllegalStateException("unsupported load");
+    }
+    for(String sel:new String[]{"domSS","domA"}){
+      String k=sel.equals("domSS")?"ss_k(T)":"bkPilot*a_k(T)";
+      integral(m,"diff"+sel,sel,k+"*rGraphD","W*K");
+      integral(m,"phys"+sel,sel,k+"*(Tx^2+Ty^2+Tz^2)","W*K");
+    }
+  }
+  static final double[] envelope=new double[161*51];
+  static void samples(Model m,double stop){
+    double[][] p={{0,0,0,0,0,0,0,0,0,0,0,-11.610730956830903,-11.610730956830903,0,0,0},
+      {-7,-7,-7,-7,-7,-7,0,0,0,0,0,-7.7704460576135475,-7.7704460576135475,0,0,0},
+      {-.1,-.25,-.5,-1,1,1.99,-.1,-.5,1,3,5,2.,1.9999,-1,-2,-4.9}};
+    double[][][] a=interp(m,"mini",p,"T","if(z<=0[mm],1,gBirth)","x/1[mm]","y/1[mm]","z/1[mm]");
+    for(int j=0;j<p[0].length;j++)for(int b=0;b<2;b++){
+      double[] row=new double[a[0].length];
+      for(int i=0;i<row.length;i++){
+        for(int d=0;d<3;d++)if(!(Math.abs(p[d][j]-a[2+d][i][j])<1e-5))throw new IllegalStateException("point location");
+        row[i]=a[b][i][j];
+      }
+      System.out.println((b==0?"px":"gx")+j+" "+java.util.Arrays.toString(row));
+    }
+    if(!SLICE)return;
+    // Time maximum on the substrate mid-section. Bound peak memory to a few lines at a time.
+    for(int b=0;b<161;b+=8){
+      int len=Math.min(8,161-b);
+      double[][] pts=new double[3][len*51];
+      for(int i=0;i<len*51;i++){pts[1][i]=(b+i/51-80)*.1;pts[2][i]=-(i%51)*.1;}
+      double[][] data=interp(m,"slice",pts,"T")[0];
+      for(int i=0;i<pts[0].length;i++){
+        double pk=0;for(double[] row:data)pk=Math.max(pk,row[i]);
+        if(!(pk>=293.14&&pk<=2900))throw new IllegalStateException("section");
+        int ix=b*51+i;envelope[ix]=Math.max(pk,envelope[ix]);
+      }
+      m.result().numerical().remove("slice");
+    }
+    System.out.println("SAMPLED "+envelope.length);
+    if(stop==WIN[WIN.length-1][1])for(int j=0;j<envelope.length;j++)System.out.println("CUT "+(j/51)+" "+(j%51)+" "+envelope[j]);
+    for(int l=1;l<=2;l++)if(Math.abs(stop-TRACK[l==1?8:20][2])<1e-8){
+      for(int n:new int[]{40,80}){
+        double[][] pts=new double[3][n*n];
+        for(int j=0;j<n*n;j++){pts[0][j]=-2+4.*(j%n+.5)/n;pts[1][j]=-2+4.*(j/n+.5)/n;pts[2][j]=2*l;}
+        var data=interp(m,"top"+n,pts,"T")[0];
+        System.out.println("TOP "+l+" "+n+" "+java.util.Arrays.stream(data[data.length-1]).average().getAsDouble());
+      }
+    }
+  }
+  static long tick=System.nanoTime();
+  static void clock(String label){
+    long now=System.nanoTime();System.out.println("TIMER "+label+" "+((now-tick)*1e-9));tick=now;
+  }
+  public static void main(String[] args)throws Exception{
+    Model m=ModelUtil.create("Pilot");geometry(m);
+    m.component("comp1").physics().create("ht","HeatTransfer","geom1");
+    pInstall(m);assign(m,0);hxPath(m);pBirth(m);bind(m);
+    physics(m);m.param().set("rBand","5[K]");repair(m);hxFace(m);clock("build");
+    grid(m,@CORE@,@INTER@);clock("mesh");
+    for(int i=0;i<WIN.length;i++){
+      double[] w=WIN[i];int tr=(int)w[2];String list=w[0]+" "+w[1],cap=num(w[3],"s");
+      System.out.println("HX "+i+" "+w[0]+" "+w[1]+" "+tr+" "+w[3]);
+      if(i==0)solve(m,list,cap);
+      else{
+        var sol=m.sol("sol1");
+        if(i>1)m.sol().remove("previous");
+        sol.copySolution("previous");
+        if(tr!=(int)WIN[i-1][2])assign(m,tr);
+        var v=sol.feature("v1");v.set("initmethod","sol");v.set("initsol","previous");v.set("solnum","last");
+        var t=sol.feature("t1");t.set("tlist",list);t.set("maxstepexpressionbdf",cap);
+        sol.runAll();
+        System.out.println("TIMES "+java.util.Arrays.toString(sol.getPVals()));
+      }
+      clock("solve");double[] times=m.sol("sol1").getPVals();
+      if(Math.abs(times[0]-w[0])>1e-8||Math.abs(times[times.length-1]-w[1])>1e-8)throw new IllegalStateException("window");
+      for(int j=1;j<times.length;j++)if(!(times[j]>times[j-1]&&times[j]-times[j-1]<=w[3]+1e-9))throw new IllegalStateException("dt");
+      auditWindow(m,tr);clock("audit");samples(m,w[1]);clock("sample");
+      for(String tag:m.result().numerical().tags())m.result().numerical().remove(tag);
+      if(i==WIN.length-1)m.save("result.mph");
+      else if(tr>=0&&Math.abs(w[1]-TRACK[tr][3])<1e-8&&(tr==0||tr==7||tr==19||tr==27))m.save("end"+(tr+1)+".mph");
+      clock("save");System.out.println("ENDHX "+i);
+    }
+  }
+}

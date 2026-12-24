@@ -1,0 +1,18 @@
+{
+  "HEA25": {
+    "status": "NOT_APPLICABLE",
+    "details": "Missing sourced columns: rho_g_mm3, feed_g_s, A_add_mm2"
+  },
+  "HEA16": {
+    "status": "NOT_APPLICABLE",
+    "details": "Missing sourced columns: rho_g_mm3, A_add_mm2"
+  },
+  "IN71820": {
+    "status": "NOT_APPLICABLE",
+    "details": "Missing sourced columns: rho_g_mm3"
+  },
+  "SS316L45": {
+    "status": "NOT_APPLICABLE",
+    "details": "Missing sourced columns: rho_g_mm3, feed_g_s"
+  }
+}

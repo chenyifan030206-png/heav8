@@ -1,0 +1,30 @@
+{
+  "stage": "travel",
+  "options": {
+    "window": 0.24
+  },
+  "sha": "9888e4e8ca3dd32bd6d6b9d9bcde5289cdfbda3236466c1c5613633f189f7bdb",
+  "windows": [
+    [
+      0.0,
+      0.06,
+      0,
+      0.0005
+    ],
+    [
+      0.06,
+      0.27,
+      0,
+      0.0005
+    ],
+    [
+      0.27,
+      0.48,
+      0,
+      0.0005
+    ]
+  ],
+  "status": "OFFLINE_ONLY",
+  "javac_s": 1.2540282999398187,
+  "returncode": 0
+}

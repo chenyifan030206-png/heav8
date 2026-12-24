@@ -1,0 +1,6 @@
+material,property,value_or_file,unit,Tmin_K,Tmax_K,basis,source,source_location,version,method,uncertainty,grade,sha256
+A,rho,A/nominal/A_rho.txt,kg/m3,293.15,2900,at%,v7 XRD,A/audit/composition.csv,VC4,FCC lattice 3.59919594 Angstrom,3 percent stress,DERIVED,inputs/LOCK.sha256
+A,cpApp and hRel and fL,A/nominal,J/kg/K and J/kg and 1,293.15,2900,at%,pycalphad,archive/A63/source/ni.tdb,mc_ni_v2.034,FCC and LIQUID,outside database bounds,CALPHAD,inputs/LOCK.sha256
+A,k,A/nominal/A_k.txt,W/m/K,293.15,2900,at%,10.3390/cryst13111567,Fig7a and high T assumptions,A63,analog and extrapolation,25 percent stress,ASSUMED,inputs/LOCK.sha256
+SS316L,rho,7904,kg/m3,293.15,2900,reference volume,NIST SRM1155a,docs/MODEL.md,R1,fixed density,specimen not measured,REFERENCE,constant
+SS316L,thermal,SS316L,SI,293.15,2900,reference,NIST SRM1155a and Aperam,docs/MODEL.md,R1-R3,interpolation and effective heat capacity,grade mismatch possible,REFERENCE,inputs/LOCK.sha256

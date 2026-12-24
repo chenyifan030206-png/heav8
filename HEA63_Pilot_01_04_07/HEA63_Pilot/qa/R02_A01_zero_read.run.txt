@@ -1,0 +1,65 @@
+R02_A01_zero_read 85426711fde2deb52869fb99649f326ce31f0c26a42751ea6cdc5d6ff2d0fed5
+C:\Users\user\Desktop\科研小论文\heav8\HEA63_Pilot_01_04_07\HEA63_Pilot\.venv\Lib\site-packages\pydantic_settings\sources\utils.py:51: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(  # noqa: B028  (called from many sources at differing depths, so no stacklevel is correct)
+Processing request of type ListToolsRequest
+Processing request of type CallToolRequest
+{'project': 'C:\\Users\\user\\Desktop\\科研小论文\\heav8\\HEA63_Pilot_01_04_07\\HEA63_Pilot', 'compiler': ['D:\\Program Files\\COMSOL\\COMSOL63\\Multiphysics\\bin\\win64\\comsolcompile.exe'], 'batch': ['D:\\Program Files\\COMSOL\\COMSOL63\\Multiphysics\\bin\\win64\\comsolbatch.exe'], 'found': True, 'busy': False, 'free_GiB': 323.28}
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+R02_A01_zero_read batch
+Processing request of type CallToolRequest
+R02_A01_zero_read batch
+Processing request of type CallToolRequest
+R02_A01_zero_read batch
+Processing request of type CallToolRequest
+R02_A01_zero_read batch
+Processing request of type CallToolRequest
+R02_A01_zero_read batch
+Processing request of type CallToolRequest
+R02_A01_zero_read needs_validation
+{
+  "case": "zero",
+  "samples": 128,
+  "max_dt_s": 0.0005000000000000004,
+  "end_s": 0.06,
+  "Pmin_W": 0.0,
+  "Pmax_W": 0.0,
+  "Ein_J": 0.0,
+  "net_nonlaser_J": -7.219466059487241e-13,
+  "deltaE_J": 2.20760432466362e-14,
+  "residual_J": 7.440226491953604e-13,
+  "correction_J": -4.522204001847311e-17,
+  "end_mm3": 1.1968822627622353,
+  "target_mm3": 1.19687499970703,
+  "MaxdomSS": [
+    293.15000000000106,
+    0.0
+  ],
+  "MindomSS": [
+    293.14999999999685,
+    0.0
+  ],
+  "MaxdomA": [
+    293.15000000000066,
+    0.00301
+  ],
+  "MindomA": [
+    293.1499999999989,
+    0.006510000000000002
+  ],
+  "MinrawA": [
+    293.14999999999617,
+    0.0
+  ],
+  "MaxrawA": [
+    293.15000000000106,
+    0.0
+  ],
+  "added_to_physical_dissipation": null,
+  "flags": [],
+  "status": "SHORT_CHECK_ONLY",
+  "job": "R02_A01_zero_read",
+  "source": "85426711fde2deb52869fb99649f326ce31f0c26a42751ea6cdc5d6ff2d0fed5",
+  "reopened": true
+}

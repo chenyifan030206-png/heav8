@@ -1,0 +1,66 @@
+R02_A01_match 93b451800219951667fe77c23e0c12a3d587d85e74d798316470ab2c941220ae
+C:\Users\user\Desktop\科研小论文\heav8\HEA63_Pilot_01_04_07\HEA63_Pilot\.venv\Lib\site-packages\pydantic_settings\sources\utils.py:51: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(  # noqa: B028  (called from many sources at differing depths, so no stacklevel is correct)
+Processing request of type ListToolsRequest
+Processing request of type CallToolRequest
+{'project': 'C:\\Users\\user\\Desktop\\科研小论文\\heav8\\HEA63_Pilot_01_04_07\\HEA63_Pilot', 'compiler': ['D:\\Program Files\\COMSOL\\COMSOL63\\Multiphysics\\bin\\win64\\comsolcompile.exe'], 'batch': ['D:\\Program Files\\COMSOL\\COMSOL63\\Multiphysics\\bin\\win64\\comsolbatch.exe'], 'found': True, 'busy': False, 'free_GiB': 323.56}
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+R02_A01_match batch
+Processing request of type CallToolRequest
+R02_A01_match batch
+Processing request of type CallToolRequest
+R02_A01_match batch
+Processing request of type CallToolRequest
+R02_A01_match batch
+Processing request of type CallToolRequest
+R02_A01_match batch
+Processing request of type CallToolRequest
+R02_A01_match needs_validation
+{
+  "case": "match",
+  "samples": 56,
+  "max_dt_s": 0.00011519999999999998,
+  "end_s": 0.004,
+  "Pmin_W": 576.0000000000072,
+  "Pmax_W": 576.0000000000144,
+  "Ein_J": 2.3040000000000425,
+  "net_nonlaser_J": -0.00019721945650678658,
+  "deltaE_J": 2.302656181914577,
+  "residual_J": -0.0011465986289587171,
+  "correction_J": -0.001201035791943027,
+  "end_mm3": 0.011590385117367163,
+  "target_mm3": 0.011594999929038934,
+  "MaxdomSS": [
+    951.4528107566732,
+    0.004
+  ],
+  "MindomSS": [
+    293.14999999999685,
+    0.0
+  ],
+  "MaxdomA": [
+    880.1448840642445,
+    0.004
+  ],
+  "MindomA": [
+    293.15,
+    0.0
+  ],
+  "MinrawA": [
+    293.14999999999617,
+    0.0
+  ],
+  "MaxrawA": [
+    951.4528107566732,
+    0.004
+  ],
+  "relative": 0.0004976556549299895,
+  "added_to_physical_dissipation": 0.08488249263944386,
+  "flags": [],
+  "status": "SHORT_CHECK_ONLY",
+  "job": "R02_A01_match",
+  "source": "93b451800219951667fe77c23e0c12a3d587d85e74d798316470ab2c941220ae",
+  "reopened": false
+}

@@ -1,0 +1,16 @@
+{
+  "stage": "io",
+  "options": {},
+  "sha": "b451f7928412b0d4220e2e6000bffc4e8deff8e3ea7579b66739fc412949e9a6",
+  "windows": [
+    [
+      0.0,
+      0.06,
+      0,
+      0.0005
+    ]
+  ],
+  "status": "OFFLINE_ONLY",
+  "javac_s": 1.1870126000139862,
+  "returncode": 0
+}

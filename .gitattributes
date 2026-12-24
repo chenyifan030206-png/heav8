@@ -1,0 +1,5 @@
+*.csv text eol=lf
+*.json text eol=lf
+reports/phase1/**/*.md text eol=lf
+reports/phase1/**/*.svg text eol=lf
+reports/phase1/**/*.xml text eol=lf

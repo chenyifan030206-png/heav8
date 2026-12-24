@@ -1,0 +1,51 @@
+{
+  "preflight": {
+    "properties": {},
+    "title": "preflightArguments",
+    "type": "object"
+  },
+  "inspect_job": {
+    "properties": {
+      "job": {
+        "title": "Job",
+        "type": "string"
+      }
+    },
+    "required": [
+      "job"
+    ],
+    "title": "inspect_jobArguments",
+    "type": "object"
+  },
+  "submit": {
+    "properties": {
+      "job": {
+        "title": "Job",
+        "type": "string"
+      },
+      "sha256": {
+        "title": "Sha256",
+        "type": "string"
+      }
+    },
+    "required": [
+      "job",
+      "sha256"
+    ],
+    "title": "submitArguments",
+    "type": "object"
+  },
+  "status": {
+    "properties": {
+      "job": {
+        "title": "Job",
+        "type": "string"
+      }
+    },
+    "required": [
+      "job"
+    ],
+    "title": "statusArguments",
+    "type": "object"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "stage": "split",
+  "options": {},
+  "sha": "f4b8a9623dd087502b78d1943916da49fe5d51b10ec289cb75a2d9532f02ba51",
+  "windows": [
+    [
+      0.0,
+      0.03,
+      0,
+      0.0005
+    ],
+    [
+      0.03,
+      0.06,
+      0,
+      0.0005
+    ]
+  ],
+  "status": "OFFLINE_ONLY",
+  "javac_s": 1.2228586999699473,
+  "returncode": 0
+}

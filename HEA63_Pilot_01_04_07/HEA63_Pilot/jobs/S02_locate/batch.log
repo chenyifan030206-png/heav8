@@ -1,0 +1,12 @@
+*******************************************
+***COMSOL 6.3.0.290 progress output file***
+*******************************************
+Thu Dec 24 12:34:27 CST 2026
+COMSOL Multiphysics 6.3 (开发版本: 290) 在批处理模式下启动
+正在运行: C:\Users\user\Desktop\科研小论文\heav8\HEA63_Pilot_01_04_07\HEA63_Pilot\jobs\S02_locate\Build.class
+类运行时: 56 s.
+正在保存模型: C:\Users\user\Desktop\科研小论文\heav8\HEA63_Pilot_01_04_07\HEA63_Pilot\jobs\S02_locate\Build_Read.mph
+保存时间: 0 s.
+总时间: 57 s.
+---------- 当前进度: 100 % - 完成
+Memory: 1338/1342 1411/1417

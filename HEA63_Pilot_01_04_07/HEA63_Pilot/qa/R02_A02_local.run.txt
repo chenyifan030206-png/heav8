@@ -1,0 +1,100 @@
+R02_A02_local abeed30b2d0f1ae6deb915e3cc9da5126971d49a105f48425920e2289fb4b65e
+C:\Users\user\Desktop\科研小论文\heav8\HEA63_Pilot_01_04_07\HEA63_Pilot\.venv\Lib\site-packages\pydantic_settings\sources\utils.py:51: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(  # noqa: B028  (called from many sources at differing depths, so no stacklevel is correct)
+Processing request of type ListToolsRequest
+Processing request of type CallToolRequest
+{'project': 'C:\\Users\\user\\Desktop\\科研小论文\\heav8\\HEA63_Pilot_01_04_07\\HEA63_Pilot', 'compiler': ['D:\\Program Files\\COMSOL\\COMSOL63\\Multiphysics\\bin\\win64\\comsolcompile.exe'], 'batch': ['D:\\Program Files\\COMSOL\\COMSOL63\\Multiphysics\\bin\\win64\\comsolbatch.exe'], 'found': True, 'busy': False, 'free_GiB': 322.95}
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+R02_A02_local batch
+Processing request of type CallToolRequest
+R02_A02_local batch
+Processing request of type CallToolRequest
+R02_A02_local batch
+Processing request of type CallToolRequest
+R02_A02_local batch
+Processing request of type CallToolRequest
+R02_A02_local batch
+Processing request of type CallToolRequest
+R02_A02_local batch
+Processing request of type CallToolRequest
+R02_A02_local batch
+Processing request of type CallToolRequest
+R02_A02_local batch
+Processing request of type CallToolRequest
+R02_A02_local batch
+Processing request of type CallToolRequest
+R02_A02_local batch
+Processing request of type CallToolRequest
+R02_A02_local batch
+Processing request of type CallToolRequest
+R02_A02_local batch
+Processing request of type CallToolRequest
+R02_A02_local batch
+Processing request of type CallToolRequest
+R02_A02_local batch
+Processing request of type CallToolRequest
+R02_A02_local batch
+Processing request of type CallToolRequest
+R02_A02_local batch
+Processing request of type CallToolRequest
+R02_A02_local batch
+Processing request of type CallToolRequest
+R02_A02_local batch
+Processing request of type CallToolRequest
+R02_A02_local batch
+Processing request of type CallToolRequest
+R02_A02_local batch
+Processing request of type CallToolRequest
+R02_A02_local batch
+Processing request of type CallToolRequest
+R02_A02_local batch
+Processing request of type CallToolRequest
+R02_A02_local needs_validation
+{
+  "case": "local",
+  "samples": 354,
+  "max_dt_s": 0.00038173981759997283,
+  "end_s": 0.06,
+  "Pmin_W": 575.9999999999905,
+  "Pmax_W": 576.0000000000144,
+  "Ein_J": 34.560000000000215,
+  "net_nonlaser_J": -0.04036960758057396,
+  "deltaE_J": 34.50105459516486,
+  "residual_J": -0.01857579725478331,
+  "correction_J": -1.3268991047273866,
+  "end_mm3": 1.1968822627622353,
+  "target_mm3": 1.19687499970703,
+  "MaxdomSS": [
+    1810.362789652343,
+    0.06
+  ],
+  "MindomSS": [
+    293.14999999999685,
+    0.0
+  ],
+  "MaxdomA": [
+    1695.2851658947222,
+    0.05582044013860595
+  ],
+  "MindomA": [
+    293.15,
+    0.0
+  ],
+  "MinrawA": [
+    293.14999999999617,
+    0.0
+  ],
+  "MaxrawA": [
+    2493.240038606554,
+    0.009312271499578653
+  ],
+  "relative": 0.0005374941335296063,
+  "added_to_physical_dissipation": 0.007520810541994705,
+  "flags": [],
+  "status": "SHORT_CHECK_ONLY",
+  "job": "R02_A02_local",
+  "source": "abeed30b2d0f1ae6deb915e3cc9da5126971d49a105f48425920e2289fb4b65e",
+  "reopened": false
+}

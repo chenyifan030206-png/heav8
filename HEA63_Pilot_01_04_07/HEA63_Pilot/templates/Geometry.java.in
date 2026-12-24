@@ -1,0 +1,56 @@
+import com.comsol.model.*;
+import com.comsol.model.util.*;
+// GEOMETRY_ONLY: preview geometry, paths and activation variables.
+// Copy to Pilot.java.in; implement the explicitly listed parts against the local 6.3 API.
+public class Build {
+  /*PILOT_EMBED*/
+  static void block(Model m,String tag,double x,double y,double z,double l,double w,double h){
+    m.component("comp1").geom("geom1").create(tag,"Block");
+    m.component("comp1").geom("geom1").feature(tag).set("size",new double[]{l,w,h});
+    m.component("comp1").geom("geom1").feature(tag).set("pos",new double[]{x,y,z});
+    m.component("comp1").geom("geom1").feature(tag).set("selresult",true);
+  }
+  static void geometry(Model m){
+    m.component().create("comp1",true);
+    m.component("comp1").geom().create("geom1",3);
+    m.component("comp1").geom("geom1").lengthUnit("mm");
+    block(m,"plate",-100,-100,-5,200,200,5);
+    for(int j=0;j<TRACK.length;j++){
+      double[] t=TRACK[j];
+      boolean mid=t[0]==2;
+      block(m,"tr"+(j<9?"0":"")+(j+1),mid?t[4]-1:-12,mid?-8:t[5]-1,2*(t[0]-1),mid?2:24,mid?16:2,2);
+    }
+    // Add partition operations for local mesh refinement here.
+    m.component("comp1").geom("geom1").run();
+  }
+  static String num(double v,String u){return "("+Double.toString(v)+"["+u+"])";}
+  static void path(Model m){
+    m.component("comp1").variable().create("pathA");
+    String x="0[mm]",y="0[mm]",p="0[W]";
+    for(int j=TRACK.length-1;j>=0;j--){
+      double[] r=TRACK[j];String t0=num(r[2],"s"),t1=num(r[3],"s");
+      String u="((t-"+t0+")/("+t1+"-"+t0+"))";
+      String q="if((t>="+t0+")&&(t<"+t1+"),";
+      x=q+num(r[4],"mm")+"+"+u+"*"+num(r[6]-r[4],"mm")+","+x+")";
+      y=q+num(r[5],"mm")+"+"+u+"*"+num(r[7]-r[5],"mm")+","+y+")";
+      p=q+num(r[8],"W")+","+p+")";
+    }
+    m.component("comp1").variable("pathA").set("xcPilot",x);
+    m.component("comp1").variable("pathA").set("ycPilot",y);
+    m.component("comp1").variable("pathA").set("powerPilot",p);
+    m.component("comp1").variable("pathA").set("qPilot","2*pEta*powerPilot/(pi*pRadius^2)*exp(-2*((x-xcPilot)^2+(y-ycPilot)^2)/pRadius^2)");
+  }
+  public static void main(String[] args) throws Exception {
+    Model m=ModelUtil.create("Pilot");
+    geometry(m);
+    m.component("comp1").physics().create("ht","HeatTransfer","geom1");
+    pInstall(m);
+    path(m);
+    pBirth(m);
+    m.component("comp1").material("matSS").selection().named("geom1_plate_dom");
+    m.component("comp1").material("matA").selection().set(new int[]{});
+    // Preview only. Bind matA to the union of 28 track domains in the pilot template.
+    System.out.println("GEOMETRY_ONLY "+RUN_ID+" TRACKS="+TRACK.length);
+    m.save("result.mph");
+  }
+}

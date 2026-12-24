@@ -1,0 +1,25 @@
+import com.comsol.model.*;
+import com.comsol.model.util.*;
+public class Build {
+  /*PILOT_EMBED*/
+  public static void main(String[] args) throws Exception {
+    Model m=ModelUtil.create("A63material");
+    m.component().create("comp1",true);
+    m.component("comp1").geom().create("geom1",3);
+    m.component("comp1").geom("geom1").create("demo","Block");
+    m.component("comp1").geom("geom1").feature("demo").set("size",new String[]{"0.001","0.001","0.001"});
+    m.component("comp1").geom("geom1").run();
+    m.component("comp1").physics().create("ht","HeatTransfer","geom1");
+    pInstall(m);
+    m.component("comp1").material("matSS").selection().set(new int[]{});
+    m.component("comp1").material("matA").selection().all();
+    for(String name : new String[]{"a_fL","a_k","a_hRel","a_cpApp","ss_fL","ss_k","ss_cpApp"}) {
+      for(int temp : new int[]{300,1000,1670,1700,1750,1800,2000}) {
+        m.param().set("testval",name+"("+temp+"[K])");
+        System.out.println("MAT_READ "+name+" "+temp+" "+m.param().evaluate("testval"));
+      }
+    }
+    System.out.println("RUN="+RUN_ID+" MATERIAL="+MATERIAL_SHA+" rhoA="+m.param().evaluate("rhoA"));
+    m.save("result.mph");
+  }
+}

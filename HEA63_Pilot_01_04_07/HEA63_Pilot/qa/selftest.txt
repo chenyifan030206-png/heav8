@@ -1,0 +1,2 @@
+INPUTS_OK | 11 A cases, 66 A tables, 5 SS tables, 84 tracks, 33 base + 6 checks | max H readback error J/kg 1.7415964975953102e-05
+TESTS_OK | 7 control paths; Java input fragments for 39 rows. No 6.3 compile or solver.

@@ -3,7 +3,7 @@ import csv,json
 p=Path('qa/R02_review')
 def rows(f):
     return list(csv.DictReader((p/(f+'.csv')).open()))
-def tag(r):return r['job'].replace('R02_A01_','')
+def tag(r):return r['job'].replace('R02_A01_','').replace('R02_A02_','A02_')
 def n(x,d=5,m=1):return f'{float(x)*m:.{d}f}' if x not in ('',None,'NA') else '—'
 out=[]
 def line(s=''):out.append(s)

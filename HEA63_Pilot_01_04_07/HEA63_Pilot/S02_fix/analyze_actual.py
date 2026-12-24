@@ -87,10 +87,10 @@ for p in sorted(Path('jobs').glob('R02_*')):
 save('ledger',alljobs);save('heat',heat);save('peaks',peak);save('reopen',reopened);save('entries',entries)
 aligned=[]
 for j,d in hist.items():
-    for key in ['time','local','cold']:
-        other='R02_A01_'+key
+    for key in ['time','local','cold','zero','onset']:
+        other=('R02_A02_' if j.startswith('R02_A02_') and key=='local' and j!='R02_A02_local' else 'R02_A01_')+key
         if other not in hist or other==j:continue
-        if ('cold' in j)!=(key=='cold') or 'zero' in j:continue
+        if ('cold' in j)!=(key=='cold') or ('zero' in j)!=(key=='zero'):continue
         for k in ['entry'+str(i) for i in range(6)]+['MaxdomSS','MaxdomA','MinrawA']:
             mx,ma,end=compare(d,hist[other],k)
             aligned.append(dict(job=j,reference=other,quantity=k,max_abs_K=mx,time_mean_abs_K=ma,end_diff_K=end))

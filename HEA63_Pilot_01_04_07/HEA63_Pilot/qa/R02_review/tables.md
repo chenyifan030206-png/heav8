@@ -66,7 +66,11 @@
 | [zero](../jobs/R02_A01_zero/) | SHORT_CHECK_ONLY | 19650 | 0.1839 | 128 | 500.000 | 0/0 | 78/168 | 63614e6bcd3f |
 | [zero_read](../jobs/R02_A01_zero_read/) | SHORT_CHECK_ONLY | — | — | — | — | — | —/82 | 85426711fde2 |
 | [A02_cold](../jobs/R02_A02_cold/) | REJECT | 19650 | 0.1839 | 395 | 261.166 | 0/0 | 106/348 | 59898acb625a |
+| [A02_cold_read](../jobs/R02_A02_cold_read/) | error | — | — | — | — | — | —/— | d8788702f7d5 |
 | [A02_local](../jobs/R02_A02_local/) | SHORT_CHECK_ONLY | 19650 | 0.1839 | 354 | 381.740 | 0/0 | 122/338 | abeed30b2d0f |
+| [A02_local_read](../jobs/R02_A02_local_read/) | SHORT_CHECK_ONLY | — | — | — | — | — | —/209 | ef3a2009c4dd |
 | [A02_zero](../jobs/R02_A02_zero/) | SHORT_CHECK_ONLY | 19650 | 0.1839 | 128 | 500.000 | 0/0 | 46/136 | ce68b5ffc23a |
+| [A02_zero_read](../jobs/R02_A02_zero_read/) | SHORT_CHECK_ONLY | — | — | — | — | — | —/82 | 5b7d5fca650b |
+| [R02_A02r_cold_read](../jobs/R02_A02r_cold_read/) | REJECT | — | — | — | — | — | —/224 | d8788702f7d5 |
 
-各项[逐次能量和步长](../qa/R02_review/heat.csv)、[入口热史摘要](../qa/R02_review/entries.csv)、[同时间对齐差值](../qa/R02_review/aligned.csv)以及各任务 qa/R02_A01_任务名 目录中的 history.csv、probe_history.csv、extrema.csv 和 report.json 可独立复核。
+各项[逐次能量和步长](../qa/R02_review/heat.csv)、[入口热史摘要](../qa/R02_review/entries.csv)、[同时间对齐差值](../qa/R02_review/aligned.csv)以及各任务 qa/R02_前缀_任务名 目录中的 history.csv、probe_history.csv、extrema.csv 和 report.json 可独立复核。

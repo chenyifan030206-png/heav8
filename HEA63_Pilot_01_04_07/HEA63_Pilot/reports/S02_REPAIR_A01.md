@@ -1,6 +1,6 @@
 # S02 首道入口温度下冲修复与复核 · A01 与 A02
 
-**HOLD · S02 未完成。** A02 已消除 60 ms 开光窗口内的下冲，但原始 A 峰值变化超过预警。未启动 S03、正式工况或整道验证。
+**HOLD · S02 未完成。** A02 已消除 60 ms 开光窗口内的下冲，但热板关光试验中基板和整个 A 域最高温分别达到 500.01422 和 500.75770 K，超过 500.01 K 限值。开光原始 A 峰值变化亦超过预警。未启动 S03、正式工况或整道验证。
 
 ## 原解的节点证据
 
@@ -93,6 +93,20 @@ zero 与 cold 在 local 和 full 拒收后仅用来隔离问题，未进入正�
 ![开光下冲与关光超温对照](S02_A02.png)
 
 依据修复包 AGENTS 第 5 条，cold 拒收后停止推进。coldhalf、half、band、fine、delta、narrow、wide、extend 均未执行。当前无法评价半步残差差异、时间或空间收敛、出生宽度和虚拟材料参数敏感性。cold 实际最大步长为 261.17 µs，仅 1 步超过 250 µs，未来名义减半上限未必有效。
+
+## 复开、失败记录与放行判断
+
+A01、A02 均对 local、zero 和 cold 执行 loadCopy，删除副本的数值节点后重算导出，另存 MPH。[六组核对](../qa/R02_review/reopen.csv)确认以下三项逐字节一致，包括 15 点探针热史、带坐标极值和全时序数据。复开重现了原来的拒收，不能把导出一致当作物理验收通过。
+
+- A02 cold 第一次复开生成 Build.class 后，Windows 拒绝用 state.tmp 替换 state.json，导致状态停留在 compile。工作进程退出，无批处理和 MPH。[异常回执](../qa/R02_review/cold_read_error.json)与原任务均保留。停止过期轮询后，[重试脚本](../S02_fix/retry_read.py)准备时先遇到路径对象缺少 read_bytes、随后旧 JSONL 已存在，两次均未提交。修正新目录及回执路径映射后，R02_A02r_cold_read 使用完全相同的 Java 和原父模型重试。没有改桥、原回执或验收函数。
+- [A01 比较](../qa/R02_review/compare_A01.txt)和 [A02 比较](../qa/R02_review/compare_A02.txt)均为 HOLD。比较器将复开仍带数值拒收的结果列为 readback required，也不会将独立重试号或别的前缀自动合并。A02 对 time 的比较另用 A01 实测数据计算。
+- 原 29 个任务保留，原 52 份 MPH、包中 34 个清单文件逐项通过 SHA-256。新任务有 11 次瞬态求解、2 次旧解或弱式诊断、6 次成功复开导出及 1 次执行错误。完成求解的日志无失败步。MPH 存在本机各任务目录，GitHub 同步源代码、回执、日志、数据、校验值和报告。
+
+## 下一轮建议（尚未执行）
+
+1. 优先对 cold 两个超温节点和开光 z = 2 mm 的原始 A 峰值点重构邻域，按域侧分别导出激活支撑、导热、出生项、边界通量和离散储热残量。核查未激活邻道及层间共享节点的耦合。
+2. 同网格分开检查储热对角项、出生修正和边扩散的积分阶次。用关光等温和冷热梯度先判定常数保持及上下界，再审查开光原始 A 峰值偏差。不得放大耗散掩盖峰温变化。
+3. 解决拒收后再按包顺序做半步、单因素和延长窗口。若实际最大步长未明显下降，用新编号再按实际步长减半。现在不建议进入 4.8 s。将来需单独扩展沿道网格、锁定首道右端左极限，复核时间与空间收敛、2764.8 J 和 96 mm³。短窗结果不能用于正式熔深判断或实物校准。
 ## 数值结果
 温度单位为 K，每个极值后括号内为首次记录的时刻（ms）。原始 A 包括未出生域。各极值三维坐标见[极值坐标与时刻](../qa/R02_review/peaks.csv)。
 
@@ -161,7 +175,11 @@ zero 与 cold 在 local 和 full 拒收后仅用来隔离问题，未进入正�
 | [zero](../jobs/R02_A01_zero/) | SHORT_CHECK_ONLY | 19650 | 0.1839 | 128 | 500.000 | 0/0 | 78/168 | 63614e6bcd3f |
 | [zero_read](../jobs/R02_A01_zero_read/) | SHORT_CHECK_ONLY | — | — | — | — | — | —/82 | 85426711fde2 |
 | [A02_cold](../jobs/R02_A02_cold/) | REJECT | 19650 | 0.1839 | 395 | 261.166 | 0/0 | 106/348 | 59898acb625a |
+| [A02_cold_read](../jobs/R02_A02_cold_read/) | error | — | — | — | — | — | —/— | d8788702f7d5 |
 | [A02_local](../jobs/R02_A02_local/) | SHORT_CHECK_ONLY | 19650 | 0.1839 | 354 | 381.740 | 0/0 | 122/338 | abeed30b2d0f |
+| [A02_local_read](../jobs/R02_A02_local_read/) | SHORT_CHECK_ONLY | — | — | — | — | — | —/209 | ef3a2009c4dd |
 | [A02_zero](../jobs/R02_A02_zero/) | SHORT_CHECK_ONLY | 19650 | 0.1839 | 128 | 500.000 | 0/0 | 46/136 | ce68b5ffc23a |
+| [A02_zero_read](../jobs/R02_A02_zero_read/) | SHORT_CHECK_ONLY | — | — | — | — | — | —/82 | 5b7d5fca650b |
+| [R02_A02r_cold_read](../jobs/R02_A02r_cold_read/) | REJECT | — | — | — | — | — | —/224 | d8788702f7d5 |
 
-各项[逐次能量和步长](../qa/R02_review/heat.csv)、[入口热史摘要](../qa/R02_review/entries.csv)、[同时间对齐差值](../qa/R02_review/aligned.csv)以及各任务 qa/R02_A01_任务名 目录中的 history.csv、probe_history.csv、extrema.csv 和 report.json 可独立复核。
+各项[逐次能量和步长](../qa/R02_review/heat.csv)、[入口热史摘要](../qa/R02_review/entries.csv)、[同时间对齐差值](../qa/R02_review/aligned.csv)以及各任务 qa/R02_前缀_任务名 目录中的 history.csv、probe_history.csv、extrema.csv 和 report.json 可独立复核。

@@ -44,6 +44,7 @@ for p in sorted(Path('jobs').glob('R02_*')):
     j=p.name;q=base/j
     if not (p/'state.json').exists():continue
     st=json.loads((p/'state.json').read_text())
+    if j=='R02_A02_cold_read' and (p/'state.tmp').exists():st=json.loads((p/'state.tmp').read_text())
     if st['state'] not in ('needs_validation','failed','missing_mph','error'):continue
     src=sha(p/'Build.java'); assert src==st['sha256']==(p/'submitted.sha256').read_text().strip()
     log=(p/'batch.log').read_text(errors='replace') if (p/'batch.log').exists() else ''
@@ -55,19 +56,19 @@ for p in sorted(Path('jobs').glob('R02_*')):
     out=[l.split() for l in log.splitlines() if re.match(r'^\s*\d+\s+\S+\s+\S+\s+out\s+',l)]
     if out:print(j,'last',out[-1][:10])
     r=json.loads((q/'report.json').read_text()) if (q/'report.json').exists() else {}
-    alljobs.append(dict(job=j,status=r.get('status',st['state']),flags='|'.join(r.get('flags',[])),source=src,mph=sha(mph) if mph.exists() else '',mesh=h,tets=n,same_mesh=h==old[0],dof=val('自由度数：(\\d+)'),quality=val('最小单元质量：([0-9.]+)'),solve_s=val('求解时间：([0-9.]+) s'),batch_s=val('总时间: ([0-9.]+) s'),Tfail=out[-1][8] if out else '',NLfail=out[-1][9] if out else '',batch_sha=sha(p/'batch.log') if log else '',console_sha=sha(p/'console.log')))
+    alljobs.append(dict(job=j,status=r.get('status',st['state']),flags='|'.join(r.get('flags',[st.get('error','')])),source=src,mph=sha(mph) if mph.exists() else '',mesh=h,tets=n,same_mesh=h==old[0],dof=val('自由度数：(\\d+)'),quality=val('最小单元质量：([0-9.]+)'),solve_s=val('求解时间：([0-9.]+) s'),batch_s=val('总时间: ([0-9.]+) s'),Tfail=out[-1][8] if out else '',NLfail=out[-1][9] if out else '',batch_sha=sha(p/'batch.log') if log else '',console_sha=sha(p/'console.log')))
     if not r:continue
     assert '6.3.0.290' in log
     if j.endswith('_read'):
         for f in ['probe_history.csv','extrema.csv','history.csv']:
-            a,b=read(base/j[:-5]/f),read(q/f)
+            a,b=read(base/j[:-5].replace('A02r_', 'A02_')/f),read(q/f)
             assert len(a)==len(b)
             delta={}
             for x,y in zip(a,b):
                 for k in x:
                     if x[k]==y[k]:continue
                     delta[k]=max(delta.get(k,0),abs(float(x[k])-float(y[k])))
-            reopened.append(dict(job=j,file=f,count=len(a),max_diffs=json.dumps(delta),byte_equal=sha(base/j[:-5]/f)==sha(q/f)))
+            reopened.append(dict(job=j,file=f,count=len(a),max_diffs=json.dumps(delta),byte_equal=sha(base/j[:-5].replace('A02r_', 'A02_')/f)==sha(q/f)))
         continue
     d=history(q);hist[j]=d;t=d['TIMES'];dt=[b-a for a,b in zip(t,t[1:])]
     z={k:r.get(k) for k in 'job samples max_dt_s Pmin_W Pmax_W Ein_J net_nonlaser_J deltaE_J residual_J relative correction_J end_mm3 target_mm3 added_to_physical_dissipation'.split()}
@@ -95,4 +96,5 @@ for j,d in hist.items():
             mx,ma,end=compare(d,hist[other],k)
             aligned.append(dict(job=j,reference=other,quantity=k,max_abs_K=mx,time_mean_abs_K=ma,end_diff_K=end))
 save('aligned',aligned)
+
 

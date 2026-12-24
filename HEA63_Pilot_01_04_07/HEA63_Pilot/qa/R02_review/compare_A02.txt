@@ -1,0 +1,21 @@
+local SHORT_CHECK_ONLY 293.15 293.15 293.15 1810.36279 1695.28517 2493.24004 0.0005374941335296063
+zero SHORT_CHECK_ONLY 293.15 293.15 293.15 293.15 293.15 293.15 7.44787987011584e-13
+cold REJECT 444.8029 293.31494 293.31216 500.01422 500.0 500.7577 -0.0007470332960377534
+{
+  "status": "HOLD",
+  "notes": [
+    "order absent",
+    "time absent",
+    "half absent",
+    "band absent",
+    "fine absent",
+    "cold rejected",
+    "coldhalf absent",
+    "delta absent",
+    "narrow absent",
+    "wide absent",
+    "half readback required",
+    "cold readback required"
+  ],
+  "formal_queue": false
+}

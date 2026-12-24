@@ -1,0 +1,74 @@
+R02_A02_cold_read d8788702f7d5931e5a43ff45591ba47fe98da3eb9830232a16003d90dd2713c4
+C:\Users\user\Desktop\科研小论文\heav8\HEA63_Pilot_01_04_07\HEA63_Pilot\.venv\Lib\site-packages\pydantic_settings\sources\utils.py:51: IncompleteFieldDefinitionWarning: Field 'lifespan' has an incomplete definition: its annotation contains an unresolved forward reference, so settings sources may fail to correctly resolve its value. Call `model_rebuild()` on the model where the field is defined, once all the referenced types are defined.
+  warnings.warn(  # noqa: B028  (called from many sources at differing depths, so no stacklevel is correct)
+Processing request of type ListToolsRequest
+Processing request of type CallToolRequest
+{'project': 'C:\\Users\\user\\Desktop\\科研小论文\\heav8\\HEA63_Pilot_01_04_07\\HEA63_Pilot', 'compiler': ['D:\\Program Files\\COMSOL\\COMSOL63\\Multiphysics\\bin\\win64\\comsolcompile.exe'], 'batch': ['D:\\Program Files\\COMSOL\\COMSOL63\\Multiphysics\\bin\\win64\\comsolbatch.exe'], 'found': True, 'busy': False, 'free_GiB': 321.74}
+Processing request of type CallToolRequest
+Processing request of type CallToolRequest
+Exception in thread Thread-1 (work):
+Traceback (most recent call last):
+  File "C:\Users\user\Desktop\科研小论文\heav8\HEA63_Pilot_01_04_07\HEA63_Pilot\bridge.py", line 51, in work
+    save(p,phase,sha256=sha)
+  File "C:\Users\user\Desktop\科研小论文\heav8\HEA63_Pilot_01_04_07\HEA63_Pilot\bridge.py", line 29, in save
+    f.replace(p/'state.json')
+  File "C:\Users\user\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py", line 1376, in replace
+    os.replace(self, target)
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\user\\Desktop\\科研小论文\\heav8\\HEA63_Pilot_01_04_07\\HEA63_Pilot\\jobs\\R02_A02_cold_read\\state.tmp' -> 'C:\\Users\\user\\Desktop\\科研小论文\\heav8\\HEA63_Pilot_01_04_07\\HEA63_Pilot\\jobs\\R02_A02_cold_read\\state.json'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "C:\Users\user\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\user\Desktop\科研小论文\heav8\HEA63_Pilot_01_04_07\HEA63_Pilot\bridge.py", line 61, in work
+    save(p,'error',error=str(exc),sha256=sha)
+  File "C:\Users\user\Desktop\科研小论文\heav8\HEA63_Pilot_01_04_07\HEA63_Pilot\bridge.py", line 29, in save
+    f.replace(p/'state.json')
+  File "C:\Users\user\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py", line 1376, in replace
+    os.replace(self, target)
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\user\\Desktop\\科研小论文\\heav8\\HEA63_Pilot_01_04_07\\HEA63_Pilot\\jobs\\R02_A02_cold_read\\state.tmp' -> 'C:\\Users\\user\\Desktop\\科研小论文\\heav8\\HEA63_Pilot_01_04_07\\HEA63_Pilot\\jobs\\R02_A02_cold_read\\state.json'
+Processing request of type CallToolRequest
+R02_A02_cold_read compile
+Processing request of type CallToolRequest
+R02_A02_cold_read compile
+Processing request of type CallToolRequest
+R02_A02_cold_read compile
+Processing request of type CallToolRequest
+R02_A02_cold_read compile
+Processing request of type CallToolRequest
+R02_A02_cold_read compile
+Processing request of type CallToolRequest
+R02_A02_cold_read compile
+Processing request of type CallToolRequest
+R02_A02_cold_read compile
+Processing request of type CallToolRequest
+R02_A02_cold_read compile
+Processing request of type CallToolRequest
+R02_A02_cold_read compile
+Processing request of type CallToolRequest
+R02_A02_cold_read compile
+Processing request of type CallToolRequest
+R02_A02_cold_read compile
+Processing request of type CallToolRequest
+R02_A02_cold_read compile
+Processing request of type CallToolRequest
+R02_A02_cold_read compile
+Processing request of type CallToolRequest
+R02_A02_cold_read compile
+Processing request of type CallToolRequest
+R02_A02_cold_read compile
+Processing request of type CallToolRequest
+R02_A02_cold_read compile
+Processing request of type CallToolRequest
+R02_A02_cold_read compile
+Processing request of type CallToolRequest
+R02_A02_cold_read compile
+Processing request of type CallToolRequest
+R02_A02_cold_read compile
+Processing request of type CallToolRequest
+R02_A02_cold_read compile
+Processing request of type CallToolRequest
+R02_A02_cold_read compile

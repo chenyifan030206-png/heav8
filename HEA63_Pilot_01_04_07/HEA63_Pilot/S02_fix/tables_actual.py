@@ -35,7 +35,8 @@ line('短窗审核标记沿用脚本输出。star 和 info 是只读诊断，nee
 table('任务 状态 自由度 最小质量 存储时刻数 最大步µs Tfail/NLfail 求解/批处理s 源码SHA前12位')
 for r in ledger:
     z=next((v for v in heat if tag(v)==tag(r)),{})
-    row('['+tag(r)+'](../jobs/'+r['job']+'/)',r['status'],r['dof'] or '—',r['quality'] or '—',z.get('samples','—'),n(z.get('max_dt_s'),3,1e6),(r['Tfail']+'/'+r['NLfail']) if r['Tfail'] else '—',(r['solve_s'] or '—')+'/'+r['batch_s'],r['source'][:12])
+    row('['+tag(r)+'](../jobs/'+r['job']+'/)',r['status'],r['dof'] or '—',r['quality'] or '—',z.get('samples','—'),n(z.get('max_dt_s'),3,1e6),(r['Tfail']+'/'+r['NLfail']) if r['Tfail'] else '—',(r['solve_s'] or '—')+'/'+(r['batch_s'] or '—'),r['source'][:12])
 line()
-line('各项[逐次能量和步长](../qa/R02_review/heat.csv)、[入口热史摘要](../qa/R02_review/entries.csv)、[同时间对齐差值](../qa/R02_review/aligned.csv)以及各任务 qa/R02_A01_任务名 目录中的 history.csv、probe_history.csv、extrema.csv 和 report.json 可独立复核。')
+line('各项[逐次能量和步长](../qa/R02_review/heat.csv)、[入口热史摘要](../qa/R02_review/entries.csv)、[同时间对齐差值](../qa/R02_review/aligned.csv)以及各任务 qa/R02_前缀_任务名 目录中的 history.csv、probe_history.csv、extrema.csv 和 report.json 可独立复核。')
 (p/'tables.md').write_text('\n'.join(out),encoding='utf8')
+

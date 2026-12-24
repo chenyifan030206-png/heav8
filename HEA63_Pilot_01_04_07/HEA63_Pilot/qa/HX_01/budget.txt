@@ -1,0 +1,4 @@
+A02 historical only 353 accepted steps 0.00016997167138810198 mean seconds per step simulated
+solve_s line_h 2.7111111111111112 one_laser_h 65.06666666666668 39_laser_days 105.73333333333335
+batch_s line_h 7.511111111111112 one_laser_h 180.2666666666667 39_laser_days 292.9333333333334
+NOT a runtime prediction. Excludes 80s waiting and 60s final cooling.

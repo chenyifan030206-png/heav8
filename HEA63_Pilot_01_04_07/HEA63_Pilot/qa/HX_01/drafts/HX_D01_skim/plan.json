@@ -1,0 +1,22 @@
+{
+  "stage": "skim",
+  "options": {},
+  "sha": "1564a0622f075718eb09063947b6db9aeca2cfbd3c7116a47df092818edd4219",
+  "windows": [
+    [
+      0.0,
+      0.06,
+      0,
+      0.0005
+    ],
+    [
+      0.06,
+      0.12,
+      0,
+      0.0005
+    ]
+  ],
+  "status": "OFFLINE_ONLY",
+  "javac_s": 1.196625899989158,
+  "returncode": 0
+}

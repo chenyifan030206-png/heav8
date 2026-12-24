@@ -1,0 +1,16 @@
+{
+  "stage": "meter",
+  "options": {},
+  "sha": "97cfb61488ca9ce1a415ef31884a82a8ebabc255037051f64a62ae7f623af6c9",
+  "windows": [
+    [
+      0,
+      0.06,
+      0,
+      0.0005
+    ]
+  ],
+  "status": "OFFLINE_ONLY",
+  "javac_s": 1.2861359000671655,
+  "returncode": 0
+}

@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "C:\Users\user\Desktop\科研小论文\heav8\HEA63_Pilot_01_04_07\HEA63_Pilot\qa\FV2_01\FV2\tools\check.py", line 74, in <module>
+    analyze(Path(b.base),Path(b.qa),b.prefix,Path(b.out))
+  File "C:\Users\user\Desktop\科研小论文\heav8\HEA63_Pilot_01_04_07\HEA63_Pilot\qa\FV2_01\FV2\tools\check.py", line 32, in analyze
+    if not ref.exists():raise FileNotFoundError(str(ref)+' missing. No surrogate substituted.')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: ..\..\R02_A03a_local missing. No surrogate substituted.

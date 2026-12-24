@@ -1,0 +1,38 @@
+SS316L_prior_k.txt 370 [293.15  15.  ] [2900.       41.6201]
+SS316L_prior_hRel.txt 370 [293.15   0.  ] [   2900.      2153682.88733]
+A_k.txt 945 [293.15  13.2 ] [2900.           47.17333333]
+A_hRel.txt 945 [293.15   0.  ] [   2900.     1989134.6249]
+R02_A02_cold extrema.csv 60472ac492a5dc5d3bbcab05f29f2ffa72c6f5d7dc711a8728d67cff00cd91ab True
+R02_A02_cold history.csv aad9b71fa34be8dc8c2c80c4d417c497cef9a3cc5c9f5b614ed549e4d7169fb8 True
+R02_A02_cold probe_history.csv f2dd2a32ef373767733be639aed0454d5b4548d3eddc7a9d29f2f002726ea66f True
+R02_A02_cold report.json 894321048e797bf1c5e163a43c1f4d50feb8dc5c137315ea779710f3ec7e0b9c True
+R02_A02_local extrema.csv 9c77dd8cb9d02e35505857313c4b6f5dd4359c43718f11122572cf1de5fbf560 True
+R02_A02_local history.csv d1639676ae22ae538b70db88982aae848c46e1b7ce41ec8180a08c1ee60fb795 True
+R02_A02_local probe_history.csv 389515c2217228f2868831eb7d0d6fc70927877ae4d12245d66a6ed3b9e69951 True
+R02_A02_local report.json 81b1a69131d0f0e3fa159d32a4ac356cab176460518d044ac5aa5d0e3abfe183 True
+R02_A02_local_read extrema.csv 9c77dd8cb9d02e35505857313c4b6f5dd4359c43718f11122572cf1de5fbf560 True
+R02_A02_local_read history.csv d1639676ae22ae538b70db88982aae848c46e1b7ce41ec8180a08c1ee60fb795 True
+R02_A02_local_read probe_history.csv 389515c2217228f2868831eb7d0d6fc70927877ae4d12245d66a6ed3b9e69951 True
+R02_A02_local_read report.json 0f20bcf993a2743ef086910b7b3e0c702cc4c54d5d9495e1187b4901942b8c9f True
+R02_A02_zero extrema.csv bafd4925751c902100c57de4414d459a94dadff2af13ffda6ebe17ab01bdfda0 True
+R02_A02_zero history.csv b94d55b20fc71904d376ff6273a78c99384e14083777594def1db23f1e98829d True
+R02_A02_zero probe_history.csv b53df5c8a9d454ce9279fc71be91984ddc6019b98f8c1d791dc4093b8b0d5857 True
+R02_A02_zero report.json de9ab7f1fd431fc026b973a7e7a3d6d2edbc76c92912cd6c829bf95b8b75914a True
+R02_A02_zero_read extrema.csv bafd4925751c902100c57de4414d459a94dadff2af13ffda6ebe17ab01bdfda0 True
+R02_A02_zero_read history.csv b94d55b20fc71904d376ff6273a78c99384e14083777594def1db23f1e98829d True
+R02_A02_zero_read probe_history.csv b53df5c8a9d454ce9279fc71be91984ddc6019b98f8c1d791dc4093b8b0d5857 True
+R02_A02_zero_read report.json 8d824d7d39d89b6c377c8e81a730e9f230338283502e6c60e5fc6a7ba3edbb5b True
+R02_A02r_cold_read extrema.csv 60472ac492a5dc5d3bbcab05f29f2ffa72c6f5d7dc711a8728d67cff00cd91ab True
+R02_A02r_cold_read history.csv aad9b71fa34be8dc8c2c80c4d417c497cef9a3cc5c9f5b614ed549e4d7169fb8 True
+R02_A02r_cold_read probe_history.csv f2dd2a32ef373767733be639aed0454d5b4548d3eddc7a9d29f2f002726ea66f True
+R02_A02r_cold_read report.json 2e8b9fe671313f122a6d4664af3455047d870592d5b35886965d4ebe66df8138 True
+local_8 601 0.0
+cold_8 601 0.0
+zero_8 601 0.0
+local_24 1201 0.0
+ACTUAL A02 CHECK
+     run  h_mm  V_mm3   Q1_W  steel_J   A_J  SS_ref_or_cell  A_ref_or_cell  step_us  A_bias_pct  SS_face   A_face  ss_mae  ss_rmse  ss_worst_end  max_balance_J
+ R02_A02   NaN  1.197 46.247   32.182 2.319        1810.363       1695.285      NaN         NaN      NaN      NaN     NaN      NaN           NaN            NaN
+local_24 0.083  1.197 46.245   32.358 2.166        1756.598       1609.078     50.0      -6.602 1881.461 1777.024  25.664   28.056        35.218            0.0
+ local_8 0.250  1.197 46.245   32.496 2.040        1602.798       1418.390    100.0     -12.063 1953.540 1779.932  47.734   50.373        53.785            0.0
+Comparison only. Never releases COMSOL or experimental gates.

@@ -1,0 +1,7 @@
+dt_err_s          6.634693e-13
+energy_err_J      5.109177e-08
+volume_err_mm3    1.400622e-10
+balance_J         5.117181e-08
+dtype: float64
+probe and summary match
+HX replication OK

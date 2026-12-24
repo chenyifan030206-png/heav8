@@ -1,0 +1,12 @@
+TEST PrescribedDeformation [analysisCaseDeactivated, analysisCaseEdited, deformingFrame, prescribedDeformation]
+TEST DeformingDomain [analysisCaseDeactivated, analysisCaseEdited, deformingFrame, smoothingType, stiffeningFactor, initialDeformation]
+TEST PrescribedMeshDisplacement [analysisCaseDeactivated, analysisCaseEdited, deformingFrame, coordinateSystem, prescribedMeshDisplacement, excludedEdges, excludedPoints, constraintType, constraintMethod, stabilizationFactor]
+VEL [AutomaticFromFrame, ZeroFixedWall, Manual]
+HT u_src [root.comp1.u, userdef, fromCommonDef]
+HT u null
+HT ug_src [root.comp1.u, userdef]
+HT ug null
+HT u_prime_src [root.comp1.spf.u_primex, userdef]
+HT u_prime null
+MAR [SurfaceTensionCoefficient, sigma, LibraryCoefficientLiquidGas, SpecifyContactAngle, thetac, surfaceE1, surfaceE2, Fluid_physics, Heat_physics, StudyStep]
+OK_FLOW_SETUP

@@ -1,0 +1,21 @@
+{
+  "order": "1",
+  "run_id": "B01_nominal_base",
+  "build": "01",
+  "case": "nominal",
+  "variant": "base",
+  "mesh": "M1",
+  "dt_on_s": "0.006",
+  "dt_wait_fast_s": "0.05",
+  "dt_wait_s": "0.25",
+  "wait12_s": "40",
+  "wait23_s": "40",
+  "start2_s": "78.4",
+  "start3_s": "156.8",
+  "eta": "0.32",
+  "hfix": "500",
+  "material_sha": "c6dc9c6f1110d5a1f569fc5440b0931d1b50ff7f3cd3c4dcc0904964fde0faaf",
+  "job": "S02_cold",
+  "template_sha": "ffec30ce8b806a4b328b8edd1cf9e645c89c44b8df5e5d3673aa4e7dff615700",
+  "java_sha": "bb1402c872f8b950655a9a4a22bbd913a715216d5decfaa177609b1bb4a9e1d5"
+}

@@ -71,7 +71,7 @@ public class Build {
     if(groups.get("domA").size()!=28)throw new IllegalStateException("track count");
     c.material("matSS").selection().named("domSS");
     c.material("matA").selection().named("domA");
-    c.physics("ht").prop("ShapeProperty").set("order_temperature",1);
+    c.physics("ht").prop("ShapeProperty").set("order_temperature",1); c.physics("ht").prop("ShapeProperty").set("boundaryFlux_temperature",false);
     c.physics("ht").feature("init1").set("Tinit","pInit");
   }
   static void grid(Model m,double core,double inter){
@@ -113,7 +113,7 @@ public class Build {
       c.common().create(tag,"WeakContribution");
       c.common(tag).selection().named(dom);
       String cap=dom.equals("domSS")?"rhoSS*ss_cpApp(T)":"rhoA*bCPilot*a_cpApp(T)";
-      c.common(tag).set("weakExpression",cap+"*(Tt*test(T)-laginterp(1,Tt*test(T)))");
+      c.common(tag).set("weakExpression",cap+"*(d(T,t)*test(T)-laginterp(1,d(T,t)*test(T)))");
     }
     h.create("feed","HeatSource",3);h.feature("feed").selection().named("domA");
     h.feature("feed").set("Q0","qAddPilot");
@@ -144,10 +144,14 @@ public class Build {
     var s=m.sol("sol1");var t=s.feature("t1");
     t.set("consistent","off");t.set("timemethod","bdf");t.set("maxorder",2);t.set("rtol",0.001);
     t.set("atolglobalmethod","unscaled");t.set("atolglobalvaluemethod","manual");t.set("atolglobal",0.05);
-    t.set("initialstepbdfactive",true);t.set("initialstepbdf",0.001);
+    t.set("initialstepbdfactive",true);t.set("initialstepbdf",0.00001);
     t.set("maxstepconstraintbdf","expr");t.set("maxstepexpressionbdf",cap);
     t.set("tstepsbdf","strict");t.set("tout","tsteps");
     System.out.println("SOLVER "+java.util.Arrays.toString(t.feature().tags()));
+    t.feature("fc1").set("maxiter",15);
+    t.feature("fc1").set("jtech","onevery");
+    t.feature("fc1").set("dtech","auto");
+    t.feature("d1").set("linsolver","pardiso");
     s.runAll();
     System.out.println("TIMES "+java.util.Arrays.toString(s.getPVals()));
   }

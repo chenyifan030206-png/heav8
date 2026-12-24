@@ -1,0 +1,3 @@
+{"project": "C:\\Users\\user\\Desktop\\\u79d1\u7814\u5c0f\u8bba\u6587\\heav8\\HEA63_Pilot_01_04_07\\HEA63_Pilot", "compiler": ["D:\\Program Files\\COMSOL\\COMSOL63\\Multiphysics\\bin\\win64\\comsolcompile.exe"], "batch": ["D:\\Program Files\\COMSOL\\COMSOL63\\Multiphysics\\bin\\win64\\comsolbatch.exe"], "found": true, "busy": false, "free_GiB": 326.22}
+{"job": "S02_diag", "sha256": "4eba8f2f58f1e5f9e0d8bc7bf96a60e135a90292ec6138b0fde16f84d75d17d3", "files": ["Build.java"], "state": ""}
+{"job": "S02_diag", "state": "submitted"}

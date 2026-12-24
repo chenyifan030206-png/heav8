@@ -1,4 +1,10 @@
 job,file,count,max_diffs,byte_equal
+R02_A01_cold_read,probe_history.csv,5250,{},True
+R02_A01_cold_read,extrema.csv,2100,{},True
+R02_A01_cold_read,history.csv,350,{},True
 R02_A01_local_read,probe_history.csv,4515,{},True
 R02_A01_local_read,extrema.csv,1806,{},True
 R02_A01_local_read,history.csv,301,{},True
+R02_A01_zero_read,probe_history.csv,1920,{},True
+R02_A01_zero_read,extrema.csv,768,{},True
+R02_A01_zero_read,history.csv,128,{},True

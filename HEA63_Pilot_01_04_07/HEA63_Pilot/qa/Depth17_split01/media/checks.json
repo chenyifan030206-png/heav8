@@ -1,0 +1,15 @@
+{
+  "mph": "27807367d53d689ef072f77ba8ee40b4719c6dc38b6a9e5dfa6069e399545c18",
+  "steps": 354,
+  "nodes": 19650,
+  "tets": 101661,
+  "max_abs_error_K": {
+    "MaxdomSS": 4.547473508864641e-13,
+    "MindomSS": 0.0,
+    "MaxrawA": 4.547473508864641e-13,
+    "MinrawA": 0.0,
+    "entry": 1.3642420526593924e-12,
+    "probes": 1.1368683772161603e-13
+  },
+  "peak_position_mm_error": 1.7763568394002505e-15
+}

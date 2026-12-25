@@ -1,0 +1,3 @@
+BOUNDARIES 4 2 3 1
+CHECK_MESH 1450 first layer mm 0.04999999999999886
+SOLVER [dDef, aDef, se1, d1, d2, d3, i1, i2]

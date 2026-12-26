@@ -15,7 +15,7 @@
  String mw="",tw="-kL*nz*test(kL)-1[mm]*test(dtang(kL,z))";
  for(int i=0;i<3;i++){
    String q=vel[i],a=co[i],xi=axes[i],wt="Bliq*test("+a+")";
-   String acc="bdf("+q+",1)";
+   String acc="d("+q+",TIME)";
    for(int j=0;j<3;j++){
      String xj=axes[j],r=vel[j],grad="(Bliq*test("+a+xj+")+d(Bliq,"+xj+")*test("+a+"))";
      acc+="+("+r+"-d("+xj+",TIME))*d("+q+","+xj+")";

@@ -64,7 +64,7 @@ def run(name):
                     R=C.transpose(0,2,1)@P
                     def f(i):return np.einsum('ij,ijk->ik',a[i,m],R)
                     assert ((f(3)-1675)*sign>=-1e-8).all() and np.allclose(R.sum(1),1)
-                    B=support(name,f(10),f(11),f(2),f(3),tm)
+                    B=support(name,f(10),f(11),f(2),f(3),tm,f(8))
                     vel2=1e4*B**2*(f(13)**2+f(14)**2+f(15)**2)
                     if sign>0:q[j]+=W@(vel2@w)
                     else:maxcold=max(maxcold,vel2.max(initial=0)**.5)

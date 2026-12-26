@@ -65,9 +65,9 @@ X,Y=np.meshgrid(np.linspace(-1.8,2.7,630),np.linspace(1.65,-1.65,462))
 tlim=100*math.ceil(max(on.Tmax_K.max(),off.Tmax_K.max())/100)
 def velmap(i):
     x,y,z,T,u,v,w,fl,A,p,xx,yy,zz=U[:13,i];s=t[i]
-    ax,ay,az,tx,ty,tz,tt=interpolate2(x,y,top,X,np.abs(Y),[*U[13:16,i],xx,yy,z,T])
-    ff=phase(a,tx,ty,tz,tt,s)
-    uu,vv,ww=.1*support(a,tx,ty,tz,tt,s)*np.stack([ax,ay,az])
+    ax,ay,az,tx,ty,tz,tt,ta=interpolate2(x,y,top,X,np.abs(Y),[*U[13:16,i],xx,yy,z,T,A])
+    ff=phase(a,tx,ty,tz,tt,s,ta)
+    uu,vv,ww=.1*support(a,tx,ty,tz,tt,s,ta)*np.stack([ax,ay,az])
     vv*=np.sign(Y);sp=1000*np.sqrt(uu**2+vv**2+ww**2)
     return uu,vv,ww,ff,sp
 surfmax=np.array([velmap(i)[-1].max() for i in range(len(t))])

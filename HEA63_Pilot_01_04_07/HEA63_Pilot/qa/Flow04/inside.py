@@ -9,14 +9,14 @@ def audit(job):
     rows=[]
     for i,s in enumerate(t):
         x,y,z,T,u,v,w,f,A,p,X,Y,Z=U[:13,i]
-        lerr=abs(phase(job,X,Y,z,T,s)-f).max()
+        lerr=abs(phase(job,X,Y,z,T,s,A)-f).max()
         verr=abs(evaluate(job,U,i,s,lambda a:a)-U[4:7,i].T).max()
         assert lerr<1e-7 and verr<1e-7,(i,lerr,verr)
         idx=tet[(T[tet].max(1)>1675)]
         cut=T[idx].min(1)<1675
         def at(a):return a[idx]@Q
         temp=at(T);S=temp<=1675
-        fl=phase(job,at(X),at(Y),at(z),temp,s)
+        fl=phase(job,at(X),at(Y),at(z),temp,s,at(A))
         vel=evaluate(job,U,i,s,at)*1000
         speed=np.linalg.norm(vel,axis=-1)
         ext=100*np.linalg.norm(np.stack([at(a) for a in U[13:16,i]]),axis=0)

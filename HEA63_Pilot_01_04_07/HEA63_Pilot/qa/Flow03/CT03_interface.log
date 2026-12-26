@@ -1,0 +1,5 @@
+CT03 {'s': 0.12, 'E_degree2_J': 67.41537, 'gA_check': 0.0, 'Qcold_W': 128.30292, 'Qkin_W': 1.60661, 'Qsurface_net_W': 2.366831, 'feed_mismatch_W': 2.278628, 'surf_H_W': 64.542025, 'surf_M_W': 64.542025, 'surf_gap_W': 0.0, 'solid_skin_mm_s': 0.980001, 'mixed_tets': 208.0, 'v1650': 26.153125, 'v1550': 3.308113, 'N_sol': 450.0, 'solidus_mm_s': 56.385725, 'solidus_rms': 4.190187}
+feed_mismatch_W 0.11276976679207952
+surf_gap_W 0.0
+surf_M_W -3.6980125172870952
+Qcold_W 10.775940568616198

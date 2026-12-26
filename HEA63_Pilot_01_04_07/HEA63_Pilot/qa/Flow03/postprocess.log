@@ -1,0 +1,3 @@
+manifest.py initial attempt: AssertionError: SHA256SUMS.txt
+The generated report links the manifest. The first implementation validated links before writing the manifest itself. Moved link validation after manifest output. All linked paths now checked.
+GitHub warned about the CT04 and CT04re MPH objects exceeding its 50 MB recommendation. Both pushes succeeded.

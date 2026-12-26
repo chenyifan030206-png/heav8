@@ -1,0 +1,47 @@
+[
+ {
+  "jobA": "FS15",
+  "jobB": "CT01",
+  "only": "cut",
+  "hash_except_control": "c874ba5ed1deaa0f1ba90d19a78e76bf87b7c508a3fea8efc7552c731c047547",
+  "same_reference_mesh": true,
+  "same_top_points": true,
+  "same_z_planes": true
+ },
+ {
+  "jobA": "CT01",
+  "jobB": "CT02",
+  "only": "z",
+  "hash_except_control": "dc9e15cf725a19802f96c17b916e96e6463f401fae973ccfa8dd3e82e76717d3",
+  "same_reference_mesh": false,
+  "same_top_points": true,
+  "same_z_planes": false
+ },
+ {
+  "jobA": "CT01",
+  "jobB": "CT03",
+  "only": "dt",
+  "hash_except_control": "0b04d34deb476ece0ffcb670d7110781c9bfce7e9462192b81926e2d30ff68c2",
+  "same_reference_mesh": true,
+  "same_top_points": true,
+  "same_z_planes": true
+ },
+ {
+  "jobA": "CT01",
+  "jobB": "CT04",
+  "only": "xy",
+  "hash_except_control": "1e71936b287355c5b94d6d0d324de3adfaa37229fefa0d35da3f7864084aeaff",
+  "same_reference_mesh": false,
+  "same_top_points": false,
+  "same_z_planes": true
+ },
+ {
+  "jobA": "CT01",
+  "jobB": "CT05",
+  "only": "K",
+  "hash_except_control": "11d6c74ac0ba30316405b1f42f5b67fb24e28c8fc2dfa68c73ec5bbf2d2a029b",
+  "same_reference_mesh": true,
+  "same_top_points": true,
+  "same_z_planes": true
+ }
+]

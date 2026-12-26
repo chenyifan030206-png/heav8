@@ -1,0 +1,7 @@
+patch cases 4004 max vol fraction err 3.3306690738754696e-16 max energy complement err 2.220446049250313e-16
+FS15 max tetrahedra cut 578 peak solid cut rms 1.8944643747441021 total solid speed2 share 0.0018240941564945784 max fraction err 2.220446049250313e-15
+CT01 max tetrahedra cut 630 peak solid cut rms 0.40793333810684723 total solid speed2 share 0.00013271895895858895 max fraction err 2.3314683517128287e-15
+CT02 max tetrahedra cut 430 peak solid cut rms 0.31043982789909036 total solid speed2 share 0.00013548841371117536 max fraction err 1.6653345369377348e-15
+CT03 max tetrahedra cut 633 peak solid cut rms 0.46287344305024525 total solid speed2 share 0.00013499662200340656 max fraction err 2.220446049250313e-15
+CT04 max tetrahedra cut 893 peak solid cut rms 0.46661442531343483 total solid speed2 share 0.000151404584917842 max fraction err 2.220446049250313e-15
+CT05 max tetrahedra cut 570 peak solid cut rms 0.14283263472247582 total solid speed2 share 5.12006187810847e-05 max fraction err 1.9984014443252818e-15

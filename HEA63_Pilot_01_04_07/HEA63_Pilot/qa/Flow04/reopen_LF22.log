@@ -1,0 +1,2 @@
+LF22 LF22re absmax 0.0 mesh True plots ['pgHeat', 'pgSpeed', 'pgLiquid', 'pgPressure']
+LF23 LF23re absmax 0.0 mesh True plots ['pgHeat', 'pgSpeed', 'pgLiquid', 'pgPressure']

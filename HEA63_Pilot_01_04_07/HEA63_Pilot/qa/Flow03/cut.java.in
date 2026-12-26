@@ -1,0 +1,39 @@
+ // Linear tetrahedron cut at the lower solidus. Intersect with T=1675 K.
+ // Solid subvolume (CDF of a linear tetrahedral field). Only positive spans used.
+ var ct=c.variable("rEdge");
+ for(int i=0;i<4;i++)ct.set("ctS"+i,"(rT"+i+"-1675[K])/1[K]");
+ ct.set("ctLo","min(ctS0,ctS1)");ct.set("ctHi","max(ctS0,ctS1)");
+ ct.set("ctL2","min(ctS2,ctS3)");ct.set("ctH2","max(ctS2,ctS3)");
+ ct.set("ctA","min(ctLo,ctL2)");ct.set("ctD","max(ctHi,ctH2)");
+ ct.set("ctB","min(max(ctLo,ctL2),min(ctHi,ctH2))");
+ ct.set("ctC","max(max(ctLo,ctL2),min(ctHi,ctH2))");
+ ct.set("ctOne","(-ctA)^3/(max(ctB-ctA,1e-12)*max(ctC-ctA,1e-12)*max(ctD-ctA,1e-12))");
+ ct.set("ctThree","1-ctD^3/(max(ctD-ctA,1e-12)*max(ctD-ctB,1e-12)*max(ctD-ctC,1e-12))");
+ ct.set("ctTwo","((-ctA)*(1-ctC^2/(max(ctC-ctA,1e-12)*max(ctC-ctB,1e-12)))+ctD*ctB^2/(max(ctD-ctB,1e-12)*max(ctC-ctB,1e-12)))/max(ctD-ctA,1e-12)");
+ ct.set("ctVol","if(ctA>=0,0,if(ctD<=0,1,if(ctB>=0,ctOne,if(ctC>=0,ctTwo,ctThree))))");
+ ct.set("ctMix","4*ctVol*(1-ctVol)");
+ m.param().set("cutK","@K@[kg/(m^3*s)]");
+ // Positive penalty on velocities evaluated at vertices of the interface polygon.
+ // Nonuniform vertex weights tend to zero as the crossing moves to an endpoint.
+ // Not exact integration of surface area. No change to the exported P1 solution.
+ String term="";
+ for(int i=0;i<4;i++)for(int j=i+1;j<4;j++){
+    String id=""+i+j,A="ctS"+i,B="ctS"+j,r="ctR"+id;
+    ct.set(r,"if("+A+"*"+B+"<0,abs("+A+")/max(abs("+A+"-"+B+"),1e-12),0)");
+    String wgt="ctW"+id;
+    ct.set(wgt,"16*"+r+"^2*(1-"+r+")^2");
+    for(String ax:new String[]{"x","y","z"})ct.set("ctE"+id+ax,"(1-"+r+")*rV"+i+ax+"+"+r+"*rV"+j+ax+"-"+ax);
+    String prod="";
+    for(String vel:new String[]{"u","v","w"}){
+       String val=vel, tst="test("+vel+")";
+       for(String ax:new String[]{"x","y","z"}){
+          String dis="ctE"+id+ax;
+          val+="+"+dis+"*"+vel+ax;tst+="+"+dis+"*test("+vel+ax+")";
+       }
+       prod+=(prod.length()==0?"":"+")+"("+val+")*("+tst+")";
+    }
+    term+=(term.length()==0?"":"+")+wgt+"*("+prod+")";
+ }
+ c.common().create("cutTrace","WeakContribution");var cut=c.common("cutTrace");cut.selection().all();
+ cut.set("weakExpression","-cutK*ctMix*("+term+")/6");cut.set("integrationOrder","0");
+

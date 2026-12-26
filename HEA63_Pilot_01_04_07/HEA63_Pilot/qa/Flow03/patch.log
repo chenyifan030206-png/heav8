@@ -1,0 +1,2 @@
+patch cases 4004 max vol fraction err 3.3306690738754696e-16 max energy complement err 2.220446049250313e-16
+FS15 max tetrahedra cut 578 peak solid cut rms 1.8944643747441021 total solid speed2 share 0.0018240941564945784 max fraction err 2.220446049250313e-15

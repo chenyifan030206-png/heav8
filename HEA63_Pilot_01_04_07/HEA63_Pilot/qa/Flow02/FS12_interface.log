@@ -1,0 +1,5 @@
+FS12 {'s': 0.12, 'E_degree2_J': 65.531565, 'gA_check': 0.0, 'Qcold_W': 119.59739, 'Qkin_W': 0.835973, 'Qsurface_net_W': 33.468401, 'feed_mismatch_W': 2.274379, 'surf_H_W': 47.077561, 'surf_M_W': 13.406301, 'surf_gap_W': 33.67126, 'solid_skin_mm_s': 0.502839, 'mixed_tets': 79.0, 'v1650': 52.104272, 'v1550': 6.928274, 'N_sol': 245.0, 'solidus_mm_s': 92.688206, 'solidus_rms': 9.202057}
+feed_mismatch_W 0.11112630540219894
+surf_gap_W -1.8875620317554307
+surf_M_W -0.6093467642002328
+Qcold_W 10.22209742165063

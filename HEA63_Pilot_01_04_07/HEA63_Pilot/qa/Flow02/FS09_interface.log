@@ -1,0 +1,5 @@
+FS09 {'s': 0.12, 'E_degree2_J': 65.911148, 'gA_check': 0.0, 'Qcold_W': 118.257022, 'feed_mismatch_W': 2.23443, 'surf_H_W': 37.544614, 'surf_M_W': 11.396757, 'surf_gap_W': 26.230608, 'solid_skin_mm_s': 0.339389, 'mixed_tets': 91.0, 'v1650': 40.618557, 'v1550': 1.880212, 'N_sol': 121.0, 'solidus_mm_s': 56.582366, 'solidus_rms': 6.315039}
+feed_mismatch_W 0.1095940598667808
+surf_gap_W -1.392641347556406
+surf_M_W -0.4651913883385611
+Qcold_W 10.059826993612253

@@ -1,0 +1,27 @@
+s                 1.200000e-01
+Tmax_K            1.859756e+03
+Umax_ms           3.132352e-01
+fl_max            1.000000e+00
+h_mm              2.137328e-01
+Tmin_K            2.932133e+02
+E_J               6.552959e+01
+liq_m3            2.235407e-10
+mat_m3            1.922744e-09
+V2_m3             2.183993e-07
+absorbed_W        5.759592e+02
+feed_W            1.196101e+02
+surface_loss_W    1.869250e+00
+bottom_loss_W     2.065484e-01
+feed_mm3          2.399318e+00
+liq_mm3           2.235407e-01
+Qin_J             6.911473e+01
+Qout_J            1.374040e-01
+Qfeed_J           1.022205e+01
+balance_J        -3.447736e+00
+balance_pct      -4.988424e+00
+Name: 60, dtype: float64
+Peaks 1862.2190937540863 0.3920599774633613 293.1499999999976
+[13, 61, 1450, 4, 6804]
+mesh (6804, 4) 0 1449
+max discrepancy 6.821210263296962e-13 8.326672684688674e-17
+range [(np.float64(-4.0000175), np.float64(5.0)), (np.float64(0.0), np.float64(4.0000336)), (np.float64(-3.0), np.float64(0.2137328)), (np.float64(293.15), np.float64(1862.2190938)), (np.float64(-0.3919668), np.float64(0.2645289)), (np.float64(-0.0828059), np.float64(0.3744764)), (np.float64(-0.0245637), np.float64(0.0159727)), (np.float64(0.0), np.float64(1.0)), (np.float64(0.0), np.float64(0.9999169)), (np.float64(-0.700351), np.float64(160.4947138)), (np.float64(-4.0), np.float64(5.0)), (np.float64(0.0), np.float64(4.0)), (np.float64(-3.0), np.float64(0.0))]

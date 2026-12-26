@@ -1,0 +1,58 @@
+[
+ {
+  "a": "FS05",
+  "b": "FS06",
+  "isolated": "mesh",
+  "common_hash": "72ef264a1de3e654aa15b9ca07b875ca3f91bcd22655873e1c84e4b9323774df",
+  "same_mesh": false,
+  "same_output_times": true
+ },
+ {
+  "a": "FS05",
+  "b": "FS08",
+  "isolated": "resistance",
+  "common_hash": "e3baec88921e1f255fd3710fd8238d7d62527f6399e7bfec5f21127b5ef972b6",
+  "same_mesh": true,
+  "same_output_times": true
+ },
+ {
+  "a": "FS08",
+  "b": "FS09",
+  "isolated": "mesh",
+  "common_hash": "b0d632797792d30cdf86caa30a668a8cdcca406fd556eceebce23e9e8298fdce",
+  "same_mesh": false,
+  "same_output_times": true
+ },
+ {
+  "a": "FS11",
+  "b": "FS12",
+  "isolated": "time",
+  "common_hash": "934d254f270cc2ea266d2fec83281b913aeff66fe0abc508d1deaecacbfb66af",
+  "same_mesh": true,
+  "same_output_times": true
+ },
+ {
+  "a": "FS11",
+  "b": "FS14",
+  "isolated": "mesh",
+  "common_hash": "d941167d3d323ad8d9a93373e6ecaa762ff6ffb52d32ead6ea5ff615e12c020b",
+  "same_mesh": false,
+  "same_output_times": true
+ },
+ {
+  "a": "FS14",
+  "b": "FS15",
+  "isolated": "enthalpy",
+  "common_hash": "0c9ee06dca418c5be2d8dc8c0319de90b0276e1dd04acf1c9ae48697f18966c6",
+  "same_mesh": true,
+  "same_output_times": true
+ },
+ {
+  "a": "FS14",
+  "b": "FS16",
+  "isolated": "mesh",
+  "common_hash": "d941167d3d323ad8d9a93373e6ecaa762ff6ffb52d32ead6ea5ff615e12c020b",
+  "same_mesh": false,
+  "same_output_times": true
+ }
+]

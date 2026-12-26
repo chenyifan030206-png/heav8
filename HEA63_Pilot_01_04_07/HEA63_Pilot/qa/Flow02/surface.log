@@ -1,0 +1,20 @@
+FS05 {'s': 0.12, 'E_degree2_J': 66.58008, 'gA_check': 0.0, 'Qcold_W': 119.88648, 'Qkin_W': 0.843328, 'Qsurface_net_W': 11.639347, 'feed_mismatch_W': 1.793766, 'surf_H_W': 17.836786, 'surf_M_W': 6.094573, 'surf_gap_W': 11.894772, 'solid_skin_mm_s': 0.050849, 'mixed_tets': 71.0, 'v1650': 52.584109, 'v1550': 37.573314, 'N_sol': 73.0, 'solidus_mm_s': 56.336808, 'solidus_rms': 21.907062}
+feed_mismatch_W 0.09916992332218534
+surf_gap_W -0.7233037315601516
+surf_M_W -0.2557103811853667
+Qcold_W 9.850098010196877
+FS06 {'s': 0.12, 'E_degree2_J': 66.43425, 'gA_check': 0.0, 'Qcold_W': 122.666702, 'Qkin_W': 0.682073, 'Qsurface_net_W': 12.929908, 'feed_mismatch_W': 2.172589, 'surf_H_W': 19.355938, 'surf_M_W': 6.211341, 'surf_gap_W': 13.144597, 'solid_skin_mm_s': 0.171125, 'mixed_tets': 343.0, 'v1650': 79.396246, 'v1550': 40.907115, 'N_sol': 277.0, 'solidus_mm_s': 93.062725, 'solidus_rms': 33.997132}
+feed_mismatch_W 0.10945578125602168
+surf_gap_W -0.7901036805920028
+surf_M_W -0.2974700635373548
+Qcold_W 10.407090260741668
+FS08 {'s': 0.12, 'E_degree2_J': 66.634072, 'gA_check': 0.0, 'Qcold_W': 119.827063, 'Qkin_W': 0.237824, 'Qsurface_net_W': 11.383323, 'feed_mismatch_W': 1.793711, 'surf_H_W': 17.887296, 'surf_M_W': 6.303776, 'surf_gap_W': 11.583519, 'solid_skin_mm_s': 0.036653, 'mixed_tets': 62.0, 'v1650': 14.19441, 'v1550': 4.003329, 'N_sol': 68.0, 'solidus_mm_s': 16.742181, 'solidus_rms': 2.211481}
+feed_mismatch_W 0.09901077581568225
+surf_gap_W -0.5442133906602707
+surf_M_W -0.2388410857706948
+Qcold_W 9.842128369202173
+FS09 {'s': 0.12, 'E_degree2_J': 65.911148, 'gA_check': 0.0, 'Qcold_W': 118.257022, 'Qkin_W': 1.529176, 'Qsurface_net_W': 25.996031, 'feed_mismatch_W': 2.23443, 'surf_H_W': 37.544614, 'surf_M_W': 11.396757, 'surf_gap_W': 26.230608, 'solid_skin_mm_s': 0.339389, 'mixed_tets': 91.0, 'v1650': 40.618557, 'v1550': 1.880212, 'N_sol': 121.0, 'solidus_mm_s': 56.582366, 'solidus_rms': 6.315039}
+feed_mismatch_W 0.1095940598667808
+surf_gap_W -1.392641347556406
+surf_M_W -0.4651913883385611
+Qcold_W 10.059826993612253

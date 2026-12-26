@@ -1,0 +1,5 @@
+FS15 {'s': 0.12, 'E_degree2_J': 67.410417, 'gA_check': 0.0, 'Qcold_W': 127.765274, 'Qkin_W': 8.167449, 'Qsurface_net_W': 7.303642, 'feed_mismatch_W': 2.262511, 'surf_H_W': 66.68571, 'surf_M_W': 66.68571, 'surf_gap_W': 0.0, 'solid_skin_mm_s': 1.411564, 'mixed_tets': 160.0, 'v1650': 87.202218, 'v1550': 26.525173, 'N_sol': 415.0, 'solidus_mm_s': 102.371817, 'solidus_rms': 7.041785}
+feed_mismatch_W 0.11324846754377192
+surf_gap_W 0.0
+surf_M_W -4.026351523944741
+Qcold_W 10.785214841106905

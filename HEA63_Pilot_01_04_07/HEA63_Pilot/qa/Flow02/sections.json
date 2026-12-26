@@ -1,0 +1,26 @@
+{
+  "data": {
+    "FS05": "4ebf2c8104693a6433083090ede1e7e92f9208f1e3f348fac074a7ad676a691c",
+    "FS08": "038e7d0893a0bf9ff6da119883497e8092030a890b5c5eb100c08673e2ebdaa5",
+    "FS11": "ef226ef9d2bc4ccad438e40cc40f03ca06375263b1c6bd3ec5a3dca52599c310",
+    "FS14": "9e86df5642f89ea0ad178dfadda88333589e3b21c6f145ad0bab47a68cc25daf",
+    "FS16": "15710d9cd9b00dafdaf2c7240e2c2447a4e92bcf22c5f82d88886744a12d3bf9",
+    "FS15": "be129c1dc90ea6839570fc0e131a2f0550d0a7d81c410e7e6dc247edf1beaf6b"
+  },
+  "shape": [
+    2772,
+    2895
+  ],
+  "DPI": [
+    210.00719999999998,
+    210.00719999999998
+  ],
+  "mode": "RGBA",
+  "matplotlib": "3.11.2",
+  "np": "2.5.5",
+  "limits": [
+    2100.0,
+    550.0
+  ],
+  "method": "y=0 half-domain face, linear FEM interpolation of components, no smoothing."
+}

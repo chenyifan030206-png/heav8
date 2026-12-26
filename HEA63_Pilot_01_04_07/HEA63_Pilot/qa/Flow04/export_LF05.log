@@ -1,0 +1,66 @@
+s                 1.200000e-01
+Tmax_K            1.811363e+03
+Umax_ms           1.099503e+00
+fl_max            1.000000e+00
+h_mm              1.875492e-01
+Tmin_K            2.932148e+02
+E_J               6.721438e+01
+liq_m3            9.679567e-11
+mat_m3            1.740976e-09
+V2_m3             2.179488e-07
+absorbed_W        5.759592e+02
+feed_W            1.241077e+02
+surface_loss_W    2.078991e+00
+bottom_loss_W     2.079686e-01
+feed_mm3          1.948781e+00
+liq_mm3           9.679567e-02
+Qin_J             6.911473e+01
+Qout_J            1.478705e-01
+Qfeed_J           1.052034e+01
+balance_J        -1.752481e+00
+balance_pct      -2.535611e+00
+Name: 60, dtype: float64
+Peaks 1875.0413716648293 2.60661892367517 293.1499999999976
+[18, 61, 1450, 4, 6804]
+mesh (6804, 4) 0 1449
+max discrepancy 6.821210263296962e-13 0.22779429683923547
+range [(np.float64(-4.0), np.float64(5.0)), (np.float64(0.0), np.float64(4.0)), (np.float64(-3.0), np.float64(0.1875492)), (np.float64(293.15), np.float64(1875.0413717)), (np.float64(-1.9861039), np.float64(2.3154651)), (np.float64(-0.2449779), np.float64(1.5025499)), (np.float64(-0.276512), np.float64(0.0599431)), (np.float64(0.0), np.float64(1.0)), (np.float64(0.0), np.float64(0.9999169)), (np.float64(-98.2152305), np.float64(779.8972901)), (np.float64(-4.0), np.float64(5.0)), (np.float64(0.0), np.float64(4.0)), (np.float64(-3.0), np.float64(0.0)), (np.float64(-23.0253058), np.float64(23.1546506)), (np.float64(-5.8213208), np.float64(15.0254993)), (np.float64(-3.9285399), np.float64(2.3783282)), (np.float64(-0.1964305), np.float64(1.5597946)), (np.float64(-1.0939359), np.float64(0.7281839))]
+LF05 {'s': 0.12, 'E_degree2_J': 67.21274, 'gA_check': 0.0, 'Qcold_W': 124.57181, 'Qkin_W': 107.699549, 'Qsurface_net_W': 108.351297, 'feed_mismatch_W': 2.257093, 'surf_H_W': 268.219177, 'surf_M_W': 268.219177, 'surf_gap_W': 0.0, 'solid_skin_mm_s': 0.000105, 'mixed_tets': 199.0, 'v1650': 0.0, 'v1550': 0.0, 'N_sol': 333.0, 'solidus_mm_s': 0.0, 'solidus_rms': 0.0}
+feed_mismatch_W 0.11691561087156185
+surf_gap_W 0.0
+surf_M_W -3.3343282172830966
+Qcold_W 10.520000781874211
+LF05 {'max_V_solid': 1.1e-07, 'solid_core_ms': 0.0, 'max_V_cold_1000K': 0.0, 'max_V_hot': 2.60661892, 'kin_rms_mm_s': 3.47144015, 'max_deviation_mm': 0.19033464, 'max_T_z_le_0': 1589.78363437, 'd1675_um': -0.0, 'z1708_depth_um': -0.0}
+LF05 {'s': 0.12, 'Nmixed': 463.0, 'Nsolid': 22093.0, 'Nsample': 41580.0, 'phase_error': 1.2989609388114332e-14, 'nodal_v_error_ms': 1.0075273948473296e-14, 'solid_mm_s': 0.0, 'solid_rms_mm_s': 0.0, 'f0_mm_s': 0.0, 'near_mm_s': 0.0003314152207740188, 'liquid_mm_s': 2298.526401793905, 'hot_mm_s': 2349.084469547918, 'sample_mm_s': 2349.084469547918, 'extension_solid_mm_s': 2055.6739038455084, 'wrong_P1_solid_mm_s': 1584.0760726004826}
+job                           LF05
+s                          0.03200
+dx                         0.00002
+dy                         0.00000
+dz                         0.05319
+edge_mm                    0.05319
+nodeA                   1298.00000
+nodeB                   1373.00000
+Ta                      1554.02025
+Tb                      1661.04088
+Ua                         0.00000
+Ub                         0.00000
+interp                     0.89683
+U1650                      0.00000
+ux                         0.00000
+uy                         0.00000
+uz                         0.00000
+x                          0.08985
+y                          0.00000
+z                          0.09719
+thick_edge_1675_um             NaN
+low_1675_um                    NaN
+thick_edge_1708_um             NaN
+low_1708_um                    NaN
+thick_edge_1763_um             NaN
+low_1763_um                    NaN
+max_thick_edge_1675_um   121.48083
+min_low_1675_um           57.17366
+max_thick_edge_1708_um   107.32744
+min_low_1708_um           71.43177
+max_thick_edge_1763_um    83.63124
+min_low_1763_um           95.11622

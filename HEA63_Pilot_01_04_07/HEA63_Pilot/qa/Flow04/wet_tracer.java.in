@@ -1,0 +1,33 @@
+ // Conservative feed volume in an ALE tetrahedron. P1 test and trial at each vertex.
+ c.physics().create("mix","WeakFormPDE","geom1");var mp=c.physics("mix");
+ mp.field("dimensionless").field("cPow");mp.field("dimensionless").component(new String[]{"cPow"});mp.prop("ShapeProperty").set("order",1);
+ mp.feature("wfeq1").set("weak","0");
+ String cweak="-1e-6[1/(Pa*s)]*(1-Bliq)^4*p*cPow*test(cPow)",dA="d(cPow,TIME)";
+ for(int l=0;l<3;l++){
+   String x0=axes[l];
+   e.set("vm"+x0,"d("+x0+",TIME)");
+   e.set("rel"+x0,vel[l]+"-vm"+x0+"-1e-8[m^3*s/kg]*Bliq^2*d(p,"+x0+")");
+   dA+="-vm"+x0+"*cPow"+x0;
+   cweak+="+cPow*rel"+x0+"*test(cPow"+x0+")";
+ }
+ String[] cw=new String[4];
+ for(int i=0;i<4;i++){
+    String ca="cPow",twc="test(cPow)",wi="1",gi="0[1/s]";
+    for(String x0:axes){
+      String dx="(rV"+i+x0+"-"+x0+")";
+      ca+="+"+dx+"*cPow"+x0;twc+="+"+dx+"*test(cPow"+x0+")";
+      wi+="-"+dx+"*rG"+i+x0;gi+="+rel"+x0+"*rG"+i+x0;
+    }
+    cw[i]="("+twc+")";e.set("ca"+i,ca);e.set("wi"+i,wi);e.set("gi"+i,gi);
+    cweak+="-0.25*(d(ca"+i+",TIME)+ca"+i+"*(d(vmx,x)+d(vmy,y)+d(vmz,z)))*"+cw[i];
+ }
+ for(int i=0;i<4;i++)for(int j=i+1;j<4;j++){
+   String dif="max(0[1/s],max(-wi"+i+"*gi"+j+",-wi"+j+"*gi"+i+"))";
+   cweak+="-("+dif+")*(ca"+i+"-ca"+j+")*("+cw[i]+"-"+cw[j]+")";
+ }
+ c.common().create("transport","WeakContribution");var trp=c.common("transport");trp.selection().all();trp.set("weakExpression",cweak);trp.set("integrationOrder","4");
+ c.common().create("influx","WeakContribution");var inp=c.common("influx");inp.selection().geom("geom1",2);inp.selection().set(new int[]{top});inp.set("weakExpression","volFeed*spot*nz*test(cPow)");inp.set("integrationOrder","4");
+ c.common().create("mixH","WeakContribution");var mixH=c.common("mixH");mixH.selection().all();
+ mixH.set("weakExpression","-(-35.121388[kg/m^3]*hb+rhoM*(a_hRel(T)-ss_hRel(T)))*("+dA+")*test(T)");
+ mixH.set("integrationOrder","4");
+

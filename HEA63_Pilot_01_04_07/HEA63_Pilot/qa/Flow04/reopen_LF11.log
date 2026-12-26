@@ -1,0 +1,5 @@
+LF11 LF11re absmax 0.0 mesh True plots ['pgHeat', 'pgSpeed', 'pgLiquid', 'pgPressure']
+LF12 LF12re absmax 0.0 mesh True plots ['pgHeat', 'pgSpeed', 'pgLiquid', 'pgPressure']
+LF15 LF15re absmax 0.0 mesh True plots ['pgHeat', 'pgSpeed', 'pgLiquid', 'pgPressure']
+LF17 LF17re absmax 0.0 mesh True plots ['pgHeat', 'pgSpeed', 'pgLiquid', 'pgPressure']
+LF18 LF18re absmax 0.0 mesh True plots ['pgHeat', 'pgSpeed', 'pgLiquid', 'pgPressure']

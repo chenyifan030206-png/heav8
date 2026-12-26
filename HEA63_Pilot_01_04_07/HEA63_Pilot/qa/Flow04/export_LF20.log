@@ -1,0 +1,66 @@
+s                 1.200000e-01
+Tmax_K            1.783090e+03
+Umax_ms           1.071384e+00
+fl_max            1.000000e+00
+h_mm              3.327971e-01
+Tmin_K            2.932128e+02
+E_J               6.703611e+01
+liq_m3            8.069117e-11
+mat_m3            2.397404e-09
+V2_m3             2.183985e-07
+absorbed_W        5.759592e+02
+feed_W            1.171369e+02
+surface_loss_W    1.911362e+00
+bottom_loss_W     2.380357e-01
+feed_mm3          2.398512e+00
+liq_mm3           8.069117e-02
+Qin_J             6.911473e+01
+Qout_J            1.417636e-01
+Qfeed_J           1.016871e+01
+balance_J        -1.936857e+00
+balance_pct      -2.802379e+00
+Name: 60, dtype: float64
+Peaks 1791.0265223729577 1.4057624887984046 293.14999999999736
+[18, 61, 2508, 4, 12375]
+mesh (12375, 4) 0 2507
+max discrepancy 6.821210263296962e-13 4.440892098500626e-16
+range [(np.float64(-4.0), np.float64(5.0)), (np.float64(0.0), np.float64(4.0)), (np.float64(-3.0), np.float64(0.3327971)), (np.float64(293.15), np.float64(1791.0265224)), (np.float64(-0.6315123), np.float64(0.980341)), (np.float64(-0.1108996), np.float64(0.9590637)), (np.float64(-0.3087015), np.float64(0.0302023)), (np.float64(0.0), np.float64(1.0)), (np.float64(-0.0), np.float64(0.9999999)), (np.float64(0.0), np.float64(3826.6791997)), (np.float64(-4.0), np.float64(5.0)), (np.float64(0.0), np.float64(4.0)), (np.float64(-3.0), np.float64(0.0)), (np.float64(-8.1820133), np.float64(9.8034095)), (np.float64(-4.657538), np.float64(9.6336697)), (np.float64(-3.0870148), np.float64(1.811212)), (np.float64(0.0), np.float64(7.6533584)), (np.float64(-1.7371487), np.float64(2.1058976))]
+LF20 {'s': 0.12, 'E_degree2_J': 67.035332, 'gA_check': 0.0, 'Qcold_W': 117.131829, 'Qkin_W': 2.382656, 'Qsurface_net_W': 2.729879, 'feed_mismatch_W': 1.277511, 'surf_H_W': 3.702665, 'surf_M_W': 3.702665, 'surf_gap_W': 0.0, 'solid_skin_mm_s': 4.5e-05, 'mixed_tets': 31.0, 'v1650': 0.0, 'v1550': 0.0, 'N_sol': 528.0, 'solidus_mm_s': 0.0, 'solidus_rms': 0.0}
+feed_mismatch_W 0.0390482929162762
+surf_gap_W 0.0
+surf_M_W -0.09116630213450881
+Qcold_W 10.168616643698495
+LF20 {'max_V_solid': 4e-08, 'solid_core_ms': 0.0, 'max_V_cold_1000K': 0.0, 'max_V_hot': 1.40576249, 'kin_rms_mm_s': 0.45777762, 'max_deviation_mm': 0.04293421, 'max_T_z_le_0': 1512.10009907, 'd1675_um': -0.0, 'z1708_depth_um': -0.0}
+LF20 {'s': 0.12, 'Nmixed': 747.0, 'Nsolid': 38198.0, 'Nsample': 103824.0, 'phase_error': 1.292022044907526e-14, 'nodal_v_error_ms': 6.078471059822732e-15, 'solid_mm_s': 0.0, 'solid_rms_mm_s': 0.0, 'f0_mm_s': 0.0, 'near_mm_s': 0.0008812453939948114, 'liquid_mm_s': 1251.6842696336412, 'hot_mm_s': 1285.1712545312557, 'sample_mm_s': 1285.1712545312557, 'extension_solid_mm_s': 984.6842371050997, 'wrong_P1_solid_mm_s': 654.8813493427156, 'HOT_M3': 2.8638204888687027e-10, 'MIX_M3': 1.110384602910244e-10, 'VELINT2': 0.0, 'VELINT3': 8.797807699116829e-13, 'VELINT4': 2.9455725988073473e-26}
+job                           LF20
+s                          0.03200
+dx                        -0.20360
+dy                         0.00000
+dz                         0.00545
+edge_mm                    0.20367
+nodeA                    354.00000
+nodeB                    495.00000
+Ta                      1610.26006
+Tb                      1651.25107
+Ua                         0.00000
+Ub                         0.00000
+interp                     0.96948
+U1650                      0.00000
+ux                         0.00000
+uy                         0.00000
+uz                         0.00000
+x                          0.25868
+y                          0.00000
+z                          0.10064
+thick_edge_1675_um             NaN
+low_1675_um                    NaN
+thick_edge_1708_um             NaN
+low_1708_um                    NaN
+thick_edge_1763_um             NaN
+low_1763_um                    NaN
+max_thick_edge_1675_um    90.08366
+min_low_1675_um           99.33770
+max_thick_edge_1708_um    64.03233
+min_low_1708_um          117.34127
+max_thick_edge_1763_um    10.71612
+min_low_1763_um          145.89829

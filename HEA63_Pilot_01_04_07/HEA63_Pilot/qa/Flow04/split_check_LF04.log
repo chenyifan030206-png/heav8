@@ -1,0 +1,11 @@
+complement 1003 0 3.3306690738754696e-16
+complement 1003 1 2.220446049250313e-16
+complement 1003 2 1.3877787807814457e-16
+LF04 {'s': 0.12, 'hot_mm3': 0.30848190416114174, 'int2': 1238.6213821001304, 'int4': 1228.1139163337584, 'solid_max': 0.0, 'partition_err': 4.440892098500626e-16, 'hot_abs_diff_mm3': 1.8318679906315083e-15, 'solver_int': 1207.8899272805472, 'solver_solid_int': 0.0}
+integrals [('int2', np.float64(40.50609367933034)), ('int4', np.float64(40.16475416735231)), ('solver_int', np.float64(39.63296791678847))]
+LF05 {'s': 0.12, 'hot_mm3': 0.277681096969673, 'int2': 7404.876985084892, 'int4': 6841.362594513019, 'solid_max': 0.0, 'partition_err': 3.3306690738754696e-16, 'hot_abs_diff_mm3': 1.4988010832439613e-15, 'solver_int': 7085.592281404791, 'solver_solid_int': 0.0}
+integrals [('int2', np.float64(105.58353566935293)), ('int4', np.float64(99.43697451685922)), ('solver_int', np.float64(100.63783191216747))]
+LF06 {'s': 0.12, 'hot_mm3': 0.311752750501136, 'int2': 858.972234743617, 'int4': 857.3234259943519, 'solid_max': 0.0, 'partition_err': 4.440892098500626e-16, 'hot_abs_diff_mm3': 1.4432899320127035e-15, 'solver_int': 846.0628123912234, 'solver_solid_int': 0.0}
+integrals [('int2', np.float64(31.97800257787903)), ('int4', np.float64(31.95132516091089)), ('solver_int', np.float64(31.67352277816571))]
+LF07 {'s': 0.12, 'hot_mm3': 0.3117582575500821, 'int2': 1226.6641288808669, 'int4': 1218.2972718759927, 'solid_max': 0.0, 'partition_err': 2.220446049250313e-16, 'hot_abs_diff_mm3': 1.6653345369377348e-15, 'solver_int': 1211.3010999463488, 'solver_solid_int': 0.0}
+integrals [('int2', np.float64(41.23872408078118)), ('int4', np.float64(40.87831464854837)), ('solver_int', np.float64(40.364658589269915))]

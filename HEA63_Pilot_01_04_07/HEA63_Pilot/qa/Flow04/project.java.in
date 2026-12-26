@@ -1,0 +1,35 @@
+ // Liquid-side restricted basis. The stationary solid has no velocity unknowns.
+ c.physics().create("liq","WeakFormPDE","geom1");var lp=c.physics("liq");
+ lp.field("dimensionless").field("aL");lp.field("dimensionless").component(new String[]{"aL","bL","cL","pL","kL"});
+ lp.prop("ShapeProperty").set("order",1);
+ lp.feature("wfeq1").set("weak",new String[]{"0","0","0","0","-1*kL*test(kL)"});
+ lp.create("dir","DirichletBoundary",2);lp.feature("dir").selection().set(new int[]{sym});
+ lp.feature("dir").set("useDirichletCondition",new int[]{0,1,0,0,0});
+ v0.set("Bliq","(1-gA)*flc2hs(T-1691.5[K],16.5[K])+gA*flc2hs(T-1723.5[K],39.75[K])");v0.set("p","500[Pa]*pL");
+ String[] vel={"u","v","w"}, co={"aL","bL","cL"}, axes={"x","y","z"};
+ for(int i=0;i<3;i++)v0.set(vel[i],"Bliq*0.1[m/s]*"+co[i]);
+ v0.set("speedL","sqrt(u^2+v^2+w^2)");
+ v0.set("sigmaL","1.842[N/m]+dsig*(1710[K]-Tamb+if(TH<=-35[K],0[K],if(TH<35[K],(TH+35[K])^2/140[K],TH)))");
+ v0.set("dsL","dsig*min(1,max(0,(TH+35[K])/70[K]))");
+ v0.set("Fbuoy","rhoM*betaT*g_const*flM*(T-1708[K])");
+ String mw="",tw="-kL*nz*test(kL)-1[mm]*test(dtang(kL,z))";
+ for(int i=0;i<3;i++){
+   String q=vel[i],a=co[i],xi=axes[i],wt="Bliq*test("+a+")";
+   String acc="d("+q+",TIME)";
+   for(int j=0;j<3;j++){
+     String xj=axes[j],r=vel[j],grad="(Bliq*test("+a+xj+")+d(Bliq,"+xj+")*test("+a+"))";
+     acc+="+("+r+"-d("+xj+",TIME))*d("+q+","+xj+")";
+     mw+="-muL*(d("+q+","+xj+")+d("+r+","+xi+"))*"+grad;
+     if(i==j)mw+="-d(p,"+xi+")*"+wt;
+   }
+   mw+="-(7904[kg/m^3]*("+acc+")+brake*"+q+(i==2?"-Fbuoy":"")+")*"+wt;
+   mw+="-1e6[kg/(m^3*s)]*0.1[m/s]*nojac(ctVol^2+(1-Bliq)^6)*"+a+"*test("+a+")";
+   tw+="+(p*n"+xi+"+sigmaL*kL/1[mm]*n"+xi+"+dsL*dtang(T,"+xi+"))*"+wt;
+ }
+ tw+="-500[Pa]/0.1[m/s]*(vmx*nx+vmy*ny+vmz*nz-volFeed*spot*nz)*test(pL)";
+ mw+="-500[Pa]/0.1[m/s]*(-(u*test(pLx)+v*test(pLy)+w*test(pLz))+1e-9[1/(Pa*s)]*(1-Bliq)^4*p*test(pL)+1e-8[m^3*s/kg]*(d(p,x)*test(pLx)+d(p,y)*test(pLy)+d(p,z)*test(pLz)))";
+ c.common().create("mom","WeakContribution");var mo=c.common("mom");mo.selection().all();mo.set("weakExpression",mw);mo.set("integrationOrder","4");
+ c.common().create("traction","WeakContribution");var tr=c.common("traction");tr.selection().geom("geom1",2);tr.selection().set(new int[]{top});tr.set("weakExpression",tw);tr.set("integrationOrder","4");
+ c.common().create("kin","PrescribedNormalMeshVelocity");var kin=c.common("kin");kin.selection().set(new int[]{top});kin.set("prescribedNormalVelocity","volFeed*spot*nz+u*nx+v*ny+w*nz");
+ c.common().create("slide","Symmetry");c.common("slide").selection().set(new int[]{1,2,5,6});
+

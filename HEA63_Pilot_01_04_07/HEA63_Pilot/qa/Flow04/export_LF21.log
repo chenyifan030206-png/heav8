@@ -1,0 +1,66 @@
+s                 1.200000e-01
+Tmax_K            1.791077e+03
+Umax_ms           6.730885e-01
+fl_max            1.000000e+00
+h_mm              3.283007e-01
+Tmin_K            2.932134e+02
+E_J               6.712122e+01
+liq_m3            8.094889e-11
+mat_m3            2.398635e-09
+V2_m3             2.183991e-07
+absorbed_W        5.759592e+02
+feed_W            1.171125e+02
+surface_loss_W    1.911662e+00
+bottom_loss_W     2.099879e-01
+feed_mm3          2.399142e+00
+liq_mm3           8.094889e-02
+Qin_J             6.911473e+01
+Qout_J            1.401610e-01
+Qfeed_J           1.014097e+01
+balance_J        -1.853347e+00
+balance_pct      -2.681551e+00
+Name: 60, dtype: float64
+Peaks 1799.2776563488667 0.9898870790485145 293.1499999999972
+[18, 61, 1740, 4, 8316]
+mesh (8316, 4) 0 1739
+max discrepancy 6.821210263296962e-13 2.220446049250313e-16
+range [(np.float64(-4.0), np.float64(5.0)), (np.float64(0.0), np.float64(4.0)), (np.float64(-3.0), np.float64(0.3283007)), (np.float64(293.15), np.float64(1799.2776563)), (np.float64(-0.5138058), np.float64(0.6495685)), (np.float64(-0.1943522), np.float64(0.7899276)), (np.float64(-0.2085869), np.float64(0.0381661)), (np.float64(0.0), np.float64(1.0)), (np.float64(-0.0), np.float64(1.0)), (np.float64(0.0), np.float64(3374.1453874)), (np.float64(-4.0), np.float64(5.0)), (np.float64(0.0), np.float64(4.0)), (np.float64(-3.0), np.float64(0.0)), (np.float64(-7.3861468), np.float64(6.8304168)), (np.float64(-3.5818491), np.float64(8.2265477)), (np.float64(-2.0858694), np.float64(1.0794884)), (np.float64(0.0), np.float64(6.7482908)), (np.float64(-0.6986411), np.float64(1.4135444))]
+LF21 {'s': 0.12, 'E_degree2_J': 67.120317, 'gA_check': 0.0, 'Qcold_W': 117.120474, 'Qkin_W': 2.992595, 'Qsurface_net_W': 3.300404, 'feed_mismatch_W': 1.286213, 'surf_H_W': 4.958967, 'surf_M_W': 4.958967, 'surf_gap_W': 0.0, 'solid_skin_mm_s': 0.000421, 'mixed_tets': 59.0, 'v1650': 0.0, 'v1550': 0.0, 'N_sol': 372.0, 'solidus_mm_s': 0.0, 'solidus_rms': 0.0}
+feed_mismatch_W 0.0390294425042198
+surf_gap_W 0.0
+surf_M_W -0.06451159503790581
+Qcold_W 10.140595920459441
+LF21 {'max_V_solid': 4.2e-07, 'solid_core_ms': 0.0, 'max_V_cold_1000K': 0.0, 'max_V_hot': 0.98988708, 'kin_rms_mm_s': 0.73121511, 'max_deviation_mm': 0.04746882, 'max_T_z_le_0': 1518.48617054, 'd1675_um': -0.0, 'z1708_depth_um': -0.0}
+LF21 {'s': 0.12000000000000009, 'Nmixed': 520.0, 'Nsolid': 25675.0, 'Nsample': 61488.0, 'phase_error': 1.3988810110276972e-14, 'nodal_v_error_ms': 8.43769498715119e-15, 'solid_mm_s': 0.0, 'solid_rms_mm_s': 0.0, 'f0_mm_s': 0.0, 'near_mm_s': 0.0004773755084081936, 'liquid_mm_s': 898.7797048550719, 'hot_mm_s': 913.0463028542318, 'sample_mm_s': 913.0463028542318, 'extension_solid_mm_s': 768.2253638075449, 'wrong_P1_solid_mm_s': 603.1992649284833, 'HOT_M3': 2.76237621539111e-10, 'MIX_M3': 1.2869415028435753e-10, 'VELINT2': 0.0, 'VELINT3': 1.085978777689953e-12, 'VELINT4': 9.112399825754408e-27}
+job                           LF21
+s                          0.03200
+dx                         0.00002
+dy                         0.00000
+dz                         0.02657
+edge_mm                    0.02657
+nodeA                   1588.00000
+nodeB                   1663.00000
+Ta                      1610.79236
+Tb                      1664.24711
+Ua                         0.00000
+Ub                         0.00000
+interp                     0.73347
+U1650                      0.00000
+ux                         0.00000
+uy                         0.00000
+uz                         0.00000
+x                          0.08987
+y                          0.00000
+z                          0.09559
+thick_edge_1675_um             NaN
+low_1675_um                    NaN
+thick_edge_1708_um             NaN
+low_1708_um                    NaN
+thick_edge_1763_um             NaN
+low_1763_um                    NaN
+max_thick_edge_1675_um    91.59425
+min_low_1675_um           94.58628
+max_thick_edge_1708_um    59.22006
+min_low_1708_um          111.36480
+max_thick_edge_1763_um    19.23480
+min_low_1763_um          144.90396

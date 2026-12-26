@@ -1,0 +1,19 @@
+Handover archive ef1b22b61c7eb8e8667df5645458a16f1fc3564ac7a5ab74776bca90200b0606
+Handover/ SHA256 verified 416
+Bridge archive 80400748abf93f17cbdfad032b51d0183cc6ac50072f5cd2c22e5ece48d7ea61
+Bridge/ SHA256 verified 254
+['Bridge/results/external.csv.gz', 'Bridge/results/lhs.csv.gz', 'Bridge/results/main.csv.gz', 'Bridge/results/new.csv.gz']
+Bridge/results/external.csv.gz 3024
+Bridge/results/lhs.csv.gz 4032
+Bridge/results/main.csv.gz 21420
+Bridge/results/new.csv.gz 1008
+plan 20 ['id', 'P', 'v', 'a', 'b', 'stage', 'seq', 'J_mm', 'J_mm2', 'beam_s', 'nominal_path_s', 'SEM_EDS_tensile', 'blind_code', 'plate_lot', 'powder_lot', 'fixture_id', 'contact_check', 'initial_state', 'P_log', 'speed_log', 'layer1_stop', 'layer2_start', 'layer2_stop', 'layer3_start', 'wait1_s', 'wait2_s', 'powder_g_min', 'net_gain_g', 'height_mm', 'fusion_mm', 'area_above_mm2', 'area_below_mm2', 'route_file', 'exception', 'L_feed_g_min', 'L_nominal_g', 'pair', 'contrast', 'OM_HV', 'HV_points', 'OM_readings', 'cold_reclamp_QC', 'HV_sealed', 'EDS_zone', 'previous_seq', 'cold_before_build', 'feed_set_g_min', 'section_reads', 'role', 'pred_lock', 'cold_plate0_C', 'cold_fixture0_C', 'cold_plate30_C', 'lock_hash', 'order_deviation', 'hv_definition', 'delay_definition', 'feed_target_g_min', 'pair_check', 'offline_check', 'anchor_check', 'zone_priority', 'machine_start', 'clamp_force_or_torque', 'temperature_reset_C', 'plate_mass_before_g', 'plate_mass_after_g', 'real_feed_mass_g', 'catch_proxy', 'spread_mm', 'cold_repeat0_C', 'cold_repeat30_C', 'qc_note', 'exclusion_before_HV', 'forecast_version', 'blind_release_time']
+snapshot ['path,bytes,oid,ok', 'S02_fix/README.md,11643,a618907fc3c9b5ddc8629f68437ecca8a6ec794e,True']
+deploy.py lock, scorelock
+inverse.py banks, stats, train_gate, state, inferred, anchored
+core.py design, benchmarks, noise_eff, makebank, transfer_bank, infer
+evaluate.py test
+cold.py endpoint, curve, make, observation, invert
+paired.py bench, library, weights, fit, run
+COMSOL snapshot Git blobs 166
+observed inputs [('net_gain_g', 0), ('area_above_mm2', 0), ('area_below_mm2', 0), ('fusion_mm', 0), ('cold_plate30_C', 0)]

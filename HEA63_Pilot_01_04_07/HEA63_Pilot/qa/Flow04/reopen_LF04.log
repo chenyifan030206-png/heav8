@@ -1,0 +1,4 @@
+LF04 LF04re absmax 0.0 mesh True plots ['pgHeat', 'pgSpeed', 'pgLiquid', 'pgPressure']
+LF05 LF05re absmax 0.0 mesh True plots ['pgHeat', 'pgSpeed', 'pgLiquid', 'pgPressure']
+LF06 LF06re absmax 0.0 mesh True plots ['pgHeat', 'pgSpeed', 'pgLiquid', 'pgPressure']
+LF07 LF07re absmax 0.0 mesh True plots ['pgHeat', 'pgSpeed', 'pgLiquid', 'pgPressure']
